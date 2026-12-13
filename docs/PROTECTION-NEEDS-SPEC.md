@@ -1,6 +1,6 @@
 # Protection Needs — House Method v0.2
 
-Status: SIGNED OFF except three TPD horizon items (see "proposed") · 13 Dec 2026
+Status: SIGNED OFF · 13 Dec 2026
 
 ## Principles
 1. The engine calculates. AI writes words only.
@@ -27,7 +27,7 @@ Status: SIGNED OFF except three TPD horizon items (see "proposed") · 13 Dec 202
 | Disability income | 75% of gross monthly pay |
 | Care cost (LTC and TPD care) | $4,500/month private property; $2,500/month HDB (today's dollars) |
 
-## Settings (proposed — confirm)
+## Settings (signed off 13 Dec 2026, TPD horizons)
 | Setting | Proposed | Why |
 |---|---|---|
 | TPD living-cost horizon | To retirement age R | Retirement plan funds life after R |

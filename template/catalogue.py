@@ -273,10 +273,13 @@ TABS.append(dict(
 TABS.append(dict(
     name="Current Insurance",
     sections=[
-        dict(title="Existing Portfolio", hint="One row per policy, including group, DPS and HPS.",
+        dict(title="Existing Portfolio",
+             hint="One row per policy, including group, DPS, HPS and national schemes. A blank cell means 'not recorded', not 'no cover': enter 0 for no cover.",
              tables=[T("policies", "Policies", [
                  I("company", "Company", "text"),
                  I("policy_name", "Policy name", "text"),
+                 I("policy_no", "Policy number", "text", new=True),
+                 I("status", "Status", "choice", opts=["In force", "Paid up", "Fully paid", "Matured", "Ended", "Lapsed", "To check"], new=True),
                  I("life_assured", "Life assured", "text", new=True),
                  I("owner", "Policy owner", "text", new=True),
                  I("start_date", "Start date", "date"),
@@ -285,8 +288,10 @@ TABS.append(dict(
                  I("type", "Policy type / purpose", "choice",
                    opts=["Term", "Whole life", "Endowment", "ILP", "Integrated Shield", "Rider", "CI standalone",
                          "Personal accident", "Disability income", "Long-term care supplement", "Group / employee benefit",
-                         "Dependants' Protection Scheme", "Home Protection Scheme", "Annuity", "Other"]),
+                         "Dependants' Protection Scheme", "Home Protection Scheme", "MediShield Life", "CareShield Life",
+                         "Annuity", "Savings", "Other"]),
                  I("death", "Death"),
+                 I("death_basis", "Death benefit basis", "choice", opts=["Fixed sum", "% of account value"], new=True),
                  I("tpd", "TPD", new=True),
                  I("ti", "Terminal illness"),
                  I("early_ci", "Early / multi-pay CI"),
@@ -300,12 +305,19 @@ TABS.append(dict(
                  I("ltc_monthly", "Long-term care (monthly)", new=True),
                  I("riders", "Riders & other features", "text"),
                  I("annual_premium", "Annual premium"),
+                 I("frequency", "Premium frequency", "choice", opts=["Monthly", "Quarterly", "Half-yearly", "Yearly", "Single premium"], new=True),
                  I("premium_paid_from", "Premium paid from", "choice", opts=["Cash", "CPF OA", "MediSave", "SRS", "Employer"], new=True),
+                 I("payment_method", "Payment method (e.g. GIRO, bank, day)", "text", new=True),
+                 I("next_due", "Next premium due", "date", new=True),
                  I("cash_value_now", "Net surrender value now", new=True),
+                 I("account_value", "Account / fund value (ILP)", new=True),
                  I("cash_value_65", "Cash value at 65"),
                  I("nominations", "Nominations done?", "yesno"),
+                 I("checked_against", "Checked against", "choice",
+                   opts=["Insurer records", "Policy document", "Client's policy list", "Review notes", "Not checked"], new=True),
+                 I("checked_on", "Checked on", "date", new=True),
                  I("remarks", "Remarks", "text"),
-             ], rows=20)]),
+             ], rows=25)]),
     ]))
 
 # ---------------------------------------------------------------- 7. Servicing

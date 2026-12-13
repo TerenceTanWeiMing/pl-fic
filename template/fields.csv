@@ -165,13 +165,16 @@ liab.guarantor,Assets & Liabilities,Your Liabilities,,,Guarantees you have signe
 liab.others,Assets & Liabilities,Your Liabilities,,,Others,money,,CLIENT,,
 policies[].company,Current Insurance,Existing Portfolio,policies,company,Company,text,,CLIENT,,
 policies[].policy_name,Current Insurance,Existing Portfolio,policies,policy_name,Policy name,text,,CLIENT,,
+policies[].policy_no,Current Insurance,Existing Portfolio,policies,policy_no,Policy number,text,,CLIENT,,yes
+policies[].status,Current Insurance,Existing Portfolio,policies,status,Status,choice,In force; Paid up; Fully paid; Matured; Ended; Lapsed; To check,CLIENT,,yes
 policies[].life_assured,Current Insurance,Existing Portfolio,policies,life_assured,Life assured,text,,CLIENT,,yes
 policies[].owner,Current Insurance,Existing Portfolio,policies,owner,Policy owner,text,,CLIENT,,yes
 policies[].start_date,Current Insurance,Existing Portfolio,policies,start_date,Start date,date,,CLIENT,,
 policies[].cover_end_age,Current Insurance,Existing Portfolio,policies,cover_end_age,Cover to age,number,,CLIENT,,yes
 policies[].premium_end_age,Current Insurance,Existing Portfolio,policies,premium_end_age,Premiums until age,number,,CLIENT,,yes
-policies[].type,Current Insurance,Existing Portfolio,policies,type,Policy type / purpose,choice,Term; Whole life; Endowment; ILP; Integrated Shield; Rider; CI standalone; Personal accident; Disability income; Long-term care supplement; Group / employee benefit; Dependants' Protection Scheme; Home Protection Scheme; Annuity; Other,CLIENT,,
+policies[].type,Current Insurance,Existing Portfolio,policies,type,Policy type / purpose,choice,Term; Whole life; Endowment; ILP; Integrated Shield; Rider; CI standalone; Personal accident; Disability income; Long-term care supplement; Group / employee benefit; Dependants' Protection Scheme; Home Protection Scheme; MediShield Life; CareShield Life; Annuity; Savings; Other,CLIENT,,
 policies[].death,Current Insurance,Existing Portfolio,policies,death,Death,money,,CLIENT,,
+policies[].death_basis,Current Insurance,Existing Portfolio,policies,death_basis,Death benefit basis,choice,Fixed sum; % of account value,CLIENT,,yes
 policies[].tpd,Current Insurance,Existing Portfolio,policies,tpd,TPD,money,,CLIENT,,yes
 policies[].ti,Current Insurance,Existing Portfolio,policies,ti,Terminal illness,money,,CLIENT,,
 policies[].early_ci,Current Insurance,Existing Portfolio,policies,early_ci,Early / multi-pay CI,money,,CLIENT,,
@@ -185,10 +188,16 @@ policies[].disability_income,Current Insurance,Existing Portfolio,policies,disab
 policies[].ltc_monthly,Current Insurance,Existing Portfolio,policies,ltc_monthly,Long-term care (monthly),money,,CLIENT,,yes
 policies[].riders,Current Insurance,Existing Portfolio,policies,riders,Riders & other features,text,,CLIENT,,
 policies[].annual_premium,Current Insurance,Existing Portfolio,policies,annual_premium,Annual premium,money,,CLIENT,,
+policies[].frequency,Current Insurance,Existing Portfolio,policies,frequency,Premium frequency,choice,Monthly; Quarterly; Half-yearly; Yearly; Single premium,CLIENT,,yes
 policies[].premium_paid_from,Current Insurance,Existing Portfolio,policies,premium_paid_from,Premium paid from,choice,Cash; CPF OA; MediSave; SRS; Employer,CLIENT,,yes
+policies[].payment_method,Current Insurance,Existing Portfolio,policies,payment_method,"Payment method (e.g. GIRO, bank, day)",text,,CLIENT,,yes
+policies[].next_due,Current Insurance,Existing Portfolio,policies,next_due,Next premium due,date,,CLIENT,,yes
 policies[].cash_value_now,Current Insurance,Existing Portfolio,policies,cash_value_now,Net surrender value now,money,,CLIENT,,yes
+policies[].account_value,Current Insurance,Existing Portfolio,policies,account_value,Account / fund value (ILP),money,,CLIENT,,yes
 policies[].cash_value_65,Current Insurance,Existing Portfolio,policies,cash_value_65,Cash value at 65,money,,CLIENT,,
 policies[].nominations,Current Insurance,Existing Portfolio,policies,nominations,Nominations done?,yesno,Yes; No,CLIENT,,
+policies[].checked_against,Current Insurance,Existing Portfolio,policies,checked_against,Checked against,choice,Insurer records; Policy document; Client's policy list; Review notes; Not checked,CLIENT,,yes
+policies[].checked_on,Current Insurance,Existing Portfolio,policies,checked_on,Checked on,date,,CLIENT,,yes
 policies[].remarks,Current Insurance,Existing Portfolio,policies,remarks,Remarks,text,,CLIENT,,
 servicing_records[].date,Servicing,Client Servicing Records,servicing_records,date,Date of appointment,date,,CLIENT,,
 servicing_records[].details,Servicing,Client Servicing Records,servicing_records,details,Details of appointment,text,,CLIENT,,

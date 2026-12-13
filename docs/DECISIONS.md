@@ -23,7 +23,6 @@ Each decision: id · date · decision · why. Change a decision by adding a new 
 | P2 | 2026-12-13 | Child independent at **25 (boys), 23 (girls)**. |
 | P3 | 2026-12-13 | Final expenses **$20,000**. |
 | P4 | 2026-12-13 | Death and Terminal Illness share one formula; TPD, severe CI and early CI each have their own. |
-
 | P5 | 2026-12-13 | TPD is a **lump sum**: lump-sum obligations + PV of living and care costs − existing assets and cover. Income replacement belongs to Disability Income. |
 | P6 | 2026-12-13 | Severe CI: 5 years off work by default (5–8 per client) + **$200,000** treatment gap. Early CI: 2 years + $30,000. |
 | P7 | 2026-12-13 | Disability income: 75% of gross monthly pay. |

@@ -1,0 +1,224 @@
+key,tab,section,table,column,label,kind,options,source,hint,new
+person.name,You,Personal Information,,,Name (as per NRIC / passport),text,,SINGPASS,,
+person.nric,You,Personal Information,,,NRIC / passport no.,text,,SINGPASS,Mask all but the last 4 characters,
+person.dob,You,Personal Information,,,Date of birth,date,,SINGPASS,,
+person.sex,You,Personal Information,,,Sex,choice,Male; Female,SINGPASS,,yes
+person.nationality,You,Personal Information,,,Nationality,text,,SINGPASS,,
+person.residency,You,Personal Information,,,Residency status,choice,Singapore Citizen; Permanent Resident; Foreigner,SINGPASS,,yes
+person.occupation,You,Personal Information,,,Occupation,text,,SINGPASS,,
+person.company,You,Personal Information,,,Company name,text,,SINGPASS,,
+person.employment_type,You,Personal Information,,,Employment type,choice,Employee; Self-employed; Both; Not working; Retired,CLIENT,,yes
+person.smoker,You,Personal Information,,,Smoking status,choice,Non-smoker; Smoker,CLIENT,,
+person.height_cm,You,Personal Information,,,Height (cm),number,,CLIENT,,
+person.weight_kg,You,Personal Information,,,Weight (kg),number,,CLIENT,,
+person.marital_status,You,Personal Information,,,Marital status,choice,Single; Married; Divorced; Widowed,SINGPASS,,
+person.education,You,Personal Information,,,Highest education level,choice,Primary & below; Secondary; O-Level; A-Level or Diploma; Degree & above,CLIENT,,
+person.mobile,You,Personal Information,,,Contact number,text,,SINGPASS,,
+person.email,You,Personal Information,,,Email,text,,SINGPASS,,
+person.address,You,Personal Information,,,Residential address,longtext,,SINGPASS,,
+person.housing_type,You,Personal Information,,,Home type,choice,HDB; Executive condominium; Private condominium; Landed; Renting; Living with family,SINGPASS,"Sets the long-term care cost: $2,500/month HDB, $4,500/month private",yes
+person.money_personality,You,Personal Information,,,Money personality,text,,ADVISOR,,
+person.risk_profile,You,Personal Information,,,Risk profile,choice,Conservative; Moderately Conservative; Moderately Aggressive; Aggressive,CLIENT,,
+person.risk_ability,You,Personal Information,,,Risk ability,choice,A: can take higher risk than my stated profile; B: matches or is lower than my stated profile,CLIENT,,yes
+person.cka_finance_qualification,You,Personal Information,,,CKA: academic or professional qualification in finance?,yesno,Yes; No,CLIENT,,yes
+person.cka_cis_transactions,You,Personal Information,,,CKA: 6+ transactions in collective investment schemes in the past 3 years?,yesno,Yes; No,CLIENT,,yes
+person.cka_finance_work,You,Personal Information,,,CKA: 3+ consecutive years working in finance in the past 10 years?,yesno,Yes; No,CLIENT,,yes
+person.target_retirement_age,You,Personal Information,,,Age you want to stop working,number,,CLIENT,,yes
+person.retirement_spending_today,You,Personal Information,,,Monthly spending you want in retirement (today's dollars),money,,CLIENT,,yes
+person.fi_age,You,Personal Information,,,Age you want to be financially independent (optional),number,,CLIENT,,yes
+family[].name,You,Family & Dependants,family,name,Name,text,,CLIENT,,
+family[].relationship,You,Family & Dependants,family,relationship,Relationship,choice,Spouse; Child; Parent; Sibling; Other,CLIENT,,
+family[].sex,You,Family & Dependants,family,sex,Sex,choice,Male; Female,CLIENT,,
+family[].dob,You,Family & Dependants,family,dob,Date of birth,date,,CLIENT,,
+family[].depends_on_you,You,Family & Dependants,family,depends_on_you,Depends on you?,yesno,Yes; No,CLIENT,,
+family[].monthly_support,You,Family & Dependants,family,monthly_support,Monthly support you give,money,,CLIENT,,
+family[].support_until_age,You,Family & Dependants,family,support_until_age,Support until their age,number,,CLIENT,,
+family[].income_monthly,You,Family & Dependants,family,income_monthly,Their monthly income,money,,CLIENT,,
+family[].notes,You,Family & Dependants,family,notes,Notes,text,,CLIENT,,
+goals[].term,You,Your Goals,goals,term,Term,choice,Short term (1–5 yrs); Medium term (5–20 yrs); Long term (>20 yrs),CLIENT,,
+goals[].goal,You,Your Goals,goals,goal,Savings goal,text,,CLIENT,,
+goals[].when,You,Your Goals,goals,when,Time horizon (when),text,,CLIENT,,
+goals[].purpose,You,Your Goals,goals,purpose,Purpose,text,,CLIENT,,
+goals[].amount,You,Your Goals,goals,amount,Amount (today's dollars),money,,CLIENT,,
+goals[].saved_so_far,You,Your Goals,goals,saved_so_far,Set aside so far,money,,CLIENT,,yes
+goals[].remarks,You,Your Goals,goals,remarks,Remarks,text,,CLIENT,,
+property_plans[].action,You,Property Plans,property_plans,action,Buy / sell / right-size,choice,Buy; Sell; Right-size,CLIENT,,
+property_plans[].when,You,Property Plans,property_plans,when,When (year),number,,CLIENT,,
+property_plans[].type,You,Property Plans,property_plans,type,Type,choice,HDB BTO; HDB resale; Executive condominium; Private condominium; Landed; Overseas,CLIENT,,
+property_plans[].budget,You,Property Plans,property_plans,budget,Target price / expected sale price,money,,CLIENT,,
+property_plans[].use,You,Property Plans,property_plans,use,Own stay or investment,choice,Own stay; Investment,CLIENT,,
+property_plans[].remarks,You,Property Plans,property_plans,remarks,Remarks,text,,CLIENT,,
+medical.q1_family_history,You,Medical History,,,"(1) Have any of your natural parents or siblings died or suffered from cancer, heart disease, stroke, high blood pressure, diabetes, kidney disease, mental disorder, tuberculosis or any hereditary disease?",yesno,Yes; No,CLIENT,,
+medical.q2_declined,You,Medical History,,,"(2) Has any of your applications or reinstatements for life, accident, disability, medical insurance or critical illness insurance ever been declined, postponed, or accepted with an extra premium or on special terms?",yesno,Yes; No,CLIENT,,
+medical.q3_claims,You,Medical History,,,"(3) Are you making or have you made any claims, including hospitalisation claims, on any policy with an insurer?",yesno,Yes; No,CLIENT,,
+medical.q4_conditions,You,Medical History,,,"(4) Have you ever had, been told you have, or been treated for: (a) diabetes, thyroid or other endocrine disease; (b) high blood pressure, high cholesterol, heart disease or chest pain; (c) stroke, epilepsy, neurological or mental condition; (d) hepatitis or liver disease; (e) lung disease or persistent cough; (f) kidney disease or blood/protein in urine; (g) lupus or other autoimmune disease; (h) growth, cysts, tumour or cancer; (i) hereditary disease or congenital abnormality; (j) unexplained weight change in the past year, or hospitalised / surgery in the last 2 years; (k) any other illness, disorder, injury, physical disability or abnormality?",yesno,Yes; No,CLIENT,,
+medical.q5_advice,You,Medical History,,,"(5) Have you ever sought medical advice, been investigated or been prescribed drugs for any condition other than common acute illness (e.g. cough and cold, flu, sprain, minor cuts)?",yesno,Yes; No,CLIENT,,
+medical.q6_ongoing,You,Medical History,,,"(6) Are you receiving or intending to receive medical treatment, further investigation, or to consult any doctor for any reason?",yesno,Yes; No,CLIENT,,
+medical.q7_female,You,Medical History,,,"(7) Female only: have you ever had any breast lump or disease, or obstetric or gynaecological abnormality (e.g. pregnancy complications, ovarian cysts, uterine fibroids)?",yesno,Yes; No,CLIENT,,
+medical.q8_overseas,You,Medical History,,,"(8) Are you or any life assured residing, or intending to reside, outside Singapore? If yes, state the country and name.",yesno,Yes; No,CLIENT,,
+medical.child_section,You,Medical History,,,"Child aged 1 and below: prematurity, birth events, follow-ups, last routine check",longtext,,CLIENT,Fill only for a life assured aged 1 and below,yes
+wealth.meaning,Wealth Insights,Wealth Questions,,,What does wealth mean to you?,longtext,,ADVISOR,,
+wealth.role,Wealth Insights,Wealth Questions,,,What role does it play in your life?,longtext,,ADVISOR,,
+wealth.want,Wealth Insights,Wealth Questions,,,What do you want?,longtext,,ADVISOR,,
+wealth.important,Wealth Insights,Wealth Questions,,,Is it important for you to be wealthy?,longtext,,ADVISOR,,
+wealth.upbringing,Wealth Insights,Wealth Questions,,,What happened in your family while growing up that shaped you in terms of money?,longtext,,ADVISOR,,
+wealth.good_manager,Wealth Insights,Wealth Questions,,,"Do you think you are a good money manager, and why?",longtext,,ADVISOR,,
+wealth.payday,Wealth Insights,Wealth Questions,,,What are the first 3 things you do when you receive your pay?,longtext,,ADVISOR,,
+wealth.decisions,Wealth Insights,Wealth Questions,,,What are some good and bad financial decisions you have made?,longtext,,ADVISOR,,
+wealth.fear,Wealth Insights,Wealth Questions,,,What is your biggest fear or worry when it comes to money and wealth?,longtext,,ADVISOR,,
+wealth.lifestyle,Wealth Insights,Wealth Questions,,,"Ideally, what is the kind of lifestyle you want?",longtext,,ADVISOR,,
+wealth.free_time,Wealth Insights,Wealth Questions,,,What do you want to spend more of your free time and money on?,longtext,,ADVISOR,,
+wealth.lack,Wealth Insights,Wealth Questions,,,What do you currently lack in your personal wealth management?,longtext,,ADVISOR,,
+wealth.value,Wealth Insights,Wealth Questions,,,How can I be of greatest value in your personal wealth journey?,longtext,,ADVISOR,,
+wealth.expectation,Wealth Insights,Wealth Questions,,,What is your expectation of me as your financial advisor?,longtext,,ADVISOR,,
+income.gross_salary,Cash Flow,Your Income,,,Gross salary,money,,SINGPASS,,
+income.take_home,Cash Flow,Your Income,,,Take-home salary,money,,CLIENT_AI,After CPF and deductions; check against bank credits,
+income.bonus,Cash Flow,Your Income,,,Bonus,money,,CLIENT,"How much, what's the formula, paid when",
+income.commission,Cash Flow,Your Income,,,Commission / variable pay,money,,CLIENT_AI,,yes
+income.rental,Cash Flow,Your Income,,,Rental income,money,,CLIENT_AI,,
+income.dividends_interest,Cash Flow,Your Income,,,Dividends and interest,money,,CLIENT_AI,,yes
+income.side,Cash Flow,Your Income,,,Side income / freelance,money,,CLIENT_AI,,yes
+income.family_support_received,Cash Flow,Your Income,,,Support received from family,money,,CLIENT_AI,,yes
+income.other,Cash Flow,Your Income,,,Other income,money,,CLIENT,,
+exp.family_contribution,Cash Flow,Your Expenses,,,Contributions to family expenses,money,,CLIENT_AI,,
+exp.parents_allowance,Cash Flow,Your Expenses,,,Allowance to parents,money,,CLIENT_AI,,yes
+exp.helper,Cash Flow,Your Expenses,,,Helper salary and levy,money,,CLIENT_AI,,yes
+exp.childcare_education,Cash Flow,Your Expenses,,,"Childcare, school fees and enrichment",money,,CLIENT_AI,,yes
+exp.bills_utilities,Cash Flow,Your Expenses,,,"Bills, subscriptions & utilities",money,,CLIENT_AI,"Streaming, apps, cloud, gym, telco",
+exp.housing_running,Cash Flow,Your Expenses,,,"Rent, conservancy / MCST, property tax",money,,CLIENT_AI,,yes
+exp.income_tax,Cash Flow,Your Expenses,,,Income tax,money,,SINGPASS,From IRAS notice / GIRO plan,
+exp.loans_instalments,Cash Flow,Your Expenses,,,Loans & any other instalments,money,,CLIENT_AI,"Cash part of mortgage, car loan, card instalments",
+exp.bnpl,Cash Flow,Your Expenses,,,"Buy now, pay later",money,,CLIENT_AI,"Atome, Grab PayLater, card instalment plans",yes
+exp.food,Cash Flow,Your Expenses,,,Food,money,,CLIENT_AI,"Groceries, eating out, delivery, kopi, bubble tea",
+exp.transport,Cash Flow,Your Expenses,,,Transport,money,,CLIENT_AI,"Public transport, Grab, car running costs",
+exp.insurance_cash,Cash Flow,Your Expenses,,,"Insurance premiums (protection, paid in cash)",money,,CLIENT_AI,CPF-paid premiums go on the CPF tab,
+exp.medical,Cash Flow,Your Expenses,,,Medical and dental out of pocket,money,,CLIENT_AI,,yes
+exp.charity,Cash Flow,Your Expenses,,,Charity & donations,money,,CLIENT_AI,,
+exp.gifts_festive,Cash Flow,Your Expenses,,,"Angbaos, weddings, birthdays, gifts",money,,CLIENT_AI,Ask about cash; it does not show in statements,yes
+exp.personal,Cash Flow,Your Expenses,,,Others / personal expenses,money,,CLIENT_AI,,
+exp.committed_savings,Cash Flow,Your Expenses,,,Committed savings / investments,money,,CLIENT_AI,"Regular savings plans, RSPs, CPF/SRS top-ups",
+exp.discretionary,Cash Flow,Your Expenses,,,"Discretionary: shopping, entertainment, travel",money,,CLIENT_AI,"Shopee, Lazada, 11.11, 12.12, holidays",
+exp.pets,Cash Flow,Your Expenses,,,Pets,money,,CLIENT_AI,,yes
+exp.other,Cash Flow,Your Expenses,,,Any other expenses,money,,CLIENT_AI,,
+exp.unexplained,Cash Flow,Your Expenses,,,Unexplained outflows found in the sweep,money,,CLIENT_AI,"PayNow with no payee, ATM cash",yes
+cpf.contrib_oa,CPF,Your CPF Contributions,,,Ordinary Account,money,,SINGPASS,,
+cpf.contrib_sa,CPF,Your CPF Contributions,,,Special Account,money,,SINGPASS,,
+cpf.contrib_ma,CPF,Your CPF Contributions,,,MediSave Account,money,,SINGPASS,,
+cpf.topup_voluntary,CPF,Your CPF Contributions,,,Voluntary top-ups (cash),money,,CLIENT_AI,,yes
+cpf.ded_oa_mortgage,CPF,Your CPF Deductions,,,CPF OA - Mortgage,money,,SINGPASS,,
+cpf.ded_oa_dps,CPF,Your CPF Deductions,,,CPF OA - Dependants' Protection Scheme,money,,SINGPASS,,
+cpf.ded_oa_hps,CPF,Your CPF Deductions,,,CPF OA - Home Protection Scheme,money,,SINGPASS,,
+cpf.ded_oa_investments,CPF,Your CPF Deductions,,,CPF OA - Investments,money,,SINGPASS,,
+cpf.ded_oa_education,CPF,Your CPF Deductions,,,CPF OA - Education loan,money,,SINGPASS,,yes
+cpf.ded_oa_others,CPF,Your CPF Deductions,,,CPF OA - Others,money,,SINGPASS,,
+cpf.ded_sa_investments,CPF,Your CPF Deductions,,,CPF SA - Investments,money,,SINGPASS,,
+cpf.ded_sa_others,CPF,Your CPF Deductions,,,CPF SA - Others,money,,SINGPASS,,
+cpf.ded_ma_msl,CPF,Your CPF Deductions,,,CPF MediSave - MediShield Life premiums,money,,SINGPASS,,
+cpf.ded_ma_ip,CPF,Your CPF Deductions,,,CPF MediSave - Private medical insurance premiums,money,,SINGPASS,,
+cpf.ded_ma_careshield,CPF,Your CPF Deductions,,,CPF MediSave - CareShield premiums,money,,SINGPASS,,
+cpf.ded_ma_careshield_supp,CPF,Your CPF Deductions,,,CPF MediSave - CareShield supplementary plan premiums,money,,SINGPASS,,
+cpf.ded_ma_family,CPF,Your CPF Deductions,,,CPF MediSave - Premiums for family members,money,,SINGPASS,,yes
+cpf.housing_principal_used,CPF,CPF Housing Usage,,,CPF used for housing (principal),money,,SINGPASS,,yes
+cpf.housing_accrued_interest,CPF,CPF Housing Usage,,,Accrued interest,money,,SINGPASS,,yes
+cpf.retirement_sum_choice,CPF,CPF LIFE (age 55 and above),,,Retirement sum set aside,choice,Basic; Full; Enhanced; Not yet 55,SINGPASS,,yes
+cpf.life_plan,CPF,CPF LIFE (age 55 and above),,,CPF LIFE plan,choice,Standard; Escalating; Basic; Not yet chosen,SINGPASS,,yes
+cpf.payout_start_age,CPF,CPF LIFE (age 55 and above),,,Payout start age,number,,CLIENT,,yes
+asset.cash,Assets & Liabilities,Your Assets,,,Cash / bank deposits,money,,CLIENT_AI,,
+asset.fd_tbills_ssb,Assets & Liabilities,Your Assets,,,"Fixed deposits, T-bills, Singapore Savings Bonds",money,,CLIENT_AI,,yes
+asset.ewallet,Assets & Liabilities,Your Assets,,,E-wallet balances,money,,CLIENT_AI,"PayLah, GrabPay, ShopeePay",yes
+asset.foreign_currency,Assets & Liabilities,Your Assets,,,Foreign currencies,money,,CLIENT_AI,,
+asset.foreign_accounts,Assets & Liabilities,Your Assets,,,Overseas bank accounts,money,,CLIENT_AI,,yes
+asset.cpf_oa,Assets & Liabilities,Your Assets,,,CPF OA balance,money,,SINGPASS,,
+asset.cpf_sa,Assets & Liabilities,Your Assets,,,CPF SA balance,money,,SINGPASS,,
+asset.cpf_ra,Assets & Liabilities,Your Assets,,,CPF RA balance (55 and above),money,,SINGPASS,,yes
+asset.cpf_ma,Assets & Liabilities,Your Assets,,,CPF MediSave balance,money,,SINGPASS,,
+asset.cpf_investments,Assets & Liabilities,Your Assets,,,CPF investment portfolio,money,,CLIENT_AI,,
+asset.home_value,Assets & Liabilities,Your Assets,,,Dwelling property valuation,money,,CLIENT,Recent transactions in the same block / estate,
+asset.investment_property,Assets & Liabilities,Your Assets,,,Investment property valuation,money,,CLIENT,,
+asset.stocks,Assets & Liabilities,Your Assets,,,Stock portfolio (CDP),money,,CLIENT_AI,,
+asset.brokerage,Assets & Liabilities,Your Assets,,,"Brokerage holdings (Tiger, moomoo, IBKR, others)",money,,CLIENT_AI,,yes
+asset.unit_trusts,Assets & Liabilities,Your Assets,,,Unit trust portfolio,money,,CLIENT_AI,"Which fund, bought at what price, current value",
+asset.bonds,Assets & Liabilities,Your Assets,,,Bonds portfolio,money,,CLIENT_AI,"Which bond, bought at what price, current value",
+asset.policy_cash_value,Assets & Liabilities,Your Assets,,,Insurance policies surrender value,money,,CLIENT_AI,Current surrender value,
+asset.business,Assets & Liabilities,Your Assets,,,Business ownership / shareholdings,money,,CLIENT,,
+asset.srs,Assets & Liabilities,Your Assets,,,Supplementary Retirement Scheme portfolio,money,,CLIENT_AI,"Bank, cash vs invested, current value",
+asset.esop_rsu,Assets & Liabilities,Your Assets,,,"Employee shares (ESOP / RSU), vested",money,,CLIENT_AI,,yes
+asset.crypto,Assets & Liabilities,Your Assets,,,Crypto,money,,CLIENT_AI,,yes
+asset.overseas_pension,Assets & Liabilities,Your Assets,,,Overseas pension / retirement accounts,money,,CLIENT_AI,,yes
+asset.money_lent,Assets & Liabilities,Your Assets,,,Money lent to others,money,,CLIENT,,yes
+asset.other_investments,Assets & Liabilities,Your Assets,,,Other investment assets,money,,CLIENT_AI,,
+asset.collectibles,Assets & Liabilities,Your Assets,,,Collectibles,money,,CLIENT,"Watches, wine, art, Bearbricks",
+asset.car,Assets & Liabilities,Your Assets,,,Car valuation,money,,CLIENT,sgcarmart guide price,
+asset.personal_items,Assets & Liabilities,Your Assets,,,Other personal-use items of value,money,,CLIENT,"Jewellery, gadgets, what could sell on Carousell",
+liab.mortgage_home,Assets & Liabilities,Your Liabilities,,,Outstanding mortgage (dwelling property),money,,CLIENT_AI,"Rate, tenure, lock-in end, HDB or bank",
+liab.mortgage_investment,Assets & Liabilities,Your Liabilities,,,Outstanding mortgage (investment property),money,,CLIENT_AI,,
+liab.car,Assets & Liabilities,Your Liabilities,,,Car loan,money,,CLIENT_AI,,
+liab.study,Assets & Liabilities,Your Liabilities,,,Study loan,money,,CLIENT_AI,,
+liab.renovation,Assets & Liabilities,Your Liabilities,,,Renovation loan,money,,CLIENT_AI,,
+liab.instalments,Assets & Liabilities,Your Liabilities,,,Instalment packages,money,,CLIENT_AI,,
+liab.credit_card,Assets & Liabilities,Your Liabilities,,,Credit card balances carried,money,,CLIENT_AI,,yes
+liab.bnpl,Assets & Liabilities,Your Liabilities,,,"Buy now, pay later balances",money,,CLIENT_AI,,yes
+liab.policy_loans,Assets & Liabilities,Your Liabilities,,,Policy loans,money,,CLIENT_AI,,yes
+liab.tax_owed,Assets & Liabilities,Your Liabilities,,,Income tax owed,money,,SINGPASS,,yes
+liab.family_loans,Assets & Liabilities,Your Liabilities,,,Loans from family / friends,money,,CLIENT,,yes
+liab.guarantor,Assets & Liabilities,Your Liabilities,,,Guarantees you have signed (contingent),money,,CLIENT,,yes
+liab.others,Assets & Liabilities,Your Liabilities,,,Others,money,,CLIENT,,
+policies[].company,Current Insurance,Existing Portfolio,policies,company,Company,text,,CLIENT,,
+policies[].policy_name,Current Insurance,Existing Portfolio,policies,policy_name,Policy name,text,,CLIENT,,
+policies[].life_assured,Current Insurance,Existing Portfolio,policies,life_assured,Life assured,text,,CLIENT,,yes
+policies[].owner,Current Insurance,Existing Portfolio,policies,owner,Policy owner,text,,CLIENT,,yes
+policies[].start_date,Current Insurance,Existing Portfolio,policies,start_date,Start date,date,,CLIENT,,
+policies[].cover_end_age,Current Insurance,Existing Portfolio,policies,cover_end_age,Cover to age,number,,CLIENT,,yes
+policies[].premium_end_age,Current Insurance,Existing Portfolio,policies,premium_end_age,Premiums until age,number,,CLIENT,,yes
+policies[].type,Current Insurance,Existing Portfolio,policies,type,Policy type / purpose,choice,Term; Whole life; Endowment; ILP; Integrated Shield; Rider; CI standalone; Personal accident; Disability income; Long-term care supplement; Group / employee benefit; Dependants' Protection Scheme; Home Protection Scheme; Annuity; Other,CLIENT,,
+policies[].death,Current Insurance,Existing Portfolio,policies,death,Death,money,,CLIENT,,
+policies[].tpd,Current Insurance,Existing Portfolio,policies,tpd,TPD,money,,CLIENT,,yes
+policies[].ti,Current Insurance,Existing Portfolio,policies,ti,Terminal illness,money,,CLIENT,,
+policies[].early_ci,Current Insurance,Existing Portfolio,policies,early_ci,Early / multi-pay CI,money,,CLIENT,,
+policies[].ci,Current Insurance,Existing Portfolio,policies,ci,Critical illness,money,,CLIENT,,
+policies[].ci_accelerated,Current Insurance,Existing Portfolio,policies,ci_accelerated,CI accelerates death cover?,yesno,Yes; No,CLIENT,,yes
+policies[].accidental_death,Current Insurance,Existing Portfolio,policies,accidental_death,Accidental death,money,,CLIENT,,
+policies[].accidental_disablement,Current Insurance,Existing Portfolio,policies,accidental_disablement,Accidental permanent disablement,money,,CLIENT,,
+policies[].hospital,Current Insurance,Existing Portfolio,policies,hospital,Hospital & surgical / medical reimbursement,text,,CLIENT,,
+policies[].ward_tier,Current Insurance,Existing Portfolio,policies,ward_tier,Hospital plan ward,choice,Private; A; B1; B2/C; None,CLIENT,,yes
+policies[].disability_income,Current Insurance,Existing Portfolio,policies,disability_income,Loss of income (monthly),money,,CLIENT,,
+policies[].ltc_monthly,Current Insurance,Existing Portfolio,policies,ltc_monthly,Long-term care (monthly),money,,CLIENT,,yes
+policies[].riders,Current Insurance,Existing Portfolio,policies,riders,Riders & other features,text,,CLIENT,,
+policies[].annual_premium,Current Insurance,Existing Portfolio,policies,annual_premium,Annual premium,money,,CLIENT,,
+policies[].premium_paid_from,Current Insurance,Existing Portfolio,policies,premium_paid_from,Premium paid from,choice,Cash; CPF OA; MediSave; SRS; Employer,CLIENT,,yes
+policies[].cash_value_now,Current Insurance,Existing Portfolio,policies,cash_value_now,Net surrender value now,money,,CLIENT,,yes
+policies[].cash_value_65,Current Insurance,Existing Portfolio,policies,cash_value_65,Cash value at 65,money,,CLIENT,,
+policies[].nominations,Current Insurance,Existing Portfolio,policies,nominations,Nominations done?,yesno,Yes; No,CLIENT,,
+policies[].remarks,Current Insurance,Existing Portfolio,policies,remarks,Remarks,text,,CLIENT,,
+servicing_records[].date,Servicing,Client Servicing Records,servicing_records,date,Date of appointment,date,,CLIENT,,
+servicing_records[].details,Servicing,Client Servicing Records,servicing_records,details,Details of appointment,text,,CLIENT,,
+servicing_records[].done,Servicing,Client Servicing Records,servicing_records,done,What was done,text,,CLIENT,,
+servicing_records[].outstanding,Servicing,Client Servicing Records,servicing_records,outstanding,What is outstanding,text,,CLIENT,,
+servicing_records[].next_date,Servicing,Client Servicing Records,servicing_records,next_date,Next appointment date,date,,CLIENT,,
+roadmap[].item,Servicing,Client Servicing Roadmap: 3 to 5 Years Horizon Scan,roadmap,item,Outstanding item,text,,CLIENT,,
+roadmap[].action,Servicing,Client Servicing Roadmap: 3 to 5 Years Horizon Scan,roadmap,action,What needs to be done,text,,CLIENT,,
+roadmap[].when,Servicing,Client Servicing Roadmap: 3 to 5 Years Horizon Scan,roadmap,when,When,date,,CLIENT,,
+roadmap[].program_part,Servicing,Client Servicing Roadmap: 3 to 5 Years Horizon Scan,roadmap,program_part,Which part of Affluence Program,text,,CLIENT,,
+roadmap[].owner,Servicing,Client Servicing Roadmap: 3 to 5 Years Horizon Scan,roadmap,owner,Who,choice,Client; Advisor; Both,CLIENT,,yes
+roadmap[].status,Servicing,Client Servicing Roadmap: 3 to 5 Years Horizon Scan,roadmap,status,Status,choice,Not started; In progress; Done,CLIENT,,yes
+roadmap[].next_date,Servicing,Client Servicing Roadmap: 3 to 5 Years Horizon Scan,roadmap,next_date,Next appointment date,date,,CLIENT,,
+decisions[].date,Servicing,Decisions,decisions,date,Date,date,,CLIENT,,
+decisions[].recommendation,Servicing,Decisions,decisions,recommendation,Recommendation,text,,CLIENT,,
+decisions[].gap_addressed,Servicing,Decisions,decisions,gap_addressed,Gap it addresses,text,,CLIENT,,
+decisions[].decision,Servicing,Decisions,decisions,decision,Client decision,choice,Accepted; Deferred; Declined,CLIENT,,
+decisions[].reason,Servicing,Decisions,decisions,reason,Client's reason,text,,CLIENT,,
+decisions[].product,Servicing,Decisions,decisions,product,Product / action taken,text,,CLIENT,,
+decisions[].premium_or_amount,Servicing,Decisions,decisions,premium_or_amount,Premium / amount,money,,CLIENT,,
+estate.cpf_nomination,Servicing,Estate Planning Matters,,,CPF nomination,yesno,Yes; No,CLIENT,,
+estate.insurance_nomination,Servicing,Estate Planning Matters,,,Insurance policies nomination,yesno,Yes; No,CLIENT,,
+estate.lpa,Servicing,Estate Planning Matters,,,LPA,yesno,Yes; No,CLIENT,,
+estate.amd_acp,Servicing,Estate Planning Matters,,,AMD & advance care planning,yesno,Yes; No,CLIENT,,
+estate.will,Servicing,Estate Planning Matters,,,Will,yesno,Yes; No,CLIENT,,
+estate.trust,Servicing,Estate Planning Matters,,,Trust,yesno,Yes; No,CLIENT,,
+estate.letter_of_wishes,Servicing,Estate Planning Matters,,,Letter of wishes,yesno,Yes; No,CLIENT,,yes
+estate.digital_assets,Servicing,Estate Planning Matters,,,Digital assets plan,yesno,Yes; No,CLIENT,,yes
+reviews[].as_at,Reviews,Review Snapshots,reviews,as_at,As at,date,,APP,,
+reviews[].engine_version,Reviews,Review Snapshots,reviews,engine_version,Engine version,text,,APP,,
+reviews[].net_worth,Reviews,Review Snapshots,reviews,net_worth,Net worth,money,,APP,,
+reviews[].snapshot_file,Reviews,Review Snapshots,reviews,snapshot_file,Frozen copy (Drive link),text,,APP,,
+reviews[].notes,Reviews,Review Snapshots,reviews,notes,Notes,text,,APP,,

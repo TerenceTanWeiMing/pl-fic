@@ -17,6 +17,7 @@ person.mobile,You,Personal Information,,,Contact number,text,,SINGPASS,,
 person.email,You,Personal Information,,,Email,text,,SINGPASS,,
 person.address,You,Personal Information,,,Residential address,longtext,,SINGPASS,,
 person.housing_type,You,Personal Information,,,Home type,choice,HDB; Executive condominium; Private condominium; Landed; Renting; Living with family,SINGPASS,"Sets the long-term care cost: $2,500/month HDB, $4,500/month private",yes
+person.ward_wanted,You,Personal Information,,,Hospital ward you would want,choice,Private; A; B1; B2/C,CLIENT,Checked against your hospital plan,yes
 person.money_personality,You,Personal Information,,,Money personality,text,,ADVISOR,,
 person.risk_profile,You,Personal Information,,,Risk profile,choice,Conservative; Moderately Conservative; Moderately Aggressive; Aggressive,CLIENT,,
 person.risk_ability,You,Personal Information,,,Risk ability,choice,A: can take higher risk than my stated profile; B: matches or is lower than my stated profile,CLIENT,,yes
@@ -134,7 +135,9 @@ asset.cpf_ra,Assets & Liabilities,Your Assets,,,CPF RA balance (55 and above),mo
 asset.cpf_ma,Assets & Liabilities,Your Assets,,,CPF MediSave balance,money,,SINGPASS,,
 asset.cpf_investments,Assets & Liabilities,Your Assets,,,CPF investment portfolio,money,,CLIENT_AI,,
 asset.home_value,Assets & Liabilities,Your Assets,,,Dwelling property valuation,money,,CLIENT,Recent transactions in the same block / estate,
+asset.home_share,Assets & Liabilities,Your Assets,,,Your share of the home,percent,,CLIENT,100% if the home is in your name only,yes
 asset.investment_property,Assets & Liabilities,Your Assets,,,Investment property valuation,money,,CLIENT,,
+asset.investment_property_share,Assets & Liabilities,Your Assets,,,Your share of the investment property,percent,,CLIENT,,yes
 asset.stocks,Assets & Liabilities,Your Assets,,,Stock portfolio (CDP),money,,CLIENT_AI,,
 asset.brokerage,Assets & Liabilities,Your Assets,,,"Brokerage holdings (Tiger, moomoo, IBKR, others)",money,,CLIENT_AI,,yes
 asset.unit_trusts,Assets & Liabilities,Your Assets,,,Unit trust portfolio,money,,CLIENT_AI,"Which fund, bought at what price, current value",
@@ -150,6 +153,7 @@ asset.other_investments,Assets & Liabilities,Your Assets,,,Other investment asse
 asset.collectibles,Assets & Liabilities,Your Assets,,,Collectibles,money,,CLIENT,"Watches, wine, art, Bearbricks",
 asset.car,Assets & Liabilities,Your Assets,,,Car valuation,money,,CLIENT,sgcarmart guide price,
 asset.personal_items,Assets & Liabilities,Your Assets,,,Other personal-use items of value,money,,CLIENT,"Jewellery, gadgets, what could sell on Carousell",
+liab.mortgage_home_from,Assets & Liabilities,Your Liabilities,,,Home loan from,choice,HDB; Bank,CLIENT_AI,,yes
 liab.mortgage_home,Assets & Liabilities,Your Liabilities,,,Outstanding mortgage (dwelling property),money,,CLIENT_AI,"Rate, tenure, lock-in end, HDB or bank",
 liab.mortgage_investment,Assets & Liabilities,Your Liabilities,,,Outstanding mortgage (investment property),money,,CLIENT_AI,,
 liab.car,Assets & Liabilities,Your Liabilities,,,Car loan,money,,CLIENT_AI,,
@@ -226,6 +230,31 @@ estate.will,Servicing,Estate Planning Matters,,,Will,yesno,Yes; No,CLIENT,,
 estate.trust,Servicing,Estate Planning Matters,,,Trust,yesno,Yes; No,CLIENT,,
 estate.letter_of_wishes,Servicing,Estate Planning Matters,,,Letter of wishes,yesno,Yes; No,CLIENT,,yes
 estate.digital_assets,Servicing,Estate Planning Matters,,,Digital assets plan,yesno,Yes; No,CLIENT,,yes
+plan.retirement_age,Plan Settings,Planning Assumptions,,,Retirement age used in the plan,number,,ADVISOR,Blank uses the client's stated age on the You tab,yes
+plan.planning_horizon_age,Plan Settings,Planning Assumptions,,,Plan until age,number,,ADVISOR,House method: 95,yes
+plan.inflation_general,Plan Settings,Planning Assumptions,,,Inflation: general,percent,,ADVISOR,House method: 2%,yes
+plan.inflation_medical,Plan Settings,Planning Assumptions,,,Inflation: medical,percent,,ADVISOR,,yes
+plan.inflation_education,Plan Settings,Planning Assumptions,,,Inflation: education,percent,,ADVISOR,,yes
+plan.wage_growth,Plan Settings,Planning Assumptions,,,Pay growth a year,percent,,ADVISOR,No house value: it depends on the job. Type it for every client,yes
+plan.return_cash,Plan Settings,Planning Assumptions,,,Return on spare cash,percent,,ADVISOR,House method: 2% unless actually invested,yes
+plan.return_portfolio_pre,Plan Settings,Planning Assumptions,,,Investment return before retirement,percent,,ADVISOR,,yes
+plan.return_portfolio_post,Plan Settings,Planning Assumptions,,,Investment return after retirement,percent,,ADVISOR,,yes
+plan.discount_rate_real,Plan Settings,Planning Assumptions,,,Real discount rate (protection needs),percent,,ADVISOR,House method: 2%,yes
+plan.emergency_target_months,Plan Settings,Planning Assumptions,,,Emergency fund (months of spending),number,,ADVISOR,,yes
+plan.severe_ci_years,Plan Settings,Planning Assumptions,,,Severe CI: years off work,number,,ADVISOR,House method: 5 (5 to 8 per client),yes
+plan.legacy_wish,Plan Settings,Planning Assumptions,,,Legacy the client wants to leave,money,,CLIENT,Optional; used in the death need,yes
+check.income,Plan Settings,Lists Confirmed Complete,,,Income,yesno,Yes; No,ADVISOR,,yes
+check.expenses,Plan Settings,Lists Confirmed Complete,,,Expenses,yesno,Yes; No,ADVISOR,,yes
+check.savings_plans,Plan Settings,Lists Confirmed Complete,,,Regular savings and investment plans,yesno,Yes; No,ADVISOR,,yes
+check.cash,Plan Settings,Lists Confirmed Complete,,,Cash and deposits,yesno,Yes; No,ADVISOR,,yes
+check.investments,Plan Settings,Lists Confirmed Complete,,,Investments,yesno,Yes; No,ADVISOR,,yes
+check.property,Plan Settings,Lists Confirmed Complete,,,Property,yesno,Yes; No,ADVISOR,,yes
+check.personal_assets,Plan Settings,Lists Confirmed Complete,,,Car and personal items,yesno,Yes; No,ADVISOR,,yes
+check.business,Plan Settings,Lists Confirmed Complete,,,Business interests,yesno,Yes; No,ADVISOR,,yes
+check.liabilities,Plan Settings,Lists Confirmed Complete,,,Loans and debts,yesno,Yes; No,ADVISOR,,yes
+check.policies,Plan Settings,Lists Confirmed Complete,,,Insurance policies,yesno,Yes; No,ADVISOR,,yes
+check.dependants,Plan Settings,Lists Confirmed Complete,,,People the client supports,yesno,Yes; No,ADVISOR,,yes
+check.estate,Plan Settings,Lists Confirmed Complete,,,Estate documents,yesno,Yes; No,ADVISOR,,yes
 reviews[].as_at,Reviews,Review Snapshots,reviews,as_at,As at,date,,APP,,
 reviews[].engine_version,Reviews,Review Snapshots,reviews,engine_version,Engine version,text,,APP,,
 reviews[].net_worth,Reviews,Review Snapshots,reviews,net_worth,Net worth,money,,APP,,

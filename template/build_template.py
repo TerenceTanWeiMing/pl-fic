@@ -2,17 +2,19 @@
 
     python template/build_template.py
 
-Writes template/PL-FIC-TEMPLATE.xlsx (upload to Google Drive, open as Google Sheets)
-and template/fields.csv. Never edit those two by hand.
+Writes template/PL-FIC-TEMPLATE.xlsx (upload to Google Drive, open as Google Sheets),
+template/fields.csv and template/fields.json (key -> kind, read by the app). Never edit those three by hand.
 
 Sheet contract the app relies on (column A is hidden and holds keys):
   section:<title>        section banner row
+  cols:<k1>,<k2>,...     header row of a single-value section; column keys for C, D, ...
   <key>                  single-value line; values start in column C
   table:<key>            hidden row; columns B.. hold the column keys
   <key>[n]               data row n (1-based) of a table
   end:<key>              end of a table
 """
 import csv
+import json
 import os
 import sys
 
@@ -32,7 +34,26 @@ APP = PatternFill("solid", fgColor="EFEFEF")
 THIN = Side(style="thin", color="D9D9D9")
 BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 SOURCE_OPTS = ["Singpass", "Client", "Client's AI", "Advisor", "App"]
+BUCKET_OPTS = ["Emergency cash", "Happiness", "Short term", "Mid term", "Long term", "Opportunity", "Not assigned"]
 FMT = {"money": '"$"#,##0.00', "percent": "0.00%", "date": "dd/mm/yyyy", "number": "0.##"}
+
+# Column keys for single-value sections. The app reads these (hidden column A of the header row, "cols:a,b,c"),
+# never the visible header text, so a header can be reworded without breaking the reader.
+COL_KEYS = {
+    "Answer": "value", "Yes / No": "value", "Client's words": "value", "Amount": "value", "Amount outstanding": "value",
+    "Value": "value", "Complete?": "value", "Done?": "value", "Monthly": "monthly",
+    "Annual / one-time": "annual", "Annual": "annual", "Interest / return": "rate", "Interest rate": "rate",
+    "Monthly instalment (cash)": "instalment_cash", "Monthly instalment (CPF)": "instalment_cpf", "Loan ends": "ends",
+    "Remarks": "remarks", "Remarks & details": "remarks", "Remarks (tenure, lock-in end)": "remarks",
+    "Details if yes": "remarks", "Source": "source", "As of": "as_of", "When": "when",
+    "What needs to be done": "todo", "Purpose (Six Accounts)": "bucket",
+}
+
+
+def col_key(header):
+    if header not in COL_KEYS:
+        raise SystemExit(f"no column key for header {header!r}: add it to COL_KEYS")
+    return COL_KEYS[header]
 
 
 def options_for(item):
@@ -83,6 +104,7 @@ def build():
                 r += 1
             cols = sec.get("cols", [])
             if sec.get("items"):
+                ws.cell(r, 1, "cols:" + ",".join(col_key(h) for h in cols))
                 ws.cell(r, 2, "Item").font = Font(bold=True)
                 ws.cell(r, 2).fill = HEAD
                 for j, h in enumerate(cols):
@@ -106,14 +128,22 @@ def build():
                         is_value_col = j == 0 or (h.lower().startswith("annual") and it["kind"] == "money")
                         if h == "Source":
                             add_list_validation(ws, dv_cache, SOURCE_OPTS, cell.coordinate)
-                        elif h == "As of" or h == "When":
+                        elif h == "Purpose (Six Accounts)":
+                            add_list_validation(ws, dv_cache, BUCKET_OPTS, cell.coordinate)
+                        elif h in ("As of", "When", "Loan ends"):
                             cell.number_format = FMT["date"]
+                        elif h.startswith("Monthly instalment"):
+                            cell.number_format = FMT["money"]
+                        elif h in ("Interest / return", "Interest rate"):
+                            cell.number_format = FMT["percent"]
                         elif is_value_col:
                             if it["kind"] in FMT:
                                 cell.number_format = FMT[it["kind"]]
                             opts = options_for(it)
                             if opts:
                                 add_list_validation(ws, dv_cache, opts, cell.coordinate)
+                    if it.get("default") is not None:
+                        ws.cell(r, 3, it["default"])
                     if it["hint"]:
                         ws.cell(r, hint_col, it["hint"]).font = Font(italic=True, color="666666", size=9)
                     if it["kind"] == "longtext" or len(it["label"]) > 120:
@@ -172,6 +202,9 @@ def build():
         w = csv.DictWriter(f, fieldnames=list(rows_out[0].keys()))
         w.writeheader()
         w.writerows(rows_out)
+    with open(os.path.join(HERE, "fields.json"), "w") as f:
+        json.dump({x["key"]: x["kind"] for x in rows_out}, f, indent=0)
+        f.write("\n")
     keys = [x["key"] for x in rows_out]
     dupes = {k for k in keys if keys.count(k) > 1}
     if dupes:

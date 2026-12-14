@@ -1,0 +1,10 @@
+{
+  "source": "TerenceTanWeiMing/paraplanner",
+  "commit": "f856c35a8198b145f38caf7362abcc72fbb106d8",
+  "engine_version": "0.22.1",
+  "contract_version": "1.26.0",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_files": 28,
+  "sha256": "880779972a31622d89da3dd97d5cfd61083e922b7950453b27a9dce951fc1048",
+  "note": "PROMOTED: Property contract 1.26.0 / engine 0.22.1 at f856c35a8198b145f38caf7362abcc72fbb106d8, verified ancestor of paraplanner origin/main. Regenerate with scripts/revendor-fx-126.sh; engine promotion does not authorize website release."
+}

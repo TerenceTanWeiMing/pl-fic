@@ -1,0 +1,16 @@
+{
+  "commit": "f856c35a8198b145f38caf7362abcc72fbb106d8",
+  "status": "PROMOTED",
+  "main_ref": "origin/main",
+  "main_commit": "f856c35a8198b145f38caf7362abcc72fbb106d8",
+  "source_sha256": {
+    "contract/released/1.26.0.json": "e3d3c850a29bcf8cba6fff83e07764b10f3b5c73c3b537c7ff2b96200df8b3b2",
+    "contract/drops/1.26.0/contract.json": "e3d3c850a29bcf8cba6fff83e07764b10f3b5c73c3b537c7ff2b96200df8b3b2",
+    "contract/drops/1.26.0/MIGRATION.md": "78c8be234b37b0462b859770886762719e46e3de326da618b8db96820031f1ea",
+    "engine/src/calcs/property.ts": "504f784f0e5c29e60f64e0a7c182cb70426d402bc309c2a0fe7904022b743b96",
+    "registry/codes.yaml": "39706381fd2b836aa89bf1629793b1fc7fb32537d311d92692da39ee2177cd71",
+    "registry/data_dictionary.yaml": "44dfd8cff7ff0d4b2b9ecaa8dab66a9d3fb7b0daf15e593b8ec80f4b9c989264",
+    "registry/calculations/09_investment_property_estate.yaml": "2213ccbc71284950271a1cc1e6fa14fb34592a555ac47319af7ff68fc85b8117"
+  },
+  "migration_note": "Source MIGRATION.md is preserved byte-for-byte, including its historical candidate header. Promotion status is established by the exact source SHA on origin/main, not that historical header."
+}

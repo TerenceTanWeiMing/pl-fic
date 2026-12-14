@@ -1,0 +1,366 @@
+{
+ "schema": "pi-fic/client-file/0.3",
+ "title": "Single employee, 45, CPF + SRS + portfolio + cash (synthetic; no real client data)",
+ "assumption_provenance": "ILLUSTRATIVE_TEST_INPUT — synthetic reference-client assumptions for fixtures; not PI doctrine (PD-014)",
+ "client_file": {
+  "id": "RC-01",
+  "as_of_date": "2026-01-01",
+  "primary_person_id": "P1",
+  "in_scope_person_ids": [
+   "P1"
+  ],
+  "jurisdiction": "SG",
+  "base_currency": "SGD"
+ },
+ "persons": [
+  {
+   "id": "P1",
+   "date_of_birth": "1981-01-01",
+   "sex": "MALE",
+   "cpf_residency_status": "SC",
+   "employment_status": "EMPLOYED"
+  }
+ ],
+ "role_assignments": [
+  {
+   "id": "RA-1",
+   "person_id": "P1",
+   "resource_type": "IncomeStream",
+   "resource_id": "S1",
+   "role": "INCOME_RECIPIENT"
+  },
+  {
+   "id": "RA-2",
+   "person_id": "P1",
+   "resource_type": "CashAccount",
+   "resource_id": "C1",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-3",
+   "person_id": "P1",
+   "resource_type": "CashAccount",
+   "resource_id": "C2",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-4",
+   "person_id": "P1",
+   "resource_type": "InvestmentAccount",
+   "resource_id": "I1",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-5",
+   "person_id": "P1",
+   "resource_type": "ContributionPlan",
+   "resource_id": "K1",
+   "role": "CONTRIBUTOR"
+  }
+ ],
+ "income_streams": [
+  {
+   "id": "S1",
+   "type": "EMPLOYMENT",
+   "frequency": "MONTHLY",
+   "ordinary_wage_monthly": "7500",
+   "additional_wages_annual": "15000",
+   "aw_payment_months": [
+    12
+   ],
+   "cpf_liable": true,
+   "is_variable": false,
+   "tax_treatment": "TAXABLE_EMPLOYMENT"
+  }
+ ],
+ "contribution_plans": [
+  {
+   "id": "K1",
+   "type": "REGULAR_INVESTMENT",
+   "destination_resource_id": "I1",
+   "amount": "1000",
+   "frequency": "MONTHLY",
+   "start_date": "2026-01-01",
+   "end_date": "2043-12-31",
+   "funding_source": "CASH",
+   "is_committed": false
+  }
+ ],
+ "cash_accounts": [
+  {
+   "id": "C1",
+   "account_type": "SAVINGS",
+   "currency": "SGD",
+   "balance": {
+    "state": "KNOWN",
+    "value": "40000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "six_account_bucket": "E_CASH"
+  },
+  {
+   "id": "C2",
+   "account_type": "SAVINGS",
+   "currency": "SGD",
+   "balance": {
+    "state": "KNOWN",
+    "value": "30000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "six_account_bucket": "LONG_TERM"
+  }
+ ],
+ "investment_accounts": [
+  {
+   "id": "I1",
+   "wrapper": "CASH",
+   "six_account_bucket": "LONG_TERM"
+  }
+ ],
+ "holdings": [
+  {
+   "id": "H1",
+   "account_id": "I1",
+   "instrument_name": "Balanced fund (synthetic)",
+   "asset_class": "MIXED_FUND",
+   "currency": "SGD",
+   "market_value_local": {
+    "state": "KNOWN",
+    "value": "150000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   }
+  }
+ ],
+ "cpf_members": [
+  {
+   "person_id": "P1",
+   "oa_balance": "120000",
+   "sa_balance": "65000",
+   "ma_balance": "55000",
+   "ra_balance": "0",
+   "balances_as_of": "2025-12-31",
+   "retirement_sum_elected": "NOT_YET_FORMED",
+   "payouts_started": false
+  }
+ ],
+ "srs_accounts": [
+  {
+   "id": "SRS:P1",
+   "person_id": "P1",
+   "first_contribution_date": "2019-06-01",
+   "cash_balance": {
+    "state": "KNOWN",
+    "value": "60000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "investment_account_ids": [],
+   "withdrawals_started": false
+  }
+ ],
+ "list_completeness": [
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "INCOME_STREAMS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "CASH_ACCOUNTS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "INVESTMENTS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "CONTRIBUTION_PLANS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "LIABILITIES",
+   "state": "NONE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "PROPERTIES",
+   "state": "NONE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "BUSINESS_INTERESTS",
+   "state": "NONE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "POLICIES",
+   "state": "UNKNOWN",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-01",
+   "list_key": "EXPENSES",
+   "state": "UNKNOWN",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  }
+ ],
+ "planning_basis": {
+  "method_selections": {
+   "retirement_capital_method": "DEPLETION_PV",
+   "portfolio_income_method": "UNSELECTED"
+  },
+  "pi_policy_version": "0.3-provisional"
+ },
+ "scenarios": [
+  {
+   "id": "BASE",
+   "name": "Base",
+   "assumptions": {
+    "assume.inflation.general": "0.025",
+    "assume.wage_growth": "0.03",
+    "assume.return.cash": "0.01",
+    "assume.return.by_asset_class": {
+     "MIXED_FUND": "0.05"
+    },
+    "assume.return.pre_retirement_portfolio": "0.05",
+    "assume.return.post_retirement_portfolio": "0.04",
+    "assume.withdrawal_rate": "0.04",
+    "assume.retirement_age": 63,
+    "assume.planning_horizon_age": 90,
+    "assume.retirement_spending_today_monthly": "4500",
+    "assume.cpf_life.plan": "STANDARD",
+    "assume.cpf_life.start_age": 65,
+    "assume.srs.return": "0.03",
+    "assume.srs.withdrawal_plan": {
+     "start_age": 63,
+     "years": 10,
+     "pattern": "LEVEL"
+    },
+    "assume.ext.cpf_retirement_sums": "GROW_AT:last_announced_increment",
+    "assume.ext.cpf_bhs": "GROW_AT:last_announced_increment",
+    "assume.ext.cpf_interest_rates": "HOLD_LAST",
+    "assume.ext.cpf_ow_ceiling": "LAW_AS_IS",
+    "assume.ext.cpf_life_anchors": "BY_RA_AMOUNT",
+    "assume.cpf_withdrawal_at_55_plan": "NONE",
+    "assume.cpf_topups": []
+   },
+   "resource_treatments": [
+    {
+     "resource_id": "C1",
+     "treatment": "EXCLUDED",
+     "basis": "E_CASH designation"
+    },
+    {
+     "resource_id": "C2",
+     "treatment": "CAPITAL",
+     "share": 1
+    },
+    {
+     "resource_id": "I1",
+     "treatment": "CAPITAL",
+     "share": 1
+    },
+    {
+     "resource_id": "CPF_OA:P1",
+     "treatment": "CAPITAL",
+     "basis": "available at max(55th birthday, R)"
+    },
+    {
+     "resource_id": "CPF_RA:P1",
+     "treatment": "INCOME_STREAM",
+     "basis": "CPF LIFE (CPF-009)"
+    },
+    {
+     "resource_id": "CPF_MA:P1",
+     "treatment": "EXCLUDED",
+     "basis": "statutory restriction"
+    },
+    {
+     "resource_id": "SRS:P1",
+     "treatment": "CAPITAL_TO_INCOME",
+     "basis": "SRS_WINDOW 10 years from 63"
+    }
+   ]
+  },
+  {
+   "id": "PORTFOLIO_DRAWDOWN",
+   "based_on": "BASE",
+   "method_overrides": {
+    "portfolio_income_method": "DRAWDOWN"
+   },
+   "resource_treatment_overrides": [
+    {
+     "resource_id": "I1",
+     "treatment": "CAPITAL_TO_INCOME",
+     "share": 1,
+     "basis": "PORTFOLIO"
+    }
+   ],
+   "note": "I1 converted to income by the active portfolio_income_method instead of pooled as capital (exercises the chained toggles)"
+  },
+  {
+   "id": "PORTFOLIO_AMORTISING",
+   "based_on": "BASE",
+   "assumption_overrides": {
+    "assume.amortising_term_years": 20
+   },
+   "method_overrides": {
+    "portfolio_income_method": "AMORTISING_DEPLETION"
+   },
+   "resource_treatment_overrides": [
+    {
+     "resource_id": "I1",
+     "treatment": "CAPITAL_TO_INCOME",
+     "share": 1,
+     "basis": "PORTFOLIO"
+    }
+   ],
+   "note": "I1 spent down over a stated 20-year term (AMORTISING_DEPLETION): the third portfolio-income method, exercising a term parameter rather than a rate"
+  },
+  {
+   "id": "UNSELECTED_METHOD",
+   "based_on": "BASE",
+   "method_overrides": {
+    "retirement_capital_method": "UNSELECTED"
+   },
+   "note": "no retirement_capital_method selected: canonical required capital and RET-009/RET-010 NOT_READY(METHOD_NOT_SELECTED); compare view still available"
+  }
+ ]
+}

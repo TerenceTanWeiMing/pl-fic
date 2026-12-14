@@ -29,6 +29,14 @@ Each decision: id · date · decision · why. Change a decision by adding a new 
 | P8 | 2026-12-13 | Care cost: **$4,500/month private property, $2,500/month HDB** (today's dollars). |
 | P9 | 2026-12-13 | TPD horizons: living costs to retirement age; care costs to age 85; care cost net of CareShield Life payout. |
 | T1 | 2026-12-13 | Master sheet follows the owner's FIC line items and tab order, plus missing Singapore items. Input only; no formulas. |
+| H5 | 2026-12-14 | TPD and terminal illness on a policy with death cover pay **out of the death cover** (accelerated). Critical illness is accelerated only when the sheet says so. |
+| H6 | 2026-12-14 | The app **suggests** for each expense line whether it is essential and fixed; the advisor can change it. |
+| H7 | 2026-12-14 | CPF at 55: Full or Enhanced Retirement Sum reached is **green**, Basic is **amber**, below Basic is **red**. |
+| H8 | 2026-12-14 | Emergency fund below target is **red**. |
+| H9 | 2026-12-14 | General inflation **2%** a year unless set for the client. |
+| H10 | 2026-12-14 | Pay growth has **no house value**: it depends on the job, so the advisor types it for every client. |
+| H11 | 2026-12-14 | Emergency fund base: **essential spending, less parents' allowance and donations, plus cash loan repayments and cash premiums**. Savings plans and income tax are left out. Not yet in the engine (two methods only): lives in `src/engine/emergency.ts` until ported. |
+| H12 | 2026-12-14 | Protection lights judge the **worst year** to retirement, not today alone: green = no shortfall in any year; amber = worst shortfall ≤ 20% of peak need; red = more. |
 
 ## Open
 - Compliance: client data in Google Drive (deferred by owner).

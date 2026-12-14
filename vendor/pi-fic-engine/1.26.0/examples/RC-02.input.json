@@ -1,0 +1,1299 @@
+{
+ "schema": "pi-fic/client-file/0.3",
+ "title": "Single employee, 40, home loan, insurance, goals, estate documents (synthetic; no real client data)",
+ "assumption_provenance": "ILLUSTRATIVE_TEST_INPUT — synthetic reference-client assumptions for Wave-1 fixtures; not PI doctrine (PD-014)",
+ "client_file": {
+  "id": "RC-02",
+  "as_of_date": "2026-01-01",
+  "primary_person_id": "P1",
+  "in_scope_person_ids": [
+   "P1"
+  ],
+  "jurisdiction": "SG",
+  "base_currency": "SGD"
+ },
+ "persons": [
+  {
+   "id": "P1",
+   "date_of_birth": "1986-01-01",
+   "sex": "FEMALE",
+   "cpf_residency_status": "SC",
+   "employment_status": "EMPLOYED"
+  },
+  {
+   "id": "P2",
+   "date_of_birth": "1985-06-15",
+   "sex": "MALE",
+   "cpf_residency_status": "SC",
+   "employment_status": "EMPLOYED"
+  }
+ ],
+ "relationships": [
+  {
+   "id": "REL-1",
+   "from_person_id": "P1",
+   "to_person_id": "P2",
+   "type": "SPOUSE"
+  }
+ ],
+ "role_assignments": [
+  {
+   "id": "RA-1",
+   "person_id": "P1",
+   "resource_type": "IncomeStream",
+   "resource_id": "S1",
+   "role": "INCOME_RECIPIENT"
+  },
+  {
+   "id": "RA-2",
+   "person_id": "P1",
+   "resource_type": "CashAccount",
+   "resource_id": "C1",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-3",
+   "person_id": "P1",
+   "resource_type": "CashAccount",
+   "resource_id": "C2",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-4",
+   "person_id": "P1",
+   "resource_type": "CashAccount",
+   "resource_id": "C3",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-5",
+   "person_id": "P1",
+   "resource_type": "InvestmentAccount",
+   "resource_id": "I1",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-6",
+   "person_id": "P1",
+   "resource_type": "InvestmentAccount",
+   "resource_id": "I2",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-7",
+   "person_id": "P1",
+   "resource_type": "InvestmentAccount",
+   "resource_id": "I3",
+   "role": "ACCOUNT_HOLDER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-8",
+   "person_id": "P1",
+   "resource_type": "ContributionPlan",
+   "resource_id": "K1",
+   "role": "CONTRIBUTOR"
+  },
+  {
+   "id": "RA-9",
+   "person_id": "P1",
+   "resource_type": "ContributionPlan",
+   "resource_id": "K2",
+   "role": "CONTRIBUTOR"
+  },
+  {
+   "id": "RA-10",
+   "person_id": "P1",
+   "resource_type": "ContributionPlan",
+   "resource_id": "K3",
+   "role": "CONTRIBUTOR"
+  },
+  {
+   "id": "RA-11",
+   "person_id": "P1",
+   "resource_type": "ExpenseItem",
+   "resource_id": "E1",
+   "role": "EXPENSE_PAYER"
+  },
+  {
+   "id": "RA-12",
+   "person_id": "P1",
+   "resource_type": "ExpenseItem",
+   "resource_id": "E2",
+   "role": "EXPENSE_PAYER"
+  },
+  {
+   "id": "RA-13",
+   "person_id": "P1",
+   "resource_type": "ExpenseItem",
+   "resource_id": "E3",
+   "role": "EXPENSE_PAYER"
+  },
+  {
+   "id": "RA-14",
+   "person_id": "P1",
+   "resource_type": "ExpenseItem",
+   "resource_id": "E4",
+   "role": "EXPENSE_PAYER"
+  },
+  {
+   "id": "RA-15",
+   "person_id": "P1",
+   "resource_type": "ExpenseItem",
+   "resource_id": "E5",
+   "role": "EXPENSE_PAYER"
+  },
+  {
+   "id": "RA-16",
+   "person_id": "P1",
+   "resource_type": "ExpenseItem",
+   "resource_id": "E6",
+   "role": "EXPENSE_PAYER"
+  },
+  {
+   "id": "RA-17",
+   "person_id": "P1",
+   "resource_type": "ExpenseItem",
+   "resource_id": "E7",
+   "role": "EXPENSE_PAYER"
+  },
+  {
+   "id": "RA-18",
+   "person_id": "P1",
+   "resource_type": "ExpenseItem",
+   "resource_id": "E8",
+   "role": "EXPENSE_PAYER"
+  },
+  {
+   "id": "RA-19",
+   "person_id": "P1",
+   "resource_type": "Property",
+   "resource_id": "PR1",
+   "role": "PROPERTY_OWNER",
+   "share": "1",
+   "holding_type": "SOLE"
+  },
+  {
+   "id": "RA-20",
+   "person_id": "P1",
+   "resource_type": "Liability",
+   "resource_id": "L1",
+   "role": "BORROWER",
+   "share": "1"
+  },
+  {
+   "id": "RA-21",
+   "person_id": "P1",
+   "resource_type": "Liability",
+   "resource_id": "L2",
+   "role": "BORROWER",
+   "share": "1"
+  },
+  {
+   "id": "RA-22",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL1",
+   "role": "POLICY_OWNER"
+  },
+  {
+   "id": "RA-23",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL1",
+   "role": "LIFE_ASSURED"
+  },
+  {
+   "id": "RA-24",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL2",
+   "role": "POLICY_OWNER"
+  },
+  {
+   "id": "RA-25",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL2",
+   "role": "LIFE_ASSURED"
+  },
+  {
+   "id": "RA-26",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL3",
+   "role": "POLICY_OWNER"
+  },
+  {
+   "id": "RA-27",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL3",
+   "role": "LIFE_ASSURED"
+  },
+  {
+   "id": "RA-28",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL4",
+   "role": "POLICY_OWNER"
+  },
+  {
+   "id": "RA-29",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL4",
+   "role": "LIFE_ASSURED"
+  },
+  {
+   "id": "RA-30",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL5",
+   "role": "POLICY_OWNER"
+  },
+  {
+   "id": "RA-31",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL5",
+   "role": "LIFE_ASSURED"
+  },
+  {
+   "id": "RA-32",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL1",
+   "role": "PREMIUM_PAYER"
+  },
+  {
+   "id": "RA-33",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL2",
+   "role": "PREMIUM_PAYER"
+  },
+  {
+   "id": "RA-34",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL3",
+   "role": "PREMIUM_PAYER"
+  },
+  {
+   "id": "RA-35",
+   "person_id": "P1",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL4",
+   "role": "PREMIUM_PAYER"
+  },
+  {
+   "id": "RA-36",
+   "person_id": "P2",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL1",
+   "role": "BENEFICIARY",
+   "share": "1",
+   "nomination_type": "REVOCABLE_S49L"
+  },
+  {
+   "id": "RA-37",
+   "person_id": "P2",
+   "resource_type": "InsurancePolicy",
+   "resource_id": "POL2",
+   "role": "BENEFICIARY",
+   "share": "1",
+   "nomination_type": "TRUST_S49M"
+  },
+  {
+   "id": "RA-38",
+   "person_id": "P2",
+   "resource_type": "CPFMember",
+   "resource_id": "CPF:P1",
+   "role": "CPF_NOMINEE",
+   "share": "1",
+   "nomination_type": "CPF_NOMINATION"
+  },
+  {
+   "id": "RA-39",
+   "person_id": "P1",
+   "resource_type": "Goal",
+   "resource_id": "G1",
+   "role": "GOAL_OWNER"
+  },
+  {
+   "id": "RA-40",
+   "person_id": "P1",
+   "resource_type": "Goal",
+   "resource_id": "G2",
+   "role": "GOAL_OWNER"
+  },
+  {
+   "id": "RA-41",
+   "person_id": "P1",
+   "resource_type": "Goal",
+   "resource_id": "G3",
+   "role": "GOAL_OWNER"
+  }
+ ],
+ "income_streams": [
+  {
+   "id": "S1",
+   "type": "EMPLOYMENT",
+   "frequency": "MONTHLY",
+   "ordinary_wage_monthly": "5000",
+   "additional_wages_annual": "10000",
+   "aw_payment_months": [
+    12
+   ],
+   "cpf_liable": true,
+   "is_variable": false,
+   "tax_treatment": "TAXABLE_EMPLOYMENT"
+  }
+ ],
+ "contribution_plans": [
+  {
+   "id": "K1",
+   "type": "REGULAR_INVESTMENT",
+   "destination_resource_id": "I1",
+   "amount": "500",
+   "frequency": "MONTHLY",
+   "start_date": "2026-01-01",
+   "end_date": "2050-12-31",
+   "funding_source": "CASH",
+   "is_committed": false
+  },
+  {
+   "id": "K2",
+   "type": "REGULAR_INVESTMENT",
+   "destination_resource_id": "I2",
+   "amount": "400",
+   "frequency": "MONTHLY",
+   "start_date": "2026-01-01",
+   "end_date": "2035-12-31",
+   "funding_source": "CASH",
+   "is_committed": false
+  },
+  {
+   "id": "K3",
+   "type": "CPF_VOLUNTARY_CONTRIBUTION",
+   "destination_resource_id": "CPF:P1",
+   "amount": "500",
+   "frequency": "MONTHLY",
+   "start_date": "2026-01-01",
+   "funding_source": "CASH",
+   "is_committed": false,
+   "cpf_account_target": "VC3A"
+  }
+ ],
+ "expense_items": [
+  {
+   "id": "E1",
+   "category": "FOOD",
+   "amount": "1200",
+   "frequency": "MONTHLY",
+   "essentiality": "ESSENTIAL",
+   "ppp_class": "PAY",
+   "fixity": "VARIABLE"
+  },
+  {
+   "id": "E2",
+   "category": "HOUSEHOLD_RENT_CONSERVANCY",
+   "amount": "100",
+   "frequency": "MONTHLY",
+   "essentiality": "ESSENTIAL",
+   "ppp_class": "PAY",
+   "fixity": "FIXED"
+  },
+  {
+   "id": "E3",
+   "category": "TRANSPORT",
+   "amount": "300",
+   "frequency": "MONTHLY",
+   "essentiality": "ESSENTIAL",
+   "ppp_class": "PAY",
+   "fixity": "VARIABLE"
+  },
+  {
+   "id": "E4",
+   "category": "HEALTHCARE",
+   "amount": "150",
+   "frequency": "MONTHLY",
+   "essentiality": "ESSENTIAL",
+   "ppp_class": "PAIN",
+   "fixity": "VARIABLE"
+  },
+  {
+   "id": "E5",
+   "category": "TRAVEL",
+   "amount": "6000",
+   "frequency": "ANNUAL",
+   "essentiality": "DISCRETIONARY",
+   "ppp_class": "PLAY",
+   "fixity": "VARIABLE"
+  },
+  {
+   "id": "E6",
+   "category": "DISCRETIONARY_LIFESTYLE",
+   "amount": "500",
+   "frequency": "MONTHLY",
+   "essentiality": "DISCRETIONARY",
+   "ppp_class": {
+    "state": "KNOWN",
+    "value": "PLAY",
+    "origin": "SUGGESTED_DEFAULT"
+   },
+   "fixity": "VARIABLE"
+  },
+  {
+   "id": "E7",
+   "category": "CHILDCARE_EDUCATION",
+   "amount": "800",
+   "frequency": "MONTHLY",
+   "essentiality": "ESSENTIAL",
+   "ppp_class": "NONE",
+   "fixity": "FIXED",
+   "end_date": "2040-06-30"
+  },
+  {
+   "id": "E8",
+   "category": "OTHER",
+   "amount": "10000",
+   "frequency": "ONE_OFF",
+   "one_off_date": "2027-03-01",
+   "essentiality": "DISCRETIONARY",
+   "ppp_class": "NONE",
+   "fixity": "VARIABLE"
+  }
+ ],
+ "cash_accounts": [
+  {
+   "id": "C1",
+   "account_type": "SAVINGS",
+   "currency": "SGD",
+   "balance": {
+    "state": "KNOWN",
+    "value": "30000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "six_account_bucket": "E_CASH"
+  },
+  {
+   "id": "C2",
+   "account_type": "SAVINGS",
+   "currency": "SGD",
+   "balance": {
+    "state": "KNOWN",
+    "value": "20000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "six_account_bucket": "LONG_TERM"
+  },
+  {
+   "id": "C3",
+   "account_type": "FIXED_DEPOSIT",
+   "currency": "SGD",
+   "balance": {
+    "state": "KNOWN",
+    "value": "25000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "six_account_bucket": "SHORT_TERM",
+   "earmarked_goal_id": "G2"
+  }
+ ],
+ "investment_accounts": [
+  {
+   "id": "I1",
+   "wrapper": "CASH",
+   "six_account_bucket": "LONG_TERM"
+  },
+  {
+   "id": "I2",
+   "wrapper": "CASH"
+  },
+  {
+   "id": "I3",
+   "wrapper": "CASH",
+   "six_account_bucket": "E_CASH"
+  }
+ ],
+ "holdings": [
+  {
+   "id": "H1",
+   "account_id": "I1",
+   "instrument_name": "Balanced fund (synthetic)",
+   "asset_class": "MIXED_FUND",
+   "currency": "SGD",
+   "market_value_local": {
+    "state": "KNOWN",
+    "value": "80000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   }
+  },
+  {
+   "id": "H2",
+   "account_id": "I2",
+   "instrument_name": "US equity ETF (synthetic)",
+   "asset_class": "EQUITY",
+   "currency": "USD",
+   "market_value_local": {
+    "state": "KNOWN",
+    "value": "30000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "fx_rate_to_sgd": "1.35"
+  },
+  {
+   "id": "H3",
+   "account_id": "I3",
+   "instrument_name": "Money-market fund (synthetic)",
+   "asset_class": "CASH_EQUIVALENT",
+   "currency": "SGD",
+   "market_value_local": {
+    "state": "KNOWN",
+    "value": "15000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   }
+  }
+ ],
+ "properties": [
+  {
+   "id": "PR1",
+   "property_type": "HDB_FLAT",
+   "usage": "OWN_STAY",
+   "tenure": "LEASEHOLD",
+   "lease_commencement_date": "2015-01-01",
+   "lease_years": 99,
+   "acquisition_date": "2015-06-01",
+   "purchase_price": "450000",
+   "valuation": {
+    "state": "KNOWN",
+    "value": "600000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "valuation_source": "synthetic"
+  }
+ ],
+ "liabilities": [
+  {
+   "id": "L1",
+   "type": "HOUSING_LOAN_HDB",
+   "secured_on_property_id": "PR1",
+   "outstanding_balance": "250000",
+   "interest_rate": "0.026",
+   "rate_type": "HDB_CONCESSIONARY",
+   "start_date": "2016-01-01",
+   "maturity_date": "2046-01-01",
+   "instalment_amount": "1337",
+   "instalment_frequency": "MONTHLY",
+   "funding_split": [
+    {
+     "funding_source": "CPF_OA",
+     "amount": "1000"
+    },
+    {
+     "funding_source": "CASH",
+     "amount": "337"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "type": "CAR_LOAN",
+   "outstanding_balance": "30000",
+   "interest_rate": "0.028",
+   "maturity_date": "2030-01-01",
+   "instalment_amount": "700",
+   "instalment_frequency": "MONTHLY",
+   "funding_split": [
+    {
+     "funding_source": "CASH",
+     "amount": "700"
+    }
+   ]
+  }
+ ],
+ "insurance_policies": [
+  {
+   "id": "POL1",
+   "insurer": "Synthetic Life",
+   "product_name": "Whole life (synthetic)",
+   "category": "WHOLE_LIFE",
+   "status": "IN_FORCE",
+   "issue_date": "2016-01-01",
+   "coverage_end_date": "2086-01-01",
+   "premium_amount": "3000",
+   "premium_frequency": "ANNUAL",
+   "premium_structure": "LIMITED_PAY",
+   "premium_term_end_date": "2036-01-01",
+   "premium_funding_split": [
+    {
+     "funding_source": "CASH",
+     "amount": "3000"
+    }
+   ],
+   "cash_value": {
+    "state": "KNOWN",
+    "value": "18000",
+    "certainty": "EXACT",
+    "as_of": "2025-12-31"
+   },
+   "projected_values": [
+    {
+     "policy_year": 5,
+     "basis": "GUARANTEED",
+     "surrender_value": "6000",
+     "death_benefit": "200000",
+     "total_premiums_paid": "15000"
+    },
+    {
+     "policy_year": 10,
+     "basis": "GUARANTEED",
+     "surrender_value": "15000",
+     "death_benefit": "200000",
+     "total_premiums_paid": "30000"
+    },
+    {
+     "policy_year": 15,
+     "basis": "GUARANTEED",
+     "surrender_value": "27000",
+     "death_benefit": "200000",
+     "total_premiums_paid": "45000"
+    },
+    {
+     "policy_year": 20,
+     "basis": "GUARANTEED",
+     "surrender_value": "40000",
+     "death_benefit": "200000",
+     "total_premiums_paid": "60000"
+    },
+    {
+     "policy_year": 30,
+     "basis": "GUARANTEED",
+     "surrender_value": "55000",
+     "death_benefit": "200000",
+     "total_premiums_paid": "60000"
+    },
+    {
+     "policy_year": 10,
+     "basis": "ILLUSTRATED_LOW",
+     "surrender_value": "17000",
+     "death_benefit": "215000",
+     "total_premiums_paid": "30000"
+    },
+    {
+     "policy_year": 15,
+     "basis": "ILLUSTRATED_LOW",
+     "surrender_value": "32000",
+     "death_benefit": "228000",
+     "total_premiums_paid": "45000"
+    },
+    {
+     "policy_year": 20,
+     "basis": "ILLUSTRATED_LOW",
+     "surrender_value": "49000",
+     "death_benefit": "242000",
+     "total_premiums_paid": "60000"
+    },
+    {
+     "policy_year": 30,
+     "basis": "ILLUSTRATED_LOW",
+     "surrender_value": "74000",
+     "death_benefit": "270000",
+     "total_premiums_paid": "60000"
+    },
+    {
+     "policy_year": 10,
+     "basis": "ILLUSTRATED_HIGH",
+     "surrender_value": "19000",
+     "death_benefit": "225000",
+     "total_premiums_paid": "30000"
+    },
+    {
+     "policy_year": 20,
+     "basis": "ILLUSTRATED_HIGH",
+     "surrender_value": "60000",
+     "death_benefit": "270000",
+     "total_premiums_paid": "60000"
+    },
+    {
+     "policy_year": 30,
+     "basis": "ILLUSTRATED_HIGH",
+     "surrender_value": "98000",
+     "death_benefit": "320000",
+     "total_premiums_paid": "60000"
+    }
+   ]
+  },
+  {
+   "id": "POL2",
+   "insurer": "Synthetic Life",
+   "product_name": "Term to 65 (synthetic)",
+   "category": "TERM",
+   "status": "IN_FORCE",
+   "issue_date": "2020-01-01",
+   "coverage_end_date": "2051-01-01",
+   "premium_amount": "1200",
+   "premium_frequency": "ANNUAL",
+   "premium_structure": "LEVEL",
+   "premium_funding_split": [
+    {
+     "funding_source": "CASH",
+     "amount": "1200"
+    }
+   ]
+  },
+  {
+   "id": "POL3",
+   "insurer": "Synthetic General",
+   "product_name": "Early and severe CI (synthetic)",
+   "category": "CRITICAL_ILLNESS_STANDALONE",
+   "status": "IN_FORCE",
+   "issue_date": "2022-01-01",
+   "coverage_end_date": "2056-01-01",
+   "premium_amount": "80",
+   "premium_frequency": "MONTHLY",
+   "premium_structure": "LEVEL",
+   "premium_funding_split": [
+    {
+     "funding_source": "CASH",
+     "amount": "80"
+    }
+   ]
+  },
+  {
+   "id": "POL4",
+   "insurer": "Synthetic Health",
+   "product_name": "Integrated Shield (synthetic)",
+   "category": "INTEGRATED_SHIELD",
+   "status": "IN_FORCE",
+   "issue_date": "2018-01-01",
+   "coverage_end_date": "2086-01-01",
+   "premium_amount": "600",
+   "premium_frequency": "ANNUAL",
+   "premium_structure": "STEPPED",
+   "premium_schedule": [
+    {
+     "from_date": "2025-01-01",
+     "to_date": "2031-01-01",
+     "amount": "600",
+     "frequency": "ANNUAL"
+    },
+    {
+     "from_date": "2031-01-01",
+     "to_date": "2036-01-01",
+     "amount": "900",
+     "frequency": "ANNUAL"
+    }
+   ],
+   "premium_funding_split": [
+    {
+     "funding_source": "CPF_MA",
+     "amount": "450"
+    },
+    {
+     "funding_source": "CASH",
+     "amount": "150"
+    }
+   ]
+  },
+  {
+   "id": "POL5",
+   "insurer": "Synthetic Group",
+   "product_name": "Employer group term (synthetic)",
+   "category": "GROUP_TERM",
+   "status": "IN_FORCE",
+   "issue_date": "2024-01-01",
+   "coverage_end_date": "2027-01-01",
+   "is_group_benefit": true,
+   "premium_amount": {
+    "state": "NOT_APPLICABLE"
+   }
+  }
+ ],
+ "benefits": [
+  {
+   "id": "B1",
+   "policy_id": "POL1",
+   "life_assured_person_id": "P1",
+   "trigger": "DEATH",
+   "payout_form": "LUMP_SUM",
+   "start_date": "2016-01-01",
+   "end_date": "2086-01-01",
+   "structure": "STANDALONE",
+   "claimed_to_date": "0",
+   "amount": "200000"
+  },
+  {
+   "id": "B2",
+   "policy_id": "POL1",
+   "life_assured_person_id": "P1",
+   "trigger": "CI_SEVERE",
+   "payout_form": "LUMP_SUM",
+   "start_date": "2016-01-01",
+   "end_date": "2051-01-01",
+   "structure": "ACCELERATED",
+   "claimed_to_date": "0",
+   "accelerates_benefit_ids": [
+    "B1"
+   ],
+   "acceleration_rule": "REDUCE_BY_PAID_AMOUNT",
+   "amount": "100000"
+  },
+  {
+   "id": "B3",
+   "policy_id": "POL1",
+   "life_assured_person_id": "P1",
+   "trigger": "TPD",
+   "payout_form": "LUMP_SUM",
+   "start_date": "2016-01-01",
+   "end_date": "2051-01-01",
+   "structure": "ACCELERATED",
+   "claimed_to_date": "0",
+   "accelerates_benefit_ids": [
+    "B1"
+   ],
+   "acceleration_rule": "TERMINATE_LINKED",
+   "amount": "200000"
+  },
+  {
+   "id": "B4",
+   "policy_id": "POL2",
+   "life_assured_person_id": "P1",
+   "trigger": "DEATH",
+   "payout_form": "LUMP_SUM",
+   "start_date": "2020-01-01",
+   "end_date": "2051-01-01",
+   "structure": "STANDALONE",
+   "claimed_to_date": "0",
+   "amount": "500000"
+  },
+  {
+   "id": "B5",
+   "policy_id": "POL2",
+   "life_assured_person_id": "P1",
+   "trigger": "TPD",
+   "payout_form": "LUMP_SUM",
+   "start_date": "2020-01-01",
+   "end_date": "2051-01-01",
+   "structure": "STANDALONE",
+   "claimed_to_date": "0",
+   "amount": "500000"
+  },
+  {
+   "id": "B6",
+   "policy_id": "POL3",
+   "life_assured_person_id": "P1",
+   "trigger": "CI_EARLY",
+   "payout_form": "LUMP_SUM",
+   "start_date": "2022-01-01",
+   "end_date": "2056-01-01",
+   "structure": "STANDALONE",
+   "claimed_to_date": "0",
+   "amount": "50000"
+  },
+  {
+   "id": "B7",
+   "policy_id": "POL3",
+   "life_assured_person_id": "P1",
+   "trigger": "CI_SEVERE",
+   "payout_form": "LUMP_SUM",
+   "start_date": "2022-01-01",
+   "end_date": "2056-01-01",
+   "structure": "STANDALONE",
+   "claimed_to_date": "0",
+   "amount": "150000"
+  },
+  {
+   "id": "B8",
+   "policy_id": "POL4",
+   "life_assured_person_id": "P1",
+   "trigger": "HOSPITALISATION_REIMBURSEMENT",
+   "payout_form": "REIMBURSEMENT",
+   "start_date": "2018-01-01",
+   "end_date": "2086-01-01",
+   "structure": "STANDALONE",
+   "claimed_to_date": "0"
+  },
+  {
+   "id": "B9",
+   "policy_id": "POL5",
+   "life_assured_person_id": "P1",
+   "trigger": "DEATH",
+   "payout_form": "LUMP_SUM",
+   "start_date": "2024-01-01",
+   "end_date": "2027-01-01",
+   "structure": "STANDALONE",
+   "claimed_to_date": "0",
+   "amount": "100000"
+  }
+ ],
+ "cpf_members": [
+  {
+   "id": "CPF:P1",
+   "person_id": "P1",
+   "oa_balance": "60000",
+   "sa_balance": "40000",
+   "ma_balance": "45000",
+   "ra_balance": "0",
+   "balances_as_of": "2025-12-31",
+   "retirement_sum_elected": "NOT_YET_FORMED",
+   "payouts_started": false
+  }
+ ],
+ "goals": [
+  {
+   "id": "G1",
+   "type": "EDUCATION",
+   "name": "Child university (synthetic)",
+   "target_date": "2040-07-01",
+   "amount": "150000",
+   "amount_basis": "TODAY_DOLLARS",
+   "inflation_key": "assume.inflation.education",
+   "six_account_bucket": "MID_TERM",
+   "ppp_class": "NONE"
+  },
+  {
+   "id": "G2",
+   "type": "WEDDING",
+   "name": "Wedding (synthetic)",
+   "target_age": 42,
+   "amount": "40000",
+   "amount_basis": "NOMINAL_AT_TARGET",
+   "six_account_bucket": "SHORT_TERM",
+   "ppp_class": "NONE"
+  },
+  {
+   "id": "G3",
+   "type": "TRAVEL",
+   "name": "Retirement travel (synthetic)",
+   "target_date": "2051-06-01",
+   "amount": "8000",
+   "amount_basis": "TODAY_DOLLARS",
+   "recurrence": {
+    "frequency": "ANNUAL",
+    "end_date": "2060-06-01"
+   },
+   "ppp_class": "PLAY"
+  }
+ ],
+ "estate_documents": [
+  {
+   "person_id": "P1",
+   "type": "WILL",
+   "status": "COMPLETED",
+   "completed_date": "2024-03-01"
+  },
+  {
+   "person_id": "P1",
+   "type": "LPA",
+   "status": "IN_PROGRESS"
+  }
+ ],
+ "list_completeness": [
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "INCOME_STREAMS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "EXPENSES",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "CONTRIBUTION_PLANS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "CASH_ACCOUNTS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "INVESTMENTS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "PROPERTIES",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "BUSINESS_INTERESTS",
+   "state": "NONE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "PERSONAL_USE_ASSETS",
+   "state": "NONE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "LIABILITIES",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "POLICIES",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "SUPPORT_OBLIGATIONS",
+   "state": "NONE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "GOALS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "ESTATE_DOCUMENTS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  },
+  {
+   "scope_type": "HOUSEHOLD",
+   "scope_id": "RC-02",
+   "list_key": "NOMINATIONS",
+   "state": "COMPLETE",
+   "attested_by": "ADVISER",
+   "attested_at": "2026-01-01"
+  }
+ ],
+ "planning_basis": {
+  "method_selections": {
+   "retirement_capital_method": "DEPLETION_PV",
+   "death_need_method": "INCOME_MULTIPLE",
+   "ci_need_method": "INCOME_YEARS"
+  },
+  "pi_policy_version": "0.3-provisional"
+ },
+ "scenarios": [
+  {
+   "id": "BASE",
+   "name": "Base",
+   "assumptions": {
+    "assume.inflation.general": "0.025",
+    "assume.inflation.medical": "0.04",
+    "assume.inflation.education": "0.03",
+    "assume.wage_growth": "0.03",
+    "assume.return.cash": "0.01",
+    "assume.return.by_asset_class": {
+     "MIXED_FUND": "0.05",
+     "EQUITY": "0.06",
+     "CASH_EQUIVALENT": "0.02"
+    },
+    "assume.return.pre_retirement_portfolio": "0.05",
+    "assume.return.post_retirement_portfolio": "0.04",
+    "assume.return.goal_funding": "0.04",
+    "assume.withdrawal_rate": "0.04",
+    "assume.retirement_age": 65,
+    "assume.planning_horizon_age": 90,
+    "assume.retirement_spending_today_monthly": "4000",
+    "assume.cpf_life.plan": "STANDARD",
+    "assume.cpf_life.start_age": 65,
+    "assume.ext.cpf_retirement_sums": "GROW_AT:last_announced_increment",
+    "assume.ext.cpf_bhs": "GROW_AT:last_announced_increment",
+    "assume.ext.cpf_interest_rates": "HOLD_LAST",
+    "assume.ext.cpf_ow_ceiling": "LAW_AS_IS",
+    "assume.ext.cpf_life_anchors": "BY_RA_AMOUNT",
+    "assume.cpf_withdrawal_at_55_plan": "NONE",
+    "assume.cpf_topups": [],
+    "method.death.income_multiple": "10",
+    "method.death.final_expenses": "20000",
+    "method.guideline.multiple_death_tpd": "9",
+    "method.guideline.multiple_ci": "4",
+    "method.ci.income_years": "5",
+    "method.di.replacement_ratio": "0.75",
+    "assume.protection.offsets.death": [
+     {
+      "resource_id": "C2",
+      "share": "1"
+     },
+     {
+      "resource_id": "I1",
+      "share": "0.5"
+     }
+    ],
+    "assume.protection.offsets.ci": "NONE",
+    "assume.protection.offsets.tpd": "NONE",
+    "assume.policy_illustration_basis": {
+     "POL1": "ILLUSTRATED_LOW"
+    }
+   },
+   "resource_treatments": [
+    {
+     "resource_id": "C1",
+     "treatment": "EXCLUDED",
+     "basis": "E_CASH designation"
+    },
+    {
+     "resource_id": "C2",
+     "treatment": "CAPITAL",
+     "share": 1
+    },
+    {
+     "resource_id": "C3",
+     "treatment": "EARMARKED",
+     "basis": "goal G2"
+    },
+    {
+     "resource_id": "I1",
+     "treatment": "CAPITAL",
+     "share": 1
+    },
+    {
+     "resource_id": "I2",
+     "treatment": "EXCLUDED",
+     "basis": "earmarked to goal G1 by allocation"
+    },
+    {
+     "resource_id": "I3",
+     "treatment": "EXCLUDED",
+     "basis": "E_CASH designation"
+    },
+    {
+     "resource_id": "CPF_OA:P1",
+     "treatment": "CAPITAL",
+     "basis": "available at max(55th birthday, R)"
+    },
+    {
+     "resource_id": "CPF_RA:P1",
+     "treatment": "INCOME_STREAM",
+     "basis": "CPF LIFE (CPF-009)"
+    },
+    {
+     "resource_id": "CPF_MA:P1",
+     "treatment": "EXCLUDED",
+     "basis": "statutory"
+    },
+    {
+     "resource_id": "PR1",
+     "treatment": "EXCLUDED",
+     "basis": "own-stay residence"
+    },
+    {
+     "resource_id": "POL1",
+     "treatment": "EXCLUDED",
+     "basis": "protection, not a retirement resource"
+    },
+    {
+     "resource_id": "POL2",
+     "treatment": "EXCLUDED",
+     "basis": "protection, not a retirement resource"
+    },
+    {
+     "resource_id": "POL3",
+     "treatment": "EXCLUDED",
+     "basis": "protection, not a retirement resource"
+    },
+    {
+     "resource_id": "POL4",
+     "treatment": "EXCLUDED",
+     "basis": "protection, not a retirement resource"
+    },
+    {
+     "resource_id": "POL5",
+     "treatment": "EXCLUDED",
+     "basis": "protection, not a retirement resource"
+    }
+   ],
+   "allocations": [
+    {
+     "resource_id": "I2",
+     "use": "GOAL(G1)",
+     "share": "1"
+    }
+   ]
+  },
+  {
+   "id": "EARLY_RETIRE",
+   "name": "Retire at 58",
+   "based_on": "BASE",
+   "assumption_overrides": {
+    "assume.retirement_age": 58
+   }
+  },
+  {
+   "id": "GUARANTEED_VALUES",
+   "name": "Guaranteed illustration values",
+   "based_on": "BASE",
+   "assumption_overrides": {
+    "assume.policy_illustration_basis": {
+     "POL1": "GUARANTEED"
+    }
+   }
+  },
+  {
+   "id": "NO_BASIS",
+   "name": "No illustration basis selected",
+   "based_on": "BASE",
+   "assumption_overrides": {
+    "assume.policy_illustration_basis": {}
+   }
+  }
+ ]
+}

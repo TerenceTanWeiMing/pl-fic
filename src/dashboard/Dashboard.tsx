@@ -2,6 +2,7 @@
 import type { Run } from '../engine/run';
 import { ENGINE_INFO } from '../engine/run';
 import type { Curve, Protection } from '../engine/protection';
+import type { Emergency } from '../engine/emergency';
 import { HOUSE, PROVISIONAL_WORDS } from '../engine/house';
 import { money, date } from '../format';
 import { LineChart } from './LineChart';
@@ -19,6 +20,7 @@ export interface DashboardProps {
   asOf: string;
   run: Run;
   protection: Protection;
+  emergency?: Emergency;
   notes: string[];
   warnings: string[];
   source: string;
@@ -30,7 +32,7 @@ export function Dashboard(p: DashboardProps) {
   const { run, protection: prot } = p;
   const missing = missingAnswers(run.results);
   const cpf = cpfProjection(run);
-  const dep = deployables(run);
+  const dep = deployables(run, p.emergency);
   const est = estate(run);
   const toEstate = policiesToEstate(run);
 
@@ -50,7 +52,7 @@ export function Dashboard(p: DashboardProps) {
       {p.warnings.length > 0 && <div className="banner warn">{p.warnings.map((w) => <div key={w}>{w}</div>)}</div>}
 
       <section className="tiles">
-        {tiles(run, prot).map((t) => (
+        {tiles(run, prot, p.emergency).map((t) => (
           <article key={t.title} className={`tile ${t.verdict.tone}`}>
             <h3>{t.title}</h3>
             <div className="headline">{t.headline}</div>

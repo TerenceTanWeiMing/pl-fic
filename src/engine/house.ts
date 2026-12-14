@@ -39,6 +39,7 @@ export const HOUSE = {
 /** PROVISIONAL choices the engine needs and no decision covers yet. Shown on the dashboard's "Settings used" panel. */
 export const PROVISIONAL = {
   /** The months-of-spending base for the emergency fund includes loan repayments and premiums. */
+  /** Sent so the engine returns the target months and emergency cash; its base is replaced on screen by H11 (emergency.ts). */
   emergencyReserveMethod: 'INCLUDE_COMMITMENTS',
   /** CPF statutory values beyond the last announcement (D-H4: the engine's rates, shown on screen). */
   cpfRetirementSums: 'GROW_AT:last_announced_increment',
@@ -49,10 +50,10 @@ export const PROVISIONAL = {
 } as const;
 
 export const PROVISIONAL_WORDS: { what: string; used: string }[] = [
-  { what: 'Emergency fund counts', used: 'monthly spending plus loan repayments and premiums' },
   { what: 'Expense lines: essential or not, fixed or not, and retirement Pay / Play / Pain', used: 'suggested per line by the app (see the Expenses note); the advisor can change them later' },
   { what: 'TPD and critical illness on a policy with death cover', used: 'treated as paying out of the death cover (accelerated), as most Singapore policies do' },
   { what: 'T-bills, SSBs and fixed deposits', used: 'counted as cash on short notice' },
+  { what: 'Emergency fund counts', used: "essential spending, loan repayments and premiums paid in cash; not parents' allowance, donations, savings plans or income tax" },
   { what: 'General inflation', used: '2% a year unless set for this client on the Plan Settings tab' },
   { what: 'Insurance premiums, loan repayments and committed savings typed on the Cash Flow tab', used: 'not used: the engine takes them from the policies, the loans and the savings plan, so they are never counted twice' },
 ];

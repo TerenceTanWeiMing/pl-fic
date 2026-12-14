@@ -5,6 +5,7 @@
  */
 import type { Run } from '../engine/run';
 import type { Protection, Light } from '../engine/protection';
+import type { Emergency } from '../engine/emergency';
 import { money, months, pct } from '../format';
 
 export type Tone = 'good' | 'warning' | 'critical' | 'unknown';
@@ -81,7 +82,7 @@ const TIER: Record<string, Verdict> = {
   BRS: { tone: 'warning', word: 'Basic sum' },
 };
 
-export function tiles(r: Run, p: Protection | undefined): Tile[] {
+export function tiles(r: Run, p: Protection | undefined, e: Emergency | undefined): Tile[] {
   const cf = (k: string) => out(r, 'CF-003', k);
   const sum = out(r, 'CPF-017', 'cpf.retirement_sum_targets') as Obj | undefined;
   const pay = out(r, 'CPF-017', 'cpf.retirement_sum_targets.payouts') as Obj | undefined;
@@ -101,13 +102,14 @@ export function tiles(r: Run, p: Protection | undefined): Tile[] {
     },
     {
       title: 'Emergency fund',
-      headline: months(out(r, 'EMG-005', 'emergency.strict_emergency_reserve_months')),
-      verdict: verdict(out(r, 'EMG-005', 'emergency.strict_reserve_status')),
-      lines: [
-        `Target ${out(r, 'EMG-005', 'emergency.target_months') ?? '—'} months: ${money(out(r, 'EMG-005', 'emergency.target_amount'))}`,
-        `Difference ${money(out(r, 'EMG-005', 'emergency.strict_gap'), { sign: true })}`,
-        'Counts spending plus loan repayments and premiums',
-      ],
+      headline: e ? months(e.months) : 'Not known yet',
+      verdict: verdict(e?.status),
+      lines: e ? [
+        `Emergency cash ${money(e.held)}`,
+        `Target ${e.targetMonths} months of ${money(e.monthlyBase)}: ${money(e.target)}`,
+        `Difference ${money(e.gap, { sign: true })}`,
+        'Counts essential spending, loans and premiums; not parents\' allowance, donations, savings plans or tax',
+      ] : ['Needs the expense lines, the loans and the emergency fund months'],
     },
     {
       title: 'Loans',
@@ -164,16 +166,16 @@ export function cpfProjection(r: Run): CpfSeries | undefined {
 
 export interface Deployable { label: string; amount: string; when: string; spendable: boolean; waiting: string[] }
 
-export function deployables(r: Run): { items: Deployable[]; monthly: string; oneOff: string } | undefined {
+export function deployables(r: Run, e: Emergency | undefined): { items: Deployable[]; monthly: string; oneOff: string } | undefined {
   const items = out(r, 'DEP-001', 'deploy.items') as Obj[] | undefined;
   const sum = out(r, 'DEP-001', 'deploy.summary') as Obj | undefined;
   if (!items) return undefined;
   return {
     monthly: money(sum?.monthly_spendable, { sign: true }),
-    oneOff: money(sum?.one_off_spendable_total),
+    oneOff: money(e?.oneOffSpendable ?? sum?.one_off_spendable_total),
     items: items.map((i) => ({
       label: String(i.label ?? i.id).replace(/\(P1\)/, '').replace(/ — information only/, ''),
-      amount: i.amount === null ? '—' : money(i.amount, { sign: i.timing === 'MONTHLY' }),
+      amount: i.id === 'IDLE_CASH' && e?.idleCash !== undefined ? money(e.idleCash) : i.amount === null ? '—' : money(i.amount, { sign: i.timing === 'MONTHLY' }),
       when: i.timing === 'MONTHLY' ? 'Every month' : i.date ? 'Now' : 'Date not given',
       spendable: i.spendable === true,
       waiting: ((i.needs as string[]) ?? []),

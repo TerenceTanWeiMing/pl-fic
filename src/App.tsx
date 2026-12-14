@@ -5,6 +5,7 @@ import { gridsFromXlsx } from './sheet/xlsx';
 import { toClientFile } from './engine/toClientFile';
 import { run, ENGINE_INFO } from './engine/run';
 import { protection } from './engine/protection';
+import { emergency } from './engine/emergency';
 import { Dashboard } from './dashboard/Dashboard';
 import { googleReady, signIn, pickSheet, readGoogleSheet, newClientSheet, saveReview } from './google/google';
 import sampleUrl from '../samples/SAMPLE-client.xlsx?url';
@@ -18,6 +19,7 @@ interface Review {
   mapped: ReturnType<typeof toClientFile>;
   run: ReturnType<typeof run>;
   protection: ReturnType<typeof protection>;
+  emergency: ReturnType<typeof emergency>;
   warnings: string[];
 }
 
@@ -34,7 +36,7 @@ function review(tabs: Record<string, Grid>, source: string, sheetId?: string): R
   return {
     tabs, source, sheetId, asOf,
     client: mapped.people.P1 ?? 'Client',
-    mapped, run: r, protection: protection(mapped.doc as never, r, mapped.protection),
+    mapped, run: r, protection: protection(mapped.doc as never, r, mapped.protection), emergency: emergency(mapped.doc as never, r),
     warnings: facts.warnings,
   };
 }
@@ -53,7 +55,7 @@ export function App() {
   };
 
   if (rev) {
-    return <Dashboard client={rev.client} asOf={rev.asOf} run={rev.run} protection={rev.protection} notes={rev.mapped.notes}
+    return <Dashboard client={rev.client} asOf={rev.asOf} run={rev.run} protection={rev.protection} emergency={rev.emergency} notes={rev.mapped.notes}
       warnings={rev.warnings} source={rev.source} onClose={() => { setRev(undefined); setSave({ busy: false }); }}
       save={rev.sheetId && token ? { ...save, onSave: () => void onSave(rev, token) } : undefined} />;
   }
@@ -69,7 +71,7 @@ export function App() {
         name: `FIC review ${r.client} ${r.asOf}.json`,
         json: {
           schema: 'pl-fic/review-snapshot/0.1', as_at: r.asOf, engine: ENGINE_INFO, sheet: { id: r.sheetId, name: r.source },
-          client_file: r.mapped.doc, results: r.run.results, resolved_assumptions: r.run.resolvedAssumptions, protection: r.protection, notes: r.mapped.notes,
+          client_file: r.mapped.doc, results: r.run.results, resolved_assumptions: r.run.resolvedAssumptions, protection: r.protection, emergency: r.emergency, notes: r.mapped.notes,
         },
       }, row, { as_at: r.asOf, engine_version: ENGINE_INFO.engine, net_worth: typeof nw === 'string' ? nw : '', notes: '' });
       setSave({ busy: false, message: `Review saved. Frozen copy: ${link}` });

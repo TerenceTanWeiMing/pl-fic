@@ -1,0 +1,126 @@
+{
+ "illustration_basis": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "b66d8db08d98dbeaa5429ea2140a8aafa037bb284b889cc1942cf905fc1385cc",
+  "client_file_id": "RC-02",
+  "input_hash": "in-54e5f4a63cd0e75e",
+  "canonical_document_hash": "54e5f4a63cd0e75ede93e977a087bac433cf18bcb216edeef49cabe2645eb302",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "BASE",
+  "scenario_chain": [
+   "BASE"
+  ],
+  "scenario_basis_hash": "969d7b5e209c7d23ac89bc348ddc4b283d07f9fefaa4f423d10134f579cc7d87",
+  "planning_basis_hash": "55f4235f38bf5f5f245aea4ac418660b52c1d1eed2c8e49d5c7a730ebf406442",
+  "calc_id": "INS-003",
+  "scope": {
+   "type": "RESOURCE",
+   "id": "POL1"
+  },
+  "output_key": "insurance.policy_value_projection",
+  "result_set_hash": "21939f9ee0d853d1b6584a2795324f9ee372bb1350a36153d097f01da20f08d3",
+  "calc_result_hash": "bf3a6439915020a1efe1b8060c4fa14274afd1c8f124de40b82aa14f95c59fa8",
+  "output_hash": "6344873c709f350cd7527cd698c437746272552d6aae72028777b66c65d151a0",
+  "provenance": {
+   "trace_hash": "231618732ceb79bbadc2f2f522f55e40f1adc51f367ab272744841e478a74e75",
+   "assumption_keys": [
+    "assume.policy_illustration_basis"
+   ],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  }
+ },
+ "protection_gap": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "b66d8db08d98dbeaa5429ea2140a8aafa037bb284b889cc1942cf905fc1385cc",
+  "client_file_id": "RC-02",
+  "input_hash": "in-54e5f4a63cd0e75e",
+  "canonical_document_hash": "54e5f4a63cd0e75ede93e977a087bac433cf18bcb216edeef49cabe2645eb302",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "BASE",
+  "scenario_chain": [
+   "BASE"
+  ],
+  "scenario_basis_hash": "969d7b5e209c7d23ac89bc348ddc4b283d07f9fefaa4f423d10134f579cc7d87",
+  "planning_basis_hash": "55f4235f38bf5f5f245aea4ac418660b52c1d1eed2c8e49d5c7a730ebf406442",
+  "calc_id": "PROT-003",
+  "scope": {
+   "type": "PERSON",
+   "id": "P1"
+  },
+  "output_key": "protection.death_gap",
+  "result_set_hash": "21939f9ee0d853d1b6584a2795324f9ee372bb1350a36153d097f01da20f08d3",
+  "calc_result_hash": "25a3b616500139c38622fff6438e66851b442cad7662f1812f5aad4276faf597",
+  "output_hash": "86cdc4b7eef0aea5f10b483e6926a559a8c8e9d70440fd4127bbabf39e4489cc",
+  "provenance": {
+   "trace_hash": "d102dca221c86e54e2e2b9a6e776815db29e9c6f03035708fa81d5152144126b",
+   "assumption_keys": [
+    "assume.protection.offsets.death"
+   ],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  },
+  "methodology": [
+   {
+    "toggle_id": "death_need_method",
+    "method_id": "INCOME_MULTIPLE",
+    "source": "PLANNING_BASIS",
+    "relation": "DEPENDENCY"
+   }
+  ]
+ },
+ "withheld_output": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "4556275f4d2a42bcda4b8112952ba463c94e588b3567a1e610e26227e4f33cc3",
+  "client_file_id": "RC-02",
+  "input_hash": "in-6db0b5879adffee1",
+  "canonical_document_hash": "6db0b5879adffee117662e58c949231808c3bfbfb3f75014c375d1d212741469",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "BASE",
+  "scenario_chain": [
+   "BASE"
+  ],
+  "scenario_basis_hash": "969d7b5e209c7d23ac89bc348ddc4b283d07f9fefaa4f423d10134f579cc7d87",
+  "planning_basis_hash": "55f4235f38bf5f5f245aea4ac418660b52c1d1eed2c8e49d5c7a730ebf406442",
+  "calc_id": "PROT-003",
+  "scope": {
+   "type": "PERSON",
+   "id": "P1"
+  },
+  "output_key": "protection.death_gap_after_ci_claim",
+  "result_set_hash": "4a624a2892fc94478c1813ce58ab0ba4e9ea0ca76af3275118f90a2192e65353",
+  "calc_result_hash": "111bfd1d199ecde9cabae4054e3823c4e109a1128c94aff331bd26c040a9c86e",
+  "output_hash": "383379285155d863d091ef515eeceba77f5568bc1d68cd7de8b3db215ff70919",
+  "provenance": {
+   "trace_hash": "c7bcdae2ea8261e170c8399969bf6b19d5d6fbab93c5f778862434a9b60886f0",
+   "assumption_keys": [
+    "assume.protection.offsets.death"
+   ],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  },
+  "methodology": [
+   {
+    "toggle_id": "death_need_method",
+    "method_id": "INCOME_MULTIPLE",
+    "source": "PLANNING_BASIS",
+    "relation": "DEPENDENCY"
+   }
+  ]
+ }
+}

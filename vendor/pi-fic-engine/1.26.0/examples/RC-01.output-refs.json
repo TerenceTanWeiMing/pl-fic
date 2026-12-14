@@ -1,0 +1,236 @@
+{
+ "ready_whole_output": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "bc5a2f885bff315b7c906d4c181ab048f62c5c71ff7eae26569f05a32a6e8929",
+  "client_file_id": "RC-01",
+  "input_hash": "in-4b5f212e3cbdb7b4",
+  "canonical_document_hash": "4b5f212e3cbdb7b49b79bbeb7ace720f29edd8978d28bb49a9f3d19a43c5b0b4",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "BASE",
+  "scenario_chain": [
+   "BASE"
+  ],
+  "scenario_basis_hash": "06ebedff3d1be6148bf611d7be179b6bdffb497fabbfb0273ba152d4c448ba8a",
+  "planning_basis_hash": "e980566d733959752ea47da11d7b50102856826b25d468973bed99b3e763f6ec",
+  "calc_id": "CF-001",
+  "scope": {
+   "type": "PERSON",
+   "id": "P1"
+  },
+  "output_key": "cashflow.gross_income_by_type",
+  "result_set_hash": "17ecc7bf4d19644e2fe7b7f8c36c55e1fc68e118dbc22aee39f5faa34f6917ce",
+  "calc_result_hash": "966ac66303d9482e8eceadf6eed6412b0e3afe8cb5e0a17f9c270403e7219919",
+  "output_hash": "8d77839254aa3dc4b61310c8478d3acffef36586ad941a2149ff9a161633204b",
+  "provenance": {
+   "trace_hash": "7b5d713a3e2f0deed617c732ad476409d07725bdd7ab900760b6096ed15c2221",
+   "assumption_keys": [],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  }
+ },
+ "ready_nested_member": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "bc5a2f885bff315b7c906d4c181ab048f62c5c71ff7eae26569f05a32a6e8929",
+  "client_file_id": "RC-01",
+  "input_hash": "in-4b5f212e3cbdb7b4",
+  "canonical_document_hash": "4b5f212e3cbdb7b49b79bbeb7ace720f29edd8978d28bb49a9f3d19a43c5b0b4",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "BASE",
+  "scenario_chain": [
+   "BASE"
+  ],
+  "scenario_basis_hash": "06ebedff3d1be6148bf611d7be179b6bdffb497fabbfb0273ba152d4c448ba8a",
+  "planning_basis_hash": "e980566d733959752ea47da11d7b50102856826b25d468973bed99b3e763f6ec",
+  "calc_id": "CF-001",
+  "scope": {
+   "type": "PERSON",
+   "id": "P1"
+  },
+  "output_key": "cashflow.gross_income_by_type",
+  "result_set_hash": "17ecc7bf4d19644e2fe7b7f8c36c55e1fc68e118dbc22aee39f5faa34f6917ce",
+  "calc_result_hash": "966ac66303d9482e8eceadf6eed6412b0e3afe8cb5e0a17f9c270403e7219919",
+  "output_hash": "d50ed595f275bc6940b1741d957063f2c616b2247af1ed0f126f82467b5e539b",
+  "provenance": {
+   "trace_hash": "7b5d713a3e2f0deed617c732ad476409d07725bdd7ab900760b6096ed15c2221",
+   "assumption_keys": [],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  },
+  "output_path": "/EMPLOYMENT",
+  "run_id": "drop-example"
+ },
+ "not_ready_output": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "bc5a2f885bff315b7c906d4c181ab048f62c5c71ff7eae26569f05a32a6e8929",
+  "client_file_id": "RC-01",
+  "input_hash": "in-4b5f212e3cbdb7b4",
+  "canonical_document_hash": "4b5f212e3cbdb7b49b79bbeb7ace720f29edd8978d28bb49a9f3d19a43c5b0b4",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "BASE",
+  "scenario_chain": [
+   "BASE"
+  ],
+  "scenario_basis_hash": "06ebedff3d1be6148bf611d7be179b6bdffb497fabbfb0273ba152d4c448ba8a",
+  "planning_basis_hash": "e980566d733959752ea47da11d7b50102856826b25d468973bed99b3e763f6ec",
+  "calc_id": "CF-002",
+  "scope": {
+   "type": "HOUSEHOLD",
+   "id": "RC-01"
+  },
+  "output_key": "cashflow.living_expenses_annual",
+  "result_set_hash": "17ecc7bf4d19644e2fe7b7f8c36c55e1fc68e118dbc22aee39f5faa34f6917ce",
+  "calc_result_hash": "e5ff1b92b6e0b11128a5a518ca2e2079e887fff52abe7ec14388f0c9c6073a72",
+  "output_hash": "a58239231659ea5cb43a0c2659af13827df9e5ec85c986d5dc2081283dcaab8c",
+  "provenance": {
+   "trace_hash": "e63a6830717d480261321c3e2935c4f7976db6e698641cce33064ee92c60aa4b",
+   "assumption_keys": [],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  }
+ },
+ "transitive_methodology": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "bc5a2f885bff315b7c906d4c181ab048f62c5c71ff7eae26569f05a32a6e8929",
+  "client_file_id": "RC-01",
+  "input_hash": "in-4b5f212e3cbdb7b4",
+  "canonical_document_hash": "4b5f212e3cbdb7b49b79bbeb7ace720f29edd8978d28bb49a9f3d19a43c5b0b4",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "BASE",
+  "scenario_chain": [
+   "BASE"
+  ],
+  "scenario_basis_hash": "06ebedff3d1be6148bf611d7be179b6bdffb497fabbfb0273ba152d4c448ba8a",
+  "planning_basis_hash": "e980566d733959752ea47da11d7b50102856826b25d468973bed99b3e763f6ec",
+  "calc_id": "RET-009",
+  "scope": {
+   "type": "HOUSEHOLD",
+   "id": "RC-01"
+  },
+  "output_key": "retirement.capital_gap",
+  "result_set_hash": "17ecc7bf4d19644e2fe7b7f8c36c55e1fc68e118dbc22aee39f5faa34f6917ce",
+  "calc_result_hash": "b1c3eb94ff931d7335311bdeeadea8cc8dda737bc6837f79f23f3b8b3725362b",
+  "output_hash": "44640b8442d9eb410c24e25695a87c0122768fa97278f2eee6492a42964c852a",
+  "provenance": {
+   "trace_hash": "ed1145055737dbefca2291f1043473cfd5409a576a576b77b5444fe98b144337",
+   "assumption_keys": [],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  },
+  "methodology": [
+   {
+    "toggle_id": "retirement_capital_method",
+    "method_id": "DEPLETION_PV",
+    "source": "PLANNING_BASIS",
+    "relation": "DEPENDENCY"
+   }
+  ]
+ },
+ "frozen_review": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "bc5a2f885bff315b7c906d4c181ab048f62c5c71ff7eae26569f05a32a6e8929",
+  "client_file_id": "RC-01",
+  "input_hash": "in-4b5f212e3cbdb7b4",
+  "canonical_document_hash": "4b5f212e3cbdb7b49b79bbeb7ace720f29edd8978d28bb49a9f3d19a43c5b0b4",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "BASE",
+  "scenario_chain": [
+   "BASE"
+  ],
+  "scenario_basis_hash": "06ebedff3d1be6148bf611d7be179b6bdffb497fabbfb0273ba152d4c448ba8a",
+  "planning_basis_hash": "e980566d733959752ea47da11d7b50102856826b25d468973bed99b3e763f6ec",
+  "calc_id": "CF-001",
+  "scope": {
+   "type": "PERSON",
+   "id": "P1"
+  },
+  "output_key": "cashflow.gross_income_by_type",
+  "result_set_hash": "17ecc7bf4d19644e2fe7b7f8c36c55e1fc68e118dbc22aee39f5faa34f6917ce",
+  "calc_result_hash": "966ac66303d9482e8eceadf6eed6412b0e3afe8cb5e0a17f9c270403e7219919",
+  "output_hash": "8d77839254aa3dc4b61310c8478d3acffef36586ad941a2149ff9a161633204b",
+  "provenance": {
+   "trace_hash": "7b5d713a3e2f0deed617c732ad476409d07725bdd7ab900760b6096ed15c2221",
+   "assumption_keys": [],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  },
+  "snapshot_binding": {
+   "snapshot_id": "SN-DROP",
+   "snapshot_result_hash": "rs-4f498096aab8da4f",
+   "scenario_id": "BASE"
+  }
+ },
+ "blocked_methodology": {
+  "ref_type": "DETERMINISTIC_OUTPUT",
+  "contract_version": "1.26.0",
+  "engine_version": "pi-fic-engine 0.22.1",
+  "schema_version": "pi-fic/client-file/0.3",
+  "registry_version": "reg-029daa4d3fafe25b",
+  "pi_policy_version": "0.6.0",
+  "evaluation_id": "19043ca33b3aacc0b8db6178019c81e8930bcf9e5574867b6785b385e0de7f98",
+  "client_file_id": "RC-01",
+  "input_hash": "in-a75ae3fda41147c7",
+  "canonical_document_hash": "a75ae3fda41147c761f32cae98ba40e7109d0729ff71cb4b65b98db8788691aa",
+  "as_of_date": "2026-01-01",
+  "scenario_id": "PORTFOLIO_BASIS",
+  "scenario_chain": [
+   "BASE",
+   "PORTFOLIO_BASIS"
+  ],
+  "scenario_basis_hash": "b9deabda94c13280bc0e31d465bd8f550fc54620bada89b244f1478d4b3bf5b6",
+  "planning_basis_hash": "e980566d733959752ea47da11d7b50102856826b25d468973bed99b3e763f6ec",
+  "calc_id": "RET-009",
+  "scope": {
+   "type": "HOUSEHOLD",
+   "id": "RC-01"
+  },
+  "output_key": "retirement.capital_gap",
+  "result_set_hash": "bdb8c279429a15f501ff4300f91d394b8e7c26e65aff154eff22cf25315000ce",
+  "calc_result_hash": "1488e4220fe859f60af00bf3bb8d23136a6a112710910bca741d7032471836d9",
+  "output_hash": "a2d8b7d9a7406309319a0bf805e159f9da9077afab93c1f5ec169f79ced67f71",
+  "provenance": {
+   "trace_hash": "18efe8572ede6b10ada50d5c2e86341c3e6b0c33ea89e27f0b2f8611785b8f9b",
+   "assumption_keys": [],
+   "policy_keys": [],
+   "rule_parameter_keys": []
+  },
+  "methodology": [
+   {
+    "toggle_id": "portfolio_income_method",
+    "method_id": "UNSELECTED",
+    "source": "PLANNING_BASIS",
+    "relation": "DEPENDENCY"
+   },
+   {
+    "toggle_id": "retirement_capital_method",
+    "method_id": "DEPLETION_PV",
+    "source": "PLANNING_BASIS",
+    "relation": "DEPENDENCY"
+   }
+  ]
+ }
+}

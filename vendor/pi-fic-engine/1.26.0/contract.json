@@ -1,0 +1,6153 @@
+{
+ "_generated_by": "tools/build_contract.py — do not edit by hand",
+ "contract_version": "1.26.0",
+ "schema_version": "pi-fic/client-file/0.3",
+ "engine_version": "pi-fic-engine 0.22.1",
+ "pi_policy_version": "0.6.0",
+ "facade": {
+  "entry": "createEngine(options?) -> Engine",
+  "methods": {
+   "evaluate": "(doc: ClientFile, scenarioId: string, planningBasis?) -> { result_set, resolved_assumptions }",
+   "meta": "() -> EngineMeta",
+   "snapshot": "({ id, snapshotDate, doc, scenarioIds }) -> ReviewSnapshot",
+   "reopen": "(snapshot) -> { reproduced, code?, detail?, result_hash? }",
+   "compare": "(snapshot) -> Record<calc@scope, { changed: string[] }>",
+   "methodsFor": "(doc, scenarioId, planningBasis?) -> Record<toggle, { method, source }>",
+   "inputHash": "(doc) -> string",
+   "resultOf": "(resultSet, calcId, scopeId?) -> CalcResult | undefined",
+   "outputRef": "({ resultSet, calcId, scopeId, outputKey, outputPath?, runId? }) -> DeterministicOutputRef",
+   "snapshotOutputRef": "({ snapshot, scenarioId, calcId, scopeId, outputKey, outputPath? }) -> DeterministicOutputRef"
+  },
+  "helpers": {
+   "outputClientFacing": "(result, outputKey) -> { client_facing, reasons } — the effective publication answer for ONE output (AUD-003)"
+  },
+  "wire_format": "money crosses the boundary as full-precision decimal strings; the product formats, never computes",
+  "deprecated_until_2_0": [
+   "evaluate",
+   "inputHash",
+   "resultOf",
+   "EvaluateArgs",
+   "CalcImpl",
+   "loadRegistry",
+   "DEFAULT_REGISTRY_ROOT",
+   "bundle",
+   "amend",
+   "canonicalJson",
+   "sha256",
+   "RegistryBundle",
+   "RegistryContent",
+   "CalcDef",
+   "PolicyDef",
+   "ToggleDef",
+   "RuleIndexEntry",
+   "toWire",
+   "fv",
+   "listState",
+   "resolveScenario",
+   "resolveMethods",
+   "Rec",
+   "ResolvedScenario",
+   "createSnapshot",
+   "reopenSnapshot",
+   "compareUnder",
+   "RegistryStore",
+   "wire",
+   "resultHash",
+   "SLICE_IMPLS"
+  ]
+ },
+ "references": {
+  "DeterministicOutputRef": {
+   "ref_type": "DETERMINISTIC_OUTPUT",
+   "since": "1.6.0",
+   "purpose": "immutably identify ONE deterministic engine output, with enough identity and integrity for explanation, Planning premises, Evidence references, Layer-4 consumption, historical review, snapshots and replay/audit",
+   "constructed_by": [
+    "outputRef",
+    "snapshotOutputRef"
+   ],
+   "hash": {
+    "algorithm": "sha256",
+    "encoding": "hex",
+    "digest_bits": 256,
+    "representation": "canonical JSON: object keys sorted at every level, array order preserved, undefined members omitted",
+    "distinct_from": "the truncated 16-hex integrity tokens input_hash, registry_version and snapshot result_hash, which are unchanged and still carried alongside"
+   },
+   "fields": {
+    "ref_type": {
+     "type": "'DETERMINISTIC_OUTPUT'",
+     "required": true,
+     "binds": "the reference kind"
+    },
+    "contract_version": {
+     "type": "semver",
+     "required": true,
+     "binds": "the producing public contract"
+    },
+    "engine_version": {
+     "type": "string",
+     "required": true,
+     "binds": "the implementation that produced the number"
+    },
+    "schema_version": {
+     "type": "string",
+     "required": true,
+     "binds": "the canonical document shape"
+    },
+    "registry_version": {
+     "type": "string",
+     "required": true,
+     "binds": "the statutory/registry data in force"
+    },
+    "pi_policy_version": {
+     "type": "string",
+     "required": true,
+     "binds": "the firm doctrine in force"
+    },
+    "evaluation_id": {
+     "type": "sha256",
+     "required": true,
+     "binds": "producing versions + canonical_document_hash + as_of_date + scenario chain and basis + planning basis"
+    },
+    "run_id": {
+     "type": "string",
+     "required": false,
+     "binds": "nothing — operational occurrence only, never part of any hash or of semantic identity"
+    },
+    "client_file_id": {
+     "type": "string",
+     "required": true,
+     "binds": "the client file"
+    },
+    "input_hash": {
+     "type": "string",
+     "required": true,
+     "binds": "the existing truncated canonical-document token"
+    },
+    "canonical_document_hash": {
+     "type": "sha256",
+     "required": true,
+     "binds": "the full canonical client document"
+    },
+    "as_of_date": {
+     "type": "ISODate",
+     "required": true,
+     "binds": "the evaluation date"
+    },
+    "scenario_id": {
+     "type": "string",
+     "required": true,
+     "binds": "the scenario evaluated"
+    },
+    "scenario_chain": {
+     "type": "string[]",
+     "required": true,
+     "binds": "the scenario inheritance chain, order preserved"
+    },
+    "scenario_basis_hash": {
+     "type": "sha256",
+     "required": true,
+     "binds": "the RESOLVED scenario: chain, assumptions, treatments and method overrides"
+    },
+    "planning_basis_hash": {
+     "type": "sha256",
+     "required": true,
+     "binds": "the resolved toggle -> (method, source) map in force"
+    },
+    "calc_id": {
+     "type": "string",
+     "required": true,
+     "binds": "the calculation"
+    },
+    "scope": {
+     "type": "{ type: PERSON|HOUSEHOLD|RESOURCE|SCENARIO, id: string }",
+     "required": true,
+     "binds": "the EXACT result scope the caller named; scopeId is a required argument and a scope is never chosen implicitly"
+    },
+    "output_key": {
+     "type": "string",
+     "required": true,
+     "binds": "the declared output of that calculation"
+    },
+    "output_path": {
+     "type": "RFC6901 JSON Pointer",
+     "required": false,
+     "binds": "one member INSIDE the named output; omitted means the whole output"
+    },
+    "methodology": {
+     "type": "{ toggle_id, method_id, source, relation: DIRECT|DEPENDENCY }[]",
+     "required": false,
+     "binds": "every engine-resolved methodology selection whose SELECTED VALUE materially contributed to this concrete output, including material transitive lineage — the toggle the calculation itself declares (DIRECT) and every toggle the engine RECORDED in this result's runtime lineage (DEPENDENCY). Determining that the output is NOT_READY is material contribution: the set is complete across a blocked dependency boundary, not only for outputs that produced a number. A selection that could reach the calculation along a structural path the evaluation did not take contributed nothing to this output and is not reported; absent when none contributed"
+    },
+    "result_set_hash": {
+     "type": "sha256",
+     "required": true,
+     "binds": "the identity the engine recorded for the wire ResultSet: its payload AND the reference_basis recorded with it (contract_version, schema_version, canonical_document_hash, scenario_basis_hash), bound together. Only reference_basis.result_set_hash, the field carrying the value, is outside it"
+    },
+    "calc_result_hash": {
+     "type": "sha256",
+     "required": true,
+     "binds": "the one CalcResult"
+    },
+    "output_hash": {
+     "type": "sha256",
+     "required": true,
+     "binds": "the output slot: presence, value (or the value at output_path), state, reasons and effective publication state"
+    },
+    "provenance": {
+     "type": "{ trace_hash, assumption_keys, policy_keys, rule_parameter_keys }",
+     "required": true,
+     "binds": "the exact inspector trace, plus the sorted assumption, PI-policy and statutory parameter keys used"
+    },
+    "snapshot_binding": {
+     "type": "{ snapshot_id, snapshot_result_hash, scenario_id }",
+     "required": false,
+     "binds": "the frozen review this reference is into; absent for a live evaluation"
+    }
+   },
+   "failures": {
+    "REFERENCE_BASIS_UNAVAILABLE": "required deterministic-output reference basis is unavailable — the ResultSet carries no complete reference_basis; it is never reconstructed from current state",
+    "RESULT_SET_ALTERED": "the ResultSet no longer matches the identity the engine recorded for it — its results or its recorded reference basis have been altered since it was produced",
+    "SNAPSHOT_INTEGRITY_FAILURE": "the frozen snapshot fails the snapshot contract's own integrity checks",
+    "SNAPSHOT_PREDATES_REFERENCE_CONTRACT": "the snapshot was frozen before 1.6.0 and recorded no producing contract",
+    "UNKNOWN_SCENARIO": "the snapshot froze no ResultSet for that scenario",
+    "UNKNOWN_CALCULATION": "no such calculation in this engine",
+    "UNKNOWN_OUTPUT": "the calculation declares no such output key",
+    "NO_RESULT_FOR_SCOPE": "the calculation was not evaluated for the named scope",
+    "OUTPUT_PATH_UNRESOLVED": "output_path does not resolve inside the named output, or the output carries no value"
+   },
+   "rules": [
+    "the engine constructs these references; a consumer must never synthesise a hash or infer method state",
+    "a reference is built from the persisted evaluation artefact alone: a ResultSet that is stored as JSON and reloaded into another process, another engine instance or a later build yields the identical reference, and no internal cache or its eviction can change that",
+    "a ResultSet that carries no complete reference_basis is refused with REFERENCE_BASIS_UNAVAILABLE; the basis is never reconstructed from current canonical or scenario state, nor taken from another evaluation",
+    "the recorded result_set_hash binds the ResultSet payload AND the reference_basis fields the engine records with it — contract_version, schema_version, canonical_document_hash and scenario_basis_hash — so altering any one of them, or the results, is refused with RESULT_SET_ALTERED: an altered artefact is never re-blessed with an engine reference",
+    "methodology reports only selections that materially contributed to the referenced output: the toggle the calculation declares, and the toggles the engine recorded in that result's runtime lineage. A registry dependency graph stating that a toggle COULD influence the calculation is not sufficient — a selection whose value leaves this output unchanged, including an UNSELECTED one, is not this output's methodology",
+    "methodology is complete as well as sound: a selection that determines the referenced output by making it NOT_READY is reported exactly as one that produces a value. Runtime lineage crosses a blocked canonical boundary, so a method responsible for an output being unavailable is never dropped between the calculation it blocked and the result a consumer holds a reference to",
+    "snapshotOutputRef applies the snapshot contract's integrity checks — stored inputs against input_hash, stored results against result_hash, each stored ResultSet against its recorded result_set_hashes entry — before binding",
+    "scopeId is required for both constructors; a reference always names an exact (calculation, scope) result",
+    "evaluation_id changes when any producing version, the canonical document, the as-of date, the scenario basis or the planning basis materially changes; run_id never affects it",
+    "output_hash binds presence as well as value, so a NOT_READY, NOT_APPLICABLE or withheld output is referenceable and is never the reference of a zero",
+    "output_path is resolved from the named output's own value and cannot reach another output, another calculation or the ResultSet; a pointer that does not resolve is refused",
+    "array order is preserved by the canonical representation; object key order is not significant",
+    "snapshotOutputRef reports the versions PINNED on the snapshot, never the versions of the running build, and refuses a snapshot frozen before 1.6.0, which never recorded its producing contract"
+   ]
+  }
+ },
+ "result_set_envelope": {
+  "engine_version": {
+   "type": "string",
+   "required": true,
+   "meaning": "the implementation that produced these results"
+  },
+  "registry_version": {
+   "type": "string",
+   "required": true,
+   "meaning": "the registry content hash in force"
+  },
+  "pi_policy_version": {
+   "type": "string",
+   "required": true,
+   "meaning": "the firm doctrine version in force"
+  },
+  "as_of_date": {
+   "type": "ISODate",
+   "required": true,
+   "meaning": "the evaluation date"
+  },
+  "client_file_id": {
+   "type": "string",
+   "required": true,
+   "meaning": "the client file evaluated"
+  },
+  "scenario_id": {
+   "type": "string",
+   "required": true,
+   "meaning": "the scenario evaluated"
+  },
+  "scenario_chain": {
+   "type": "string[]",
+   "required": true,
+   "meaning": "the scenario inheritance chain, order preserved"
+  },
+  "planning_basis": {
+   "type": "Record<toggle, { method, source }>",
+   "required": true,
+   "meaning": "the resolved method per toggle"
+  },
+  "input_hash": {
+   "type": "string",
+   "required": true,
+   "meaning": "the truncated in- token of the canonical document"
+  },
+  "results": {
+   "type": "CalcResult[]",
+   "required": true,
+   "meaning": "one result per (calculation, scope)"
+  },
+  "canonical": {
+   "type": "Record<toggle, CanonicalOutput[]>",
+   "required": true,
+   "meaning": "the canonical output per toggle"
+  },
+  "reference_basis": {
+   "type": "EvaluationReferenceBasis",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "the immutable evaluation basis a DeterministicOutputRef is built from; absent only on an artefact produced before 1.6.0, which cannot be referenced"
+  },
+  "reference_basis.contract_version": {
+   "type": "semver",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "the public contract that produced this ResultSet"
+  },
+  "reference_basis.schema_version": {
+   "type": "string",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "the canonical schema the evaluated document was written against"
+  },
+  "reference_basis.canonical_document_hash": {
+   "type": "sha256",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "full SHA-256 of the canonical client document"
+  },
+  "reference_basis.scenario_basis_hash": {
+   "type": "sha256",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "full SHA-256 of the resolved scenario: chain, assumptions, treatments, method overrides"
+  },
+  "reference_basis.result_set_hash": {
+   "type": "sha256",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "full SHA-256 of the identity the engine recorded: this ResultSet's payload together with the four reference_basis fields above. Only this field, which carries the value, is excluded from it"
+  }
+ },
+ "snapshot_envelope": {
+  "id": {
+   "type": "string",
+   "required": true,
+   "meaning": "the review identifier"
+  },
+  "snapshot_date": {
+   "type": "ISODate",
+   "required": true,
+   "meaning": "when the review was frozen"
+  },
+  "status": {
+   "type": "DRAFT|FINAL",
+   "required": true,
+   "meaning": "whether the review is issued"
+  },
+  "as_of_date": {
+   "type": "ISODate",
+   "required": true,
+   "meaning": "the evaluation date of the frozen results"
+  },
+  "input_hash": {
+   "type": "string",
+   "required": true,
+   "meaning": "the truncated in- token of the frozen document"
+  },
+  "client_file": {
+   "type": "ClientFile",
+   "required": true,
+   "meaning": "the frozen canonical document itself"
+  },
+  "planning_basis": {
+   "type": "Record<toggle, { method, source }>",
+   "required": true,
+   "meaning": "the resolved basis of the first scenario"
+  },
+  "pi_policy_version": {
+   "type": "string",
+   "required": true,
+   "meaning": "the pinned firm doctrine version"
+  },
+  "scenario_ids": {
+   "type": "string[]",
+   "required": true,
+   "meaning": "the scenarios frozen, order preserved"
+  },
+  "registry_version": {
+   "type": "string",
+   "required": true,
+   "meaning": "the pinned registry content hash"
+  },
+  "engine_version": {
+   "type": "string",
+   "required": true,
+   "meaning": "the pinned implementation"
+  },
+  "prior_snapshot_id": {
+   "type": "string",
+   "required": false,
+   "meaning": "the review this one supersedes"
+  },
+  "result_sets": {
+   "type": "Record<scenarioId, ResultSet>",
+   "required": true,
+   "meaning": "the frozen wire results, by scenario"
+  },
+  "result_hash": {
+   "type": "string",
+   "required": true,
+   "meaning": "the truncated rs- reproduction token over result_sets; unchanged at 1.6.0 and still authoritative for reopen"
+  },
+  "contract_version": {
+   "type": "semver",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "the public contract in force when the review was frozen; absent on a pre-1.6.0 snapshot, which snapshotOutputRef then refuses rather than dating from the current build"
+  },
+  "schema_version": {
+   "type": "string",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "the canonical schema the frozen document was written against"
+  },
+  "result_set_hashes": {
+   "type": "Record<scenarioId, sha256>",
+   "required": false,
+   "since": "1.6.0",
+   "meaning": "full SHA-256 per frozen ResultSet, envelope included; an integrity binding checked before a snapshot reference is issued. It does not enter result_hash"
+  }
+ },
+ "result_envelope": [
+  "calc_id",
+  "name",
+  "class",
+  "rule_kind",
+  "toggle",
+  "method_id",
+  "scope",
+  "state",
+  "code",
+  "reasons",
+  "root_causes",
+  "limitations",
+  "inherited_limitations",
+  "outputs",
+  "output_states",
+  "output_presentation",
+  "lineage",
+  "presentation",
+  "trace"
+ ],
+ "states": [
+  "READY",
+  "READY_WITH_LIMITATIONS",
+  "NOT_READY",
+  "INVALID_INPUT",
+  "NOT_APPLICABLE"
+ ],
+ "value_states": [
+  "KNOWN",
+  "UNKNOWN",
+  "DECLINED",
+  "NOT_APPLICABLE"
+ ],
+ "value_origins": [
+  "ENTERED",
+  "SUGGESTED_DEFAULT"
+ ],
+ "certainty": [
+  "EXACT",
+  "ESTIMATE"
+ ],
+ "list_states": [
+  "UNKNOWN",
+  "PARTIAL",
+  "COMPLETE",
+  "NONE"
+ ],
+ "list_domains": {
+  "INCOME_STREAMS": {
+   "collections": [
+    "income_streams"
+   ],
+   "membership": {
+    "income_streams": [
+     "INCOME_RECIPIENT"
+    ]
+   }
+  },
+  "EXPENSES": {
+   "collections": [
+    "expense_items"
+   ],
+   "membership": {
+    "expense_items": [
+     "EXPENSE_PAYER"
+    ]
+   }
+  },
+  "CONTRIBUTION_PLANS": {
+   "collections": [
+    "contribution_plans"
+   ],
+   "membership": {
+    "contribution_plans": [
+     "CONTRIBUTOR"
+    ]
+   }
+  },
+  "CASH_ACCOUNTS": {
+   "collections": [
+    "cash_accounts"
+   ],
+   "membership": {
+    "cash_accounts": [
+     "ACCOUNT_HOLDER"
+    ]
+   }
+  },
+  "INVESTMENTS": {
+   "collections": [
+    "investment_accounts",
+    "holdings"
+   ],
+   "membership": {
+    "investment_accounts": [
+     "ACCOUNT_HOLDER"
+    ],
+    "holdings": [
+     "ACCOUNT_HOLDER"
+    ]
+   }
+  },
+  "PROPERTIES": {
+   "collections": [
+    "properties"
+   ],
+   "membership": {
+    "properties": [
+     "PROPERTY_OWNER"
+    ]
+   }
+  },
+  "BUSINESS_INTERESTS": {
+   "collections": [
+    "business_interests"
+   ],
+   "membership": {
+    "business_interests": [
+     "BUSINESS_OWNER"
+    ]
+   }
+  },
+  "PERSONAL_USE_ASSETS": {
+   "collections": [
+    "personal_use_assets"
+   ],
+   "membership": {
+    "personal_use_assets": [
+     "ASSET_OWNER"
+    ]
+   }
+  },
+  "LIABILITIES": {
+   "collections": [
+    "liabilities"
+   ],
+   "membership": {
+    "liabilities": [
+     "BORROWER",
+     "CO_BORROWER"
+    ]
+   }
+  },
+  "POLICIES": {
+   "collections": [
+    "insurance_policies"
+   ],
+   "membership": {
+    "insurance_policies": [
+     "POLICY_OWNER"
+    ]
+   }
+  },
+  "SUPPORT_OBLIGATIONS": {
+   "collections": [
+    "support_obligations"
+   ],
+   "membership": {
+    "support_obligations": [
+     "SUPPORTER"
+    ]
+   }
+  },
+  "GOALS": {
+   "collections": [
+    "goals"
+   ],
+   "membership": {
+    "goals": [
+     "GOAL_OWNER"
+    ]
+   }
+  },
+  "ESTATE_DOCUMENTS": {
+   "collections": [
+    "estate_documents"
+   ],
+   "membership": {
+    "estate_documents": []
+   }
+  },
+  "NOMINATIONS": {
+   "collections": [
+    "role_assignments"
+   ],
+   "where": {
+    "field": "nomination_type",
+    "present_and_not": [
+     "NONE"
+    ]
+   },
+   "membership": {
+    "role_assignments": []
+   }
+  }
+ },
+ "collection_ownership": {
+  "income_streams": {
+   "resource_type": "IncomeStream",
+   "relationships": [
+    "INCOME_RECIPIENT"
+   ],
+   "owner_roles": [
+    "INCOME_RECIPIENT"
+   ]
+  },
+  "expense_items": {
+   "resource_type": "ExpenseItem",
+   "relationships": [
+    "EXPENSE_PAYER"
+   ],
+   "owner_roles": [
+    "EXPENSE_PAYER"
+   ]
+  },
+  "contribution_plans": {
+   "resource_type": "ContributionPlan",
+   "relationships": [
+    "CONTRIBUTOR"
+   ],
+   "owner_roles": [
+    "CONTRIBUTOR"
+   ]
+  },
+  "cash_accounts": {
+   "resource_type": "CashAccount",
+   "relationships": [
+    "ACCOUNT_HOLDER",
+    "BENEFICIARY",
+    "TRUSTEE"
+   ],
+   "owner_roles": [
+    "ACCOUNT_HOLDER"
+   ]
+  },
+  "investment_accounts": {
+   "resource_type": "InvestmentAccount",
+   "relationships": [
+    "ACCOUNT_HOLDER",
+    "BENEFICIARY",
+    "TRUSTEE"
+   ],
+   "owner_roles": [
+    "ACCOUNT_HOLDER"
+   ]
+  },
+  "holdings": {
+   "via": {
+    "field": "account_id",
+    "collection": "investment_accounts"
+   }
+  },
+  "properties": {
+   "resource_type": "Property",
+   "relationships": [
+    "PROPERTY_OWNER",
+    "BENEFICIARY",
+    "TRUSTEE"
+   ],
+   "owner_roles": [
+    "PROPERTY_OWNER"
+   ]
+  },
+  "business_interests": {
+   "resource_type": "BusinessInterest",
+   "relationships": [
+    "BUSINESS_OWNER",
+    "BENEFICIARY"
+   ],
+   "owner_roles": [
+    "BUSINESS_OWNER"
+   ]
+  },
+  "personal_use_assets": {
+   "resource_type": "PersonalUseAsset",
+   "relationships": [
+    "ASSET_OWNER",
+    "BENEFICIARY"
+   ],
+   "owner_roles": [
+    "ASSET_OWNER"
+   ]
+  },
+  "liabilities": {
+   "resource_type": "Liability",
+   "relationships": [
+    "BORROWER",
+    "CO_BORROWER",
+    "GUARANTOR"
+   ],
+   "owner_roles": [
+    "BORROWER",
+    "CO_BORROWER"
+   ]
+  },
+  "insurance_policies": {
+   "resource_type": "InsurancePolicy",
+   "relationships": [
+    "POLICY_OWNER",
+    "LIFE_ASSURED",
+    "PREMIUM_PAYER",
+    "BENEFICIARY",
+    "TRUSTEE",
+    "ASSIGNEE"
+   ],
+   "owner_roles": [
+    "POLICY_OWNER"
+   ]
+  },
+  "support_obligations": {
+   "resource_type": "SupportObligation",
+   "relationships": [
+    "SUPPORTER",
+    "DEPENDANT"
+   ],
+   "owner_roles": [
+    "SUPPORTER"
+   ]
+  },
+  "goals": {
+   "resource_type": "Goal",
+   "relationships": [
+    "GOAL_OWNER",
+    "GOAL_BENEFICIARY"
+   ],
+   "owner_roles": [
+    "GOAL_OWNER"
+   ]
+  },
+  "estate_documents": {
+   "resource_type": "EstateDocument",
+   "relationships": [
+    "EXECUTOR",
+    "DONEE",
+    "GUARDIAN",
+    "TRUSTEE"
+   ],
+   "person_field": "person_id",
+   "owner_roles": []
+  },
+  "cpf_members": {
+   "resource_type": "CPFMember",
+   "relationships": [
+    "CPF_NOMINEE"
+   ],
+   "person_field": "person_id",
+   "owner_roles": []
+  },
+  "srs_accounts": {
+   "resource_type": "SRSAccount",
+   "relationships": [
+    "BENEFICIARY"
+   ],
+   "person_field": "person_id",
+   "owner_roles": []
+  },
+  "role_assignments": {
+   "owner_of_referenced_resource": true
+  }
+ },
+ "cash_flow_payers": {
+  "expense_items": {
+   "resource_type": "ExpenseItem",
+   "path": "expense_item",
+   "roles": [
+    "EXPENSE_PAYER"
+   ]
+  },
+  "contribution_plans": {
+   "resource_type": "ContributionPlan",
+   "path": "contribution_plan",
+   "roles": [
+    "CONTRIBUTOR"
+   ]
+  },
+  "liabilities": {
+   "resource_type": "Liability",
+   "path": "liability",
+   "roles": [
+    "BORROWER",
+    "CO_BORROWER"
+   ]
+  },
+  "insurance_policies": {
+   "resource_type": "InsurancePolicy",
+   "path": "insurance_policy",
+   "roles": [
+    "PREMIUM_PAYER"
+   ]
+  }
+ },
+ "in_scope_holders": {
+  "cash_accounts": {
+   "resource_type": "CashAccount",
+   "path": "cash_account",
+   "roles": [
+    "ACCOUNT_HOLDER"
+   ]
+  },
+  "investment_accounts": {
+   "resource_type": "InvestmentAccount",
+   "path": "investment_account",
+   "roles": [
+    "ACCOUNT_HOLDER"
+   ]
+  },
+  "properties": {
+   "resource_type": "Property",
+   "path": "property",
+   "roles": [
+    "PROPERTY_OWNER"
+   ]
+  },
+  "business_interests": {
+   "resource_type": "BusinessInterest",
+   "path": "business_interest",
+   "roles": [
+    "BUSINESS_OWNER"
+   ]
+  },
+  "insurance_policies": {
+   "resource_type": "InsurancePolicy",
+   "path": "insurance_policy",
+   "roles": [
+    "POLICY_OWNER"
+   ]
+  },
+  "liabilities": {
+   "resource_type": "Liability",
+   "path": "liability",
+   "roles": [
+    "BORROWER",
+    "CO_BORROWER"
+   ]
+  },
+  "income_streams": {
+   "resource_type": "IncomeStream",
+   "path": "income_stream",
+   "roles": [
+    "INCOME_RECIPIENT"
+   ]
+  }
+ },
+ "invariants": {
+  "GOAL_TIMELINE": {
+   "label": "A goal's target date is not in the past",
+   "codes": [
+    "GOAL_IN_PAST"
+   ],
+   "rule": "A goal whose target date is before the as-of date has no future cost, funding or contribution: it is a document to correct, not a goal that is simply due.",
+   "raised_by": "the shared goal target reader (GOAL-001, GOAL-002, GOAL-004, GOAL-005)",
+   "required_when": null
+  },
+  "LIST_ATTESTATION": {
+   "label": "List attestation is checked against the document",
+   "codes": [
+    "LIST_STATE_CONTRADICTION"
+   ],
+   "rule": "A list attested NONE while canonical records of that declared scope exist is a contradiction in the document, not an opinion. Checked before, and regardless of, whether the calculation would otherwise require the list.",
+   "raised_by": "the contract precheck shared by every calculation that declares requires_lists, and FND-007 document-wide",
+   "required_when": "requires_lists"
+  },
+  "NET_WORTH_DENOMINATOR": {
+   "label": "A ratio over net worth needs a positive net worth",
+   "codes": [
+    "NON_POSITIVE_NET_WORTH"
+   ],
+   "rule": "A ratio whose denominator is net worth is undefined when net worth is zero or negative; it is reported as such, never as a percentage.",
+   "raised_by": "RAT-002, RAT-008, RAT-009",
+   "required_when": null
+  },
+  "PROTECTION_OFFSETS": {
+   "label": "Protection offsets are explicit, valued once and not already used",
+   "codes": [
+    "DANGLING_REFERENCE",
+    "NEGATIVE_SHARE",
+    "OFFSET_ALREADY_ALLOCATED"
+   ],
+   "rule": "A protection gap nets exactly the resources its scenario lists (PD-009). A listed resource that is earmarked to a goal, ring-fenced, listed twice or over 100%, or a policy whose own cover for the same event is already counted, would be counted twice or used for two purposes; an id that names nothing, or a negative share, is not an offset at all.",
+   "raised_by": "the shared offset reader of the protection gaps (PROT-003, PROT-006)",
+   "required_when": null
+  },
+  "REFERENCE_INTEGRITY": {
+   "label": "Record-to-record references resolve",
+   "codes": [
+    "DANGLING_REFERENCE"
+   ],
+   "rule": "A record that names another record — a benefit its policy, a benefit the benefits it accelerates, a loan the property it is secured on — must name one that exists. There is no value to wait for, so it is a structural error, not a missing input.",
+   "raised_by": "the shared benefit reader (INS-001, INS-004, PROT-003), the own-stay loan reader (RET-011) and the CPF-member reference reader (EST-001, EST-002: a role naming a cpf_members[].id no record carries)",
+   "required_when": null
+  },
+  "RETIREMENT_FRAME": {
+   "label": "Retirement frame is well formed",
+   "codes": [
+    "HORIZON_BEFORE_RETIREMENT"
+   ],
+   "rule": "The planning horizon age must be after the retirement age; otherwise the retirement period is empty or negative and every series built on it is meaningless.",
+   "raised_by": "the shared retirement frame, and RET-002 which states the rule as its own headline contract",
+   "required_when": null
+  },
+  "RETIREMENT_TREATMENT": {
+   "label": "Retirement treatment vocabulary is closed",
+   "codes": [
+    "UNKNOWN_TREATMENT"
+   ],
+   "rule": "A scenario resource treatment outside the closed retirement_treatment vocabulary (AUD-005). Raised by the single accessor every consumer reads through, so it is reachable from each of them rather than from the ledger alone.",
+   "raised_by": "FND-005 (the ledger, which sees every treatment) and every calculation that reads treatments through treatmentsOf()",
+   "required_when": null
+  },
+  "ROLE_INTEGRITY": {
+   "label": "Role and resource references resolve",
+   "codes": [
+    "DANGLING_REFERENCE"
+   ],
+   "rule": "A role assignment or a scenario treatment that names a person or a resource which does not exist in the document is a structural error, not a missing input: there is no value to wait for.",
+   "raised_by": "FND-006 (role assignments per resource) and RET-013 (scenario resource treatments)",
+   "required_when": null
+  },
+  "TOTAL_ASSETS_DENOMINATOR": {
+   "label": "A ratio over total assets needs positive total assets",
+   "codes": [
+    "NON_POSITIVE_TOTAL_ASSETS"
+   ],
+   "rule": "A ratio whose denominator is total assets is undefined when there are no assets.",
+   "raised_by": "RAT-003, RAT-004, RAT-009",
+   "required_when": null
+  }
+ },
+ "codes": {
+  "not_ready": {
+   "MISSING_INPUT": "a required input is UNKNOWN or DECLINED (DECLINED carries declined = true for the UI)",
+   "LIST_INCOMPLETE": "a required list is not COMPLETE/NONE",
+   "UPSTREAM_NOT_READY": "a required calculation is not READY/READY_WITH_LIMITATIONS (root causes are propagated)",
+   "METHOD_NOT_SELECTED": "the toggle feeding this output has no active method (house default UNSELECTED and no adviser choice)",
+   "METHOD_INPUTS_MISSING": "the ACTIVE method lacks inputs/assumptions (never falls back to another method)",
+   "PI_POLICY_UNSET": "a required PI policy key is UNSET",
+   "MISSING_ASSUMPTION": "a required scenario assumption is unset",
+   "RULESET_UNAVAILABLE": "no statutory version covers the rule's date concept and no extension policy applies",
+   "OUT_OF_RULE_SCOPE": "the case is outside what the implemented rule covers (e.g. SSD graduated 2010 regimes, platform workers)",
+   "OUTSIDE_ILLUSTRATION": "a policy value is requested at a policy year outside the policy's own illustration table — never extrapolated (INS-003)",
+   "ASSUMPTION_OUT_OF_RANGE": "a scenario assumption the adviser entered is outside its declared range (registry/scenario_assumptions.yaml `range` / `field_ranges`), e.g. an inflation of 3 meant as 3% — named with its value and the range, never used (RET-020, contract 1.13.0)",
+   "CONTRACT_TERMS_REQUIRED": "the effect of a claim depends on contract terms the client file does not carry (CONTRACT_SPECIFIC acceleration, MULTIPAY claim capacity) — never assumed (INS-004)",
+   "INPUT_OUT_OF_RANGE": "an adviser-entered plan-mode number is outside the range declared on its field in registry/data_dictionary.yaml (or an enum field holds a value outside its declared set), e.g. a down payment of 25 meant as 25% — named with its value and what is allowed, never used (DEP-001, DEP-002, PROP-013; plan mode)",
+   "ALLOCATION_EXCEEDS_SOURCE": "plan allocations from one deployable resource add up to more than it holds (DEP-002, plan mode) — the plan is refused, never trimmed",
+   "FX_QUOTE_UNVERIFIED": "a conversion needs an exchange rate but the record has no original two-sided quote (fx_quote), only an S$-per-unit number whose direction cannot be checked — confirm which way round the rate was quoted; no FX-derived number (PROP-001, contract 1.26.0)",
+   "FX_QUOTE_PAIR_INVALID": "the source quote is malformed: a currency is not an uppercase ISO 4217 code on the pinned list, a unit amount is not a positive decimal, or the pair is not SGD and this record's own currency (never a cross rate) — the item names the field; no FX-derived number (PROP-001, contract 1.26.0)",
+   "FX_RATE_CONFLICT": "the S$-per-unit number (fx_rate_to_sgd) is more than pi.fx_quote_tolerance (0.5%) away from the rate the source quote gives — check the direction; neither is taken as right, both fields are named; no FX-derived number (PROP-001, contract 1.26.0)",
+   "FX_RATE_DATE_INVALID": "the exchange-rate date (fx_as_of) is not a real ISO day (e.g. 2026-02-30, 'yesterday'); no FX-derived number (PROP-001, contract 1.26.0)",
+   "FX_RATE_FUTURE": "the exchange rate is dated after the file's as_of_date; no FX-derived number (PROP-001, contract 1.26.0)",
+   "CURRENCY_CODE_INVALID": "a property's or a secured loan's own currency is not on the pinned ISO 4217 list (registry/iso4217.json; SIX List One): invented (ZZZ), retired (HRK), lowercase, not text, or not money (a metal or fund code) — the item names the field and its value; it is never treated as SGD and no FX-derived number is returned (PROP-001, contract 1.26.0 audit fix)"
+  },
+  "limitations": {
+   "USES_ESTIMATES": "at least one input used has certainty ESTIMATE",
+   "STALE_BALANCE": "a balance/valuation is older than pi.balance_staleness_days (180 days, PD-015 provisional) at as_of_date",
+   "PARTIAL_INVENTORY": "an inventory output computed on a PARTIAL list (\"found so far\")",
+   "AGGREGATE_ONLY": "an ExpenseAggregateOverride replaces itemised expenses (no category analysis)",
+   "RULE_EXTENDED": "a projection period uses a scenario rule-extension policy beyond the last announced statutory value",
+   "PARAMETER_INFERRED": "a parameter is INFERRED (e.g. female CPF LIFE payout ratio) rather than published",
+   "PARAMETER_OFFICIAL_SECONDARY": "a parameter comes from an official-secondary source (e.g. CPF LIFE Basic/Escalating ratios)",
+   "INTERPOLATED": "the value is interpolated between official anchors (e.g. CPF LIFE deferral months between 65 and 70)",
+   "EXTRAPOLATED": "the value is extrapolated beyond official anchors",
+   "SRS_TAX_NOT_APPLIED": "SRS withdrawals shown gross; tax on withdrawals (SRS-007) is not applied in this phase",
+   "SUGGESTED_DEFAULT_UNCONFIRMED": "an input used is a pre-filled suggestion (FieldValue.origin SUGGESTED_DEFAULT) not yet confirmed by the adviser (PD-005/010/011)",
+   "ESTIMATED_STATUTORY_FIGURE": "a statutory figure is the engine's internal estimate (CPF LIFE payout), not an official CPF figure — adviser view only (PD-016)",
+   "OFFICIAL_FIGURE_FIXED_ASSUMPTIONS": "an official CPF figure was used; it reflects CPF's own projection, not this scenario's CPF assumptions (PD-016)",
+   "OFFICIAL_FIGURE_NOT_APPLICABLE": "an official CPF figure exists but for a different plan or payout start age than the scenario, so it was not used",
+   "STATUTORY_SCHEMES_NOT_DERIVED": "DPS, HPS, MediShield Life and CareShield Life cover is not derived (INS-006 is not in this release); only recorded policies are counted",
+   "CLAIMS_NOT_RECORDED": "a benefit's amount already claimed is not recorded, so its current amount is shown in full",
+   "NON_GUARANTEED_ILLUSTRATION": "policy values are read on a non-guaranteed illustration basis (ILLUSTRATED_LOW / ILLUSTRATED_HIGH)",
+   "CI_TRIGGERS_NOT_IN_GAP": "intermediate-stage or multipay critical-illness cover exists and is not counted as severe or early cover in the CI gap",
+   "E_CASH_NON_CASH_EXCLUDED": "an E-Cash-designated investment account holds non-cash-equivalent assets, which are not strict emergency cash",
+   "PPP_GOALS_NOT_INCLUDED": "goals classified in a PPP bucket are listed but not converted to a monthly amount",
+   "TAX_FROM_CLIENT_ESTIMATE": "the income tax is the client's own figure (an ExpenseItem representing INCOME_TAX), not computed by the tax chain (CF-009, contract 1.8.0)",
+   "TOTAL_NOT_TIME_ALIGNED": "a total adds income sources at their own start ages, and they do not all start and stop together, so it is not the income of any one year; the series is the time-aligned view (RET-020/021, HAS-D32)",
+   "DEPLOYABLE_ITEMS_WAITING": "some deployable resources wait for facts; each item names what it needs and the rest are listed (DEP-001, plan mode)",
+   "IN_SCOPE_SHARES_APPLIED": "client_file.scope_basis is set and at least one shared cash-flow item is counted at the in-scope payers' share (items name each one and its factor; × 0 = paid only by people outside this document's scope) (contract 1.18.0, data dictionary cash_flow_payers); from contract 1.19.0 also an asset, a loan in net worth, a one-off or a maturity counted at the in-scope holders' share (data dictionary in_scope_holders; a loan's item names the property it is secured on)",
+   "RUN_RATE_INCOME": "the income in the tax sum is today's pay for a full year (CF-001's run-rate at the as-of date, CF-008's employee CPF over the next 12 wage months), not the income year's actual income (TAX-001, contract 1.20.0)",
+   "TAX_FACTS_FROM_EARLIER_YA": "residency, reliefs, donations, employment expenses and the Parenthood Tax Rebate are taken from an earlier year's Notice of Assessment (detail names it, e.g. YA2026) because the target year's is not recorded (contract 1.20.0)",
+   "PIT_REBATE_NONE_ANNOUNCED": "no Personal Income Tax Rebate has been announced for the year of assessment, so none is applied (law as it stands; TAX-006, contract 1.20.0)",
+   "NO_SRS_RELIEF_NON_RESIDENT": "not a tax resident for the year of assessment: SRS contributions get no tax relief, so the saving is 0 (SRS-001, IRAS; contract 1.20.0)",
+   "SRS_RELIEF_CAPPED": "the S$80,000 personal relief cap leaves room for only part of the SRS relief; the rest saves no tax (SRS-001, contract 1.20.0)",
+   "NO_TAX_TO_SAVE": "there is no income tax to pay for the year of assessment even without the SRS relief (income under the reliefs, or rebated away by the PIT rebate), so the contribution saves nothing that year (SRS-001, contract 1.20.0 r1)",
+   "PTR_ABSORBS_SAVING": "the Parenthood Tax Rebate already covers some or all of the tax: the SRS relief keeps that much more rebate for later years instead of lowering this year's tax (SRS-001, contract 1.20.0)",
+   "SRS_START_OF_YEAR_CONVENTION": "today's SRS balance grows from its own date (each part's as-of date, never after the file's date) to 1 January of next year at actual days / 365, then a year at a time; planned contributions are credited at each year end; the balance is valued on 1 January of the year the person reaches the penalty-free age (SRS-008, contract 1.20.0; wording 1.22.0)",
+   "MARKET_DEPENDENT_NON_GUARANTEED": "the projection grows at the return the adviser assumes; the real outcome depends on how the money is invested and is not guaranteed (SRS-008, contract 1.20.0)",
+   "INVESTMENTS_COUNTED_AS_SOLD": "an investment the adviser ticked is counted at its last recorded market value as if sold: the price on the day may differ; selling costs are deducted only if entered; any tax on the sale is not deducted; lock-ins, exit charges and settlement time are not checked (DEP-001, contract 1.21.0)",
+   "SURRENDER_ENDS_COVER": "a policy surrender value is shown apart and never in the total: surrendering ends the policy's cover, which the protection figures still count; it usually returns less than the premiums paid (DEP-001, contract 1.21.0)",
+   "GOAL_GROWTH_ASSUMED": "money set aside for the goal grows at the rate the adviser chose for that goal; not guaranteed, it depends on where the money is kept (DEP-002 plan.goal_growth, contract 1.21.0)",
+   "HOUSE_TARGET_PROVISIONAL": "the emergency reserve target months are the default starting value (pi.emergency_target_months, 6 months, PD-003), not typed for this client: the adviser has not set the client's own target (EMG-005, contract 1.22.0; wording 1.24.0 — there is no firm-wide standard)",
+   "ALREADY_RETIRED": "everyone on the file has already reached the retirement age, so the retirement-adequacy check uses this year's income (the file's own year, contract 1.24.0) against today's spending, not grown (STD-002, contract 1.23.0)",
+   "NO_RETIREMENT_INCOME_SOURCE": "no retirement income is listed (no CPF LIFE and no plan on the retirement income illustration), so income at retirement is 0 and the check is against that (STD-002, contract 1.23.0)",
+   "SOURCE_STARTS_AFTER_RETIREMENT": "a retirement income source starts paying after the year everyone has retired (e.g. CPF LIFE at 65, retiring at 60): named, not counted in that year's income (STD-002, contract 1.23.0)",
+   "INVESTMENT_INCOME_AS_STATED": "investment income now is what each holding pays a year as the client told us, or its yield × today's value: before any tax withheld abroad; not a forecast (INV-013, contract 1.24.0)",
+   "GAIN_BEFORE_FEES_AND_TAX": "the gain on cost is today's value against what was paid for the holding: the currency gain is not separated; before fees and tax (INV-011, contract 1.24.0)",
+   "RETURN_ON_PAID_IN_SIMPLE": "the return on what was paid in is the simple difference to the statement date (value now + payouts + withdrawals − premiums − top-ups), not a yearly rate; the value is the surrender value, not guaranteed (INV-011, contract 1.24.0)",
+   "PREMIUMS_PAID_ESTIMATED": "the premiums paid to date are estimated from the premium, its frequency, the start and the premium end: assumes every premium was paid on time (INV-011, contract 1.24.0)",
+   "CPF_REFUND_INTEREST_WORKED_OUT": "part of the CPF refund's interest is worked out by the engine (after the CPF statement date, or from the withdrawal date) at the OA rate typed: monthly on each withdrawal, credited at each year end, cents each year. CPF's own figure (the 'What happens if' page of my cpf) is the authority (PROP-002, PROP-007, contract 1.25.0)",
+   "CPF_REFUND_NO_STATEMENT": "a withdrawal has no CPF statement figure for its interest, so all its interest is estimated from the withdrawal date (or the purchase date): simplified; check CPF's statement (PROP-002, PROP-007, contract 1.25.0)",
+   "OA_INSTALMENTS_AFTER_STATEMENT_NOT_ADDED": "the OA amount still paid each month after the CPF statement date is not known, so CPF used after that date is not added to the refund (PROP-002, PROP-007, contract 1.25.0)",
+   "GRANTS_INSIDE_PRINCIPAL": "housing grants are refunded with their interest; CPF's statement already counts them in the principal withdrawn, so they are not added again (PROP-002, contract 1.25.0)",
+   "REFUND_55_BEFORE_2013": "an owner was 55 or over before 1 Jan 2013: CPF used before 2013 may not have to be refunded if the Full Retirement Sum was set aside before then; CPF's figure is the authority (PROP-002, PROP-007, contract 1.25.0)",
+   "PRE_SEP_2002_PRIVATE_PROPERTY": "a private property bought before 1 Sep 2002 and never refinanced follows different CPF refund rules: check with CPF or the lawyer (PROP-002, PROP-007, contract 1.25.0)",
+   "VALUATION_AT_PURCHASE_NOT_GIVEN": "the valuation at purchase is not given, and the Valuation Limit is the lower of the price and that valuation (CPF), so the Valuation Limit, the withdrawal limit and the room left are not worked out until it is given (PROP-012, contract 1.25.0)",
+   "CPF_USED_AS_STATED": "CPF used so far is the principal on the statement; CPF spent on stamp duty, legal fees or upgrading does not count towards the limits, so the room left may be larger (PROP-012, contract 1.25.0)",
+   "ANOTHER_PROPERTY_RETIREMENT_SUM": "the file has another Singapore property: for a second or later property the Basic (or Full) Retirement Sum must be set aside before OA savings are used; CPF decides (PROP-012, contract 1.25.0)",
+   "RENTAL_YIELD_BEFORE_TAX": "gross and net yield are the engine's definitions (rent actually received, the owner's running costs, today's value), before income tax on the rent; not IRAS's taxable rent (PROP-014, contract 1.25.0)",
+   "FX_RATE_ASSUMED": "the exchange rate has no source, so it is labelled assumed; spreads and costs are left out of the conversion (PROP-001, contract 1.25.0; from 1.26.0 a verified quote with no source, on the property or on a loan — the item names which)",
+   "STALE_FX_RATE": "an exchange rate used is more than pi.fx_max_age_days (30 calendar days, inclusive) older than the file's as_of_date: the adviser sees the dated S$ figures (the detail gives the date, its age and the limit; the item names the record's fx_as_of); every output built on that rate is client-facing NOT_ELIGIBLE (output_presentation) until the rate is refreshed — pending compliance sign-off (PROP-001, contract 1.26.0)",
+   "SALE_WHAT_IF_AS_TYPED": "'if we sold today': the price, market value and costs are the ones typed; the loan, the CPF refund and seller's stamp duty are worked out from them; the lawyer's and CPF's figures are the authority (PROP-007, contract 1.25.0)",
+   "SOURCE_ENDED_BEFORE_RETIREMENT": "every listed retirement income source has stopped by the year everyone has retired (or its owner is past the plan), so none is counted: named, income 0 (STD-002, contract 1.25.0; 1.23 verifier O1)",
+   "CPF_INTEREST_WHOLE_MONTHS_ONE_RATE": "the CPF refund's worked-out interest counts whole months only (the part month at each end is not counted) and applies the one OA rate typed to every past month; CPF credits each quarter's own rate, so CPF's figure can differ (PROP-002, PROP-007, contract 1.25.0)",
+   "WITHDRAWAL_DATE_FROM_PURCHASE": "a CPF withdrawal has no date, so its interest is counted from the purchase date: CPF used later earns less, so the refund may be overstated (PROP-002, PROP-007, contract 1.25.0)",
+   "LEASE_AT_20_YEARS_SOURCES_DIFFER": "exactly 20 years of lease were left at purchase: CPF's article says 'at least 20 years', the 2019 rule says 'more than 20 years'; the engine does not decide — CPF's own figure is asked for (PROP-012, contract 1.25.0)",
+   "BELOW_MARKET_VALUE_CPF_DECIDES": "sold below the market value and the proceeds after the loan do not cover the CPF refunds: CPF decides whether the owners top up in cash, so no CPF-paid or cash figure is given — only the cash if CPF asks for the full refund (PROP-007, contract 1.25.0)",
+   "ESTIMATED_RENT_FROM_CURRENT_RATE": "the rent received is today's Cash Flow rent × the months let, not the rent actually received (rent changes, arrears): type the rent received in the last 12 months to replace it (PROP-014, contract 1.25.0)",
+   "CPF_NON_MEMBERS_EXCLUDED": "an in-scope person is not a CPF member, so the household CPF sum covers the members only (CPF-016)"
+  },
+  "invalid": {
+   "OVER_ALLOCATED": "Σ allocation shares (or amounts) of a resource exceed 1 (or its value) on some date",
+   "NEGATIVE_SHARE": "a share is negative",
+   "SHARES_NOT_100": "role shares for a (resource, role) do not sum to 1",
+   "DANGLING_REFERENCE": "a role/allocation references a person or resource id that does not exist",
+   "CURRENCY_WITHOUT_RATE": "a non-SGD amount has no fx rate",
+   "STATUTORY_TREATMENT_CONFLICT": "a scenario treatment contradicts a statutory one (CPF RA funds CPF LIFE/RSS; CPF MA is excluded)",
+   "UNKNOWN_TREATMENT": "a scenario resource treatment is outside the closed retirement_treatment vocabulary (AUD-005)",
+   "LIST_STATE_CONTRADICTION": "a list is attested NONE while records of that declared scope exist — NONE asserts an empty inventory (AUD-008/AUD-016)",
+   "NEGATIVE_WAGE": "employment ordinary or additional wages are negative; wage calculations withhold outputs (AUD-014)",
+   "DOB_IN_FUTURE": "person.date_of_birth is after the calculation as-of date",
+   "AGE_IMPLAUSIBLE": "calculated age exceeds the supported plausibility bound",
+   "HORIZON_BEFORE_RETIREMENT": "planning horizon age is not after retirement age",
+   "PRESERVATION_IMPOSSIBLE": "capital-preservation method has non-positive real return",
+   "SRS_DATE_BEFORE_SCHEME": "SRS first contribution date predates the scheme",
+   "SRS_PLAN_BEFORE_STATUTORY_AGE": "planned penalty-free SRS withdrawal starts before statutory eligibility",
+   "SRS_WINDOW_EXCEEDED": "planned SRS withdrawal duration exceeds the statutory window",
+   "GOAL_IN_PAST": "a goal's target date is before the as-of date",
+   "OFFSET_ALREADY_ALLOCATED": "a protection offset resource is earmarked to a goal, ring-fenced, listed twice or over 100%, or is a policy whose own cover for the event is already counted",
+   "ANNUAL_LIMIT_EXCEEDED": "mandatory CPF contributions plus planned voluntary contributions exceed the CPF Annual Limit for the calendar year",
+   "ILLUSTRATION_BASIS_UNKNOWN": "a policy's selected illustration basis is not one of GUARANTEED, ILLUSTRATED_LOW, ILLUSTRATED_HIGH",
+   "ILLUSTRATION_TABLE_INVALID": "a policy illustration table has two rows for one basis at one policy year, or a row with no position",
+   "LOAN_MATURITY_PASSED": "a loan has an outstanding balance at or after its maturity date",
+   "NON_POSITIVE_NET_WORTH": "net worth is zero or negative, so a ratio over net worth is undefined (reported as such, not as a percentage)",
+   "NON_POSITIVE_TOTAL_ASSETS": "total assets are zero, so a ratio over total assets is undefined",
+   "NON_POSITIVE_INCOME": "the income a cash-flow ratio divides by (take-home, gross or disposable) is zero or negative, so the ratio is undefined (CF-004, RAT-012)",
+   "RETIREMENT_INCOME_INPUT_INVALID": "a retirement-income plan is malformed (no or duplicate id, unknown person, kind, negative amount, payout years or start age not a whole number, return not a number) or its inflation rate is not a number (RET-020); numbers outside the declared ranges are NOT_READY(ASSUMPTION_OUT_OF_RANGE)",
+   "DUPLICATE_REFERENCE": "a list of ids names the same id twice, so it would be counted twice (e.g. a property buyer listed twice; PROP-013)",
+   "NON_POSITIVE_EXPENSES": "the monthly recurring cash outflows a liquidity ratio divides by are zero or negative, so the ratio is undefined (RAT-001)",
+   "DUPLICATE_STANDARD": "two adviser_standards entries name the same figure, so the client file holds two different standards for it and neither can be chosen (STD-001, STD-002; contract 1.23.0)"
+  },
+  "snapshot": {
+   "REPRODUCIBILITY_FAILURE": "re-evaluating a FINAL snapshot under its pinned versions did not reproduce the stored ResultSet",
+   "BASIS_CHANGED": "a progress comparison spans snapshots with different method selections / PI policy version / registry version"
+  },
+  "presentation": {
+   "CLIENT_FACING_NOT_ELIGIBLE": "the result may be shown in the adviser view only; `reasons` lists why (e.g. ESTIMATED_STATUTORY_FIGURE, PD-016)",
+   "ADVISER_STANDARD": "a presentation reason: the result compares a figure with the adviser's own standard for this client (STD-001, STD-002), and a standard and its verdict are never shown to a client (contract 1.24.0)"
+  }
+ },
+ "calculations": {
+  "CF-001": {
+   "name": "Annual gross income (run-rate) by person and type",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.gross_income_annual",
+    "cashflow.gross_income_by_type",
+    "cashflow.one_off_income_next_12m",
+    "cashflow.gross_income_regular_annual"
+   ],
+   "output_units": {
+    "cashflow.gross_income_annual": "SGD/yr",
+    "cashflow.gross_income_by_type": "SGD/yr",
+    "cashflow.one_off_income_next_12m": "SGD",
+    "cashflow.gross_income_regular_annual": "SGD/yr"
+   },
+   "readiness": {
+    "requires_lists": [
+     {
+      "list": "INCOME_STREAMS",
+      "scope": "$p",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "income_stream.gross_amount",
+     "income_stream.frequency"
+    ],
+    "invalid_when": [
+     {
+      "rule": "employment ordinary_wage_monthly < 0 or additional_wages_annual < 0",
+      "code": "NEGATIVE_WAGE"
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION",
+     "NEGATIVE_WAGE"
+    ]
+   }
+  },
+  "CF-002": {
+   "name": "Annual expenses (itemised or override) with classification",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.living_expenses_annual",
+    "cashflow.expenses_by_category",
+    "cashflow.expenses_essential_annual",
+    "cashflow.expenses_fixed_annual",
+    "cashflow.one_off_expenses_next_12m"
+   ],
+   "output_units": {
+    "cashflow.living_expenses_annual": "SGD/yr",
+    "cashflow.expenses_by_category": "SGD/yr",
+    "cashflow.expenses_essential_annual": "SGD/yr",
+    "cashflow.expenses_fixed_annual": "SGD/yr",
+    "cashflow.one_off_expenses_next_12m": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-002"
+    ],
+    "requires_lists": [
+     {
+      "list": "EXPENSES",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ],
+      "alternative": "expense_override.total_monthly KNOWN"
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "CF-003": {
+   "name": "Cash-flow waterfall and surplus (signed)",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.take_home_income_annual",
+    "cashflow.disposable_income_annual",
+    "cashflow.surplus_before_savings_annual",
+    "cashflow.unallocated_surplus_annual",
+    "cashflow.unallocated_surplus_incl_one_offs_next_12m",
+    "cashflow.take_home_income_regular_month",
+    "cashflow.living_expenses_regular_month",
+    "cashflow.debt_service_cash_regular_month",
+    "cashflow.premiums_protection_cash_regular_month",
+    "cashflow.savings_committed_regular_month",
+    "cashflow.unallocated_surplus_regular_month"
+   ],
+   "output_units": {
+    "cashflow.take_home_income_annual": "SGD/yr",
+    "cashflow.disposable_income_annual": "SGD/yr",
+    "cashflow.surplus_before_savings_annual": "SGD/yr",
+    "cashflow.unallocated_surplus_annual": "SGD/yr",
+    "cashflow.unallocated_surplus_incl_one_offs_next_12m": "SGD",
+    "cashflow.take_home_income_regular_month": "SGD/mo",
+    "cashflow.living_expenses_regular_month": "SGD/mo",
+    "cashflow.debt_service_cash_regular_month": "SGD/mo",
+    "cashflow.premiums_protection_cash_regular_month": "SGD/mo",
+    "cashflow.savings_committed_regular_month": "SGD/mo",
+    "cashflow.unallocated_surplus_regular_month": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-001",
+     "CF-008",
+     "CPF-003",
+     "CF-002",
+     "CF-012",
+     "CF-013",
+     "CF-010"
+    ]
+   }
+  },
+  "CF-004": {
+   "name": "Savings rate (labelled variants; headline basis is PI policy)",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.savings_rate_variants",
+    "cashflow.savings_rate",
+    "cashflow.savings_ratio_regular_month",
+    "cashflow.savings_ratio_regular_month_status",
+    "cashflow.savings_ratio_regular_month_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CF-003",
+     "CF-001"
+    ],
+    "invalid_when": [
+     {
+      "rule": "a denominator this calculation uses is ≤ 0",
+      "code": "NON_POSITIVE_INCOME"
+     }
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_INCOME"
+    ],
+    "output_requirements": [
+     {
+      "output": "cashflow.savings_rate",
+      "requires_policy": [
+       "pi.savings_rate_basis"
+      ]
+     },
+     {
+      "output": "cashflow.savings_ratio_regular_month_status",
+      "requires_policy": [
+       "pi.ratio_bands.savings_ratio"
+      ]
+     },
+     {
+      "output": "cashflow.savings_ratio_regular_month_band",
+      "requires_policy": [
+       "pi.ratio_bands.savings_ratio"
+      ]
+     }
+    ]
+   }
+  },
+  "CF-008": {
+   "name": "Employee CPF deduction (annual run-rate)",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.employee_cpf_annual",
+    "cashflow.employee_cpf_regular_annual"
+   ],
+   "output_units": {
+    "cashflow.employee_cpf_annual": "SGD/yr",
+    "cashflow.employee_cpf_regular_annual": "SGD/yr"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CPF-001"
+    ]
+   }
+  },
+  "CF-009": {
+   "name": "Income tax cash outflow (run-rate)",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.income_tax_annual"
+   ],
+   "output_units": {
+    "cashflow.income_tax_annual": "SGD/yr"
+   },
+   "readiness": {
+    "requires_inputs": [
+     "expense_item.amount[represents=INCOME_TAX]",
+     "expense_item.frequency",
+     "role_assignment.share"
+    ]
+   }
+  },
+  "CF-010": {
+   "name": "Committed savings and contributions",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.contributions_cash_annual",
+    "cashflow.contributions_committed_annual"
+   ],
+   "output_units": {
+    "cashflow.contributions_cash_annual": "SGD/yr",
+    "cashflow.contributions_committed_annual": "SGD/yr"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-002"
+    ],
+    "requires_lists": [
+     {
+      "list": "CONTRIBUTION_PLANS",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "CF-012": {
+   "name": "Debt service (cash and CPF-funded)",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.debt_service_cash_annual",
+    "cashflow.debt_service_cpf_annual",
+    "cashflow.debt_service_mortgage_annual",
+    "cashflow.debt_service_non_mortgage_annual",
+    "cashflow.debt_service_non_mortgage_cash_annual",
+    "cashflow.debt_service_instalment_source"
+   ],
+   "output_units": {
+    "cashflow.debt_service_cash_annual": "SGD/yr",
+    "cashflow.debt_service_cpf_annual": "SGD/yr",
+    "cashflow.debt_service_mortgage_annual": "SGD/yr",
+    "cashflow.debt_service_non_mortgage_annual": "SGD/yr",
+    "cashflow.debt_service_non_mortgage_cash_annual": "SGD/yr"
+   },
+   "readiness": {
+    "requires_lists": [
+     {
+      "list": "LIABILITIES",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "liability.instalment_amount",
+     "liability.funding_split"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "CF-013": {
+   "name": "Insurance premiums by funding source",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cashflow.premiums_by_source_annual",
+    "cashflow.premiums_by_policy_annual",
+    "cashflow.premiums_cash_by_policy_annual",
+    "cashflow.premiums_cash_regular_month",
+    "cashflow.premiums_cash_by_policy_regular_month"
+   ],
+   "output_units": {
+    "cashflow.premiums_by_source_annual": "SGD/yr",
+    "cashflow.premiums_by_policy_annual": "SGD/yr",
+    "cashflow.premiums_cash_by_policy_annual": "SGD/yr",
+    "cashflow.premiums_cash_regular_month": "SGD/mo",
+    "cashflow.premiums_cash_by_policy_regular_month": "SGD/mo"
+   },
+   "readiness": {
+    "requires_lists": [
+     {
+      "list": "POLICIES",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "policy.premium_amount",
+     "policy.premium_frequency",
+     "policy.premium_funding_split",
+     "policy.status",
+     "policy.premium_structure"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "CF-016": {
+   "name": "Loan payoff and interest cost at the stated instalment",
+   "family": "CF",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "debt.monthly_payment",
+    "debt.instalment_source",
+    "debt.months_to_maturity",
+    "debt.level_instalment_to_maturity",
+    "debt.payoff_date",
+    "debt.months_to_payoff",
+    "debt.interest_cost_remaining",
+    "debt.repayments_remaining",
+    "debt.payoff_vs_maturity_months",
+    "debt.clears_by_maturity"
+   ],
+   "output_units": {
+    "debt.monthly_payment": "SGD/mo",
+    "debt.months_to_maturity": "months",
+    "debt.level_instalment_to_maturity": "SGD/mo",
+    "debt.months_to_payoff": "months",
+    "debt.interest_cost_remaining": "SGD",
+    "debt.repayments_remaining": "SGD",
+    "debt.payoff_vs_maturity_months": "months"
+   },
+   "readiness": {
+    "requires_inputs": [
+     "liability.outstanding_balance",
+     "liability.interest_rate",
+     "liability.maturity_date",
+     "liability.instalment_amount",
+     "liability.instalment_frequency"
+    ],
+    "invalid_when": [
+     {
+      "rule": "an outstanding balance at or after the maturity date",
+      "code": "LOAN_MATURITY_PASSED"
+     }
+    ],
+    "invalid_codes": [
+     "LOAN_MATURITY_PASSED"
+    ]
+   }
+  },
+  "CPF-001": {
+   "name": "Employee CPF contribution for one wage month",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.month.total",
+    "cpf.month.employee",
+    "cpf.month.employer",
+    "cpf.month.ow_subject",
+    "cpf.month.aw_subject"
+   ],
+   "output_units": {
+    "cpf.month.total": "SGD",
+    "cpf.month.employee": "SGD",
+    "cpf.month.employer": "SGD",
+    "cpf.month.ow_subject": "SGD",
+    "cpf.month.aw_subject": "SGD"
+   },
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]",
+      "income_stream.type == EMPLOYMENT",
+      "income_stream.cpf_liable != false"
+     ]
+    },
+    "requires_calcs": [
+     "FND-001"
+    ],
+    "requires_lists": [
+     {
+      "list": "INCOME_STREAMS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ],
+      "conditional": "only when the person has no CPF-liable employment row"
+     }
+    ],
+    "requires_ruleset": [
+     "cpf.contribution_rates@wage_month",
+     "cpf.ow_ceiling@wage_month"
+    ],
+    "requires_inputs": [
+     "person.date_of_birth",
+     "person.cpf_residency_status",
+     "person.spr_grant_date",
+     "person.spr_cpf_rate_option",
+     "income_stream.ordinary_wage_monthly"
+    ],
+    "invalid_when": [
+     {
+      "rule": "ordinary_wage_monthly < 0 or additional_wages_annual < 0",
+      "code": "NEGATIVE_WAGE"
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION",
+     "NEGATIVE_WAGE"
+    ]
+   }
+  },
+  "CPF-001b": {
+   "name": "Annual contribution schedule with AW ceiling",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.year.schedule"
+   ],
+   "output_units": {},
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]",
+      "income_stream.type == EMPLOYMENT",
+      "income_stream.cpf_liable != false"
+     ]
+    },
+    "requires_calcs": [
+     "CPF-001"
+    ],
+    "requires_lists": [
+     {
+      "list": "INCOME_STREAMS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ],
+      "conditional": "only when the person has no CPF-liable employment row (AUD-002)"
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "CPF-002": {
+   "name": "Allocation of a month's contribution to OA / SA-or-RA / MA",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.month.allocation"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CPF-001"
+    ],
+    "requires_ruleset": [
+     "cpf.allocation_ratios@wage_month"
+    ]
+   }
+  },
+  "CPF-003": {
+   "name": "Self-employed MediSave contribution",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.sep.medisave_required"
+   ],
+   "output_units": {
+    "cpf.sep.medisave_required": "SGD/yr"
+   },
+   "readiness": {
+    "applicability": {
+     "all": [
+      "income_stream.type == SELF_EMPLOYMENT",
+      "person.cpf_residency_status in [SC, SPR]"
+     ]
+    },
+    "requires_calcs": [
+     "FND-001"
+    ],
+    "requires_lists": [
+     {
+      "list": "INCOME_STREAMS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ],
+      "conditional": "only when the person has no self-employment row (AUD-002)"
+     }
+    ],
+    "requires_inputs": [
+     "income_stream.nti_annual",
+     "income_stream.nti_income_year",
+     "person.date_of_birth"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "CPF-003b": {
+   "name": "Self-employed voluntary contribution allocation",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.sep.voluntary_allocation"
+   ],
+   "output_units": {},
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]"
+     ]
+    },
+    "requires_calcs": [
+     "FND-002",
+     "CPF-003",
+     "FND-001"
+    ],
+    "requires_lists": [
+     {
+      "list": "CONTRIBUTION_PLANS",
+      "scope": "$p",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "contribution_plan.amount",
+     "contribution_plan.cpf_account_target"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "CPF-004": {
+   "name": "CPF interest (base + extra) for a month and annual crediting",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.interest.month_accrual",
+    "cpf.interest.year_credit"
+   ],
+   "output_units": {},
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]"
+     ]
+    },
+    "requires_calcs": [
+     "FND-001"
+    ],
+    "requires_ruleset": [
+     "cpf.interest_rates@calendar_quarter"
+    ],
+    "requires_inputs": [
+     "cpf.oa_balance",
+     "cpf.sa_balance",
+     "cpf.ma_balance",
+     "cpf.ra_balance"
+    ]
+   }
+  },
+  "CPF-006": {
+   "name": "CPF multi-year projection (monthly engine, annual outputs)",
+   "family": "CPF",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.projection",
+    "cpf.balance_at(age)",
+    "cpf.projection.deduction_schedule",
+    "cpf.projection.sep_schedule"
+   ],
+   "output_units": {},
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]"
+     ]
+    },
+    "requires_calcs": [
+     "FND-001",
+     "FND-004",
+     "CPF-001",
+     "CPF-002",
+     "CPF-007"
+    ],
+    "requires_lists": [
+     {
+      "list": "LIABILITIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_assumptions": [
+     "assume.wage_growth",
+     "assume.retirement_age"
+    ],
+    "requires_inputs": [
+     "person.cpf_residency_status",
+     "cpf.oa_balance",
+     "cpf.sa_balance",
+     "cpf.ma_balance",
+     "cpf.ra_balance",
+     "cpf.balances_as_of"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION",
+     "RETIREMENT_TREATMENT"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION",
+     "UNKNOWN_TREATMENT"
+    ]
+   }
+  },
+  "CPF-007": {
+   "name": "Retirement Account formation at 55",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.ra_formation.cohort_year",
+    "cpf.ra_formation.date",
+    "cpf.ra_formation.retirement_sum",
+    "cpf.ra_formation.rule"
+   ],
+   "output_units": {},
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]"
+     ]
+    },
+    "requires_calcs": [
+     "FND-001"
+    ],
+    "requires_ruleset": [
+     "cpf.retirement_sums@cohort_year_55"
+    ],
+    "requires_inputs": [
+     "cpf.retirement_sum_elected"
+    ]
+   }
+  },
+  "CPF-008": {
+   "name": "Retirement-sum position (signed)",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.retirement_sum_position"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CPF-007",
+     "CPF-006"
+    ]
+   }
+  },
+  "CPF-009": {
+   "name": "CPF LIFE payout estimate (plan, start age, cohort, sex)",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.life.monthly_payout_estimate",
+    "cpf.life.income_stream"
+   ],
+   "output_units": {
+    "cpf.life.monthly_payout_estimate": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CPF-006"
+    ],
+    "requires_ruleset": [
+     "cpf.life.payout_anchors@cohort_year_55"
+    ],
+    "requires_inputs": [
+     "person.sex",
+     "cpf.cpf_life_plan",
+     "cpf.payout_start_age"
+    ]
+   }
+  },
+  "CPF-010": {
+   "name": "CPF Annual Limit check (mandatory + voluntary)",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.annual_limit.headroom",
+    "cpf.annual_limit.position"
+   ],
+   "output_units": {
+    "cpf.annual_limit.headroom": "SGD"
+   },
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]"
+     ]
+    },
+    "requires_calcs": [
+     "CPF-001b",
+     "CPF-003",
+     "FND-002"
+    ],
+    "requires_lists": [
+     {
+      "list": "CONTRIBUTION_PLANS",
+      "scope": "$p",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "invalid_when": [
+     {
+      "rule": "mandatory + planned voluntary contributions exceed the CPF Annual Limit for the calendar year",
+      "code": "ANNUAL_LIMIT_EXCEEDED"
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "ANNUAL_LIMIT_EXCEEDED",
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "CPF-011": {
+   "name": "Amount withdrawable at 55 and after",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.withdrawable_at_55"
+   ],
+   "output_units": {
+    "cpf.withdrawable_at_55": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CPF-007",
+     "CPF-006"
+    ]
+   }
+  },
+  "CPF-012": {
+   "name": "MediSave BHS cap and overflow",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.ma.overflow"
+   ],
+   "output_units": {},
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]"
+     ]
+    },
+    "requires_calcs": [
+     "FND-001"
+    ],
+    "requires_ruleset": [
+     "cpf.bhs@calendar_year"
+    ]
+   }
+  },
+  "CPF-015": {
+   "name": "Retirement Sum Scheme payouts (RA below CPF LIFE threshold)",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.rss.income_stream"
+   ],
+   "output_units": {},
+   "readiness": {
+    "applicability": {
+     "all": [
+      "person.cpf_residency_status in [SC, SPR]"
+     ]
+    },
+    "requires_calcs": [
+     "CPF-006",
+     "FND-001"
+    ],
+    "requires_assumptions": [
+     "assume.ext.cpf_interest_rates"
+    ]
+   }
+  },
+  "CPF-016": {
+   "name": "Household CPF projection (sum of members, by year)",
+   "family": "CPF",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.household_projection",
+    "cpf.household_projection.members"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CPF-006"
+    ]
+   }
+  },
+  "CPF-017": {
+   "name": "Retirement sum targets (which target will you hit)",
+   "family": "CPF",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "cpf.retirement_sum_targets",
+    "cpf.retirement_sum_targets.payouts",
+    "cpf.retirement_sum_targets.assumptions"
+   ],
+   "output_units": {
+    "cpf.retirement_sum_targets.payouts": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CPF-007",
+     "CPF-006"
+    ],
+    "requires_ruleset": [
+     "cpf.retirement_sums@cohort_year_55",
+     "cpf.life.payout_anchors@cohort_year_55"
+    ],
+    "requires_inputs": [
+     "person.sex",
+     "cpf.payout_start_age"
+    ]
+   }
+  },
+  "DEP-001": {
+   "name": "Deployable resources (read-only list)",
+   "family": "DEP",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "deploy.items",
+    "deploy.summary",
+    "deploy.ticked_totals"
+   ],
+   "output_units": {},
+   "readiness": {}
+  },
+  "DEP-002": {
+   "name": "Plan effect (current trajectory vs with this plan)",
+   "family": "DEP",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "plan.remaining_surplus_monthly",
+    "plan.remaining_idle_cash",
+    "plan.by_source",
+    "plan.goal_funding",
+    "plan.allocations",
+    "plan.goal_growth"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "DEP-001"
+    ]
+   }
+  },
+  "EMG-001": {
+   "name": "strict_emergency_cash_balance",
+   "family": "EMG",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "emergency.strict_emergency_cash_balance",
+    "emergency.strict_emergency_cash_by_resource"
+   ],
+   "output_units": {
+    "emergency.strict_emergency_cash_balance": "SGD",
+    "emergency.strict_emergency_cash_by_resource": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-005",
+     "FND-003"
+    ],
+    "requires_lists": [
+     {
+      "list": "CASH_ACCOUNTS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_policy": [
+     "pi.emergency.strict_cash_definition"
+    ],
+    "requires_inputs": [
+     "cash_account.six_account_bucket",
+     "investment_account.six_account_bucket"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "EMG-002": {
+   "name": "strict_emergency_reserve_months",
+   "family": "EMG",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "emergency.strict_emergency_reserve_months",
+    "emergency.monthly_expense_base",
+    "emergency.reserve_method"
+   ],
+   "output_units": {
+    "emergency.strict_emergency_reserve_months": "months",
+    "emergency.monthly_expense_base": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "EMG-001",
+     "CF-002",
+     "CF-012",
+     "CF-013",
+     "CF-009"
+    ],
+    "invalid_when": [
+     {
+      "rule": "the selected method's monthly spending base is ≤ 0",
+      "code": "NON_POSITIVE_EXPENSES"
+     }
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_EXPENSES"
+    ]
+   }
+  },
+  "EMG-005": {
+   "name": "Emergency reserve target, signed gap and status",
+   "family": "EMG",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "emergency.target_months",
+    "emergency.target_months_source",
+    "emergency.target_amount",
+    "emergency.strict_gap",
+    "emergency.strict_reserve_status",
+    "emergency.strict_emergency_reserve_months"
+   ],
+   "output_units": {
+    "emergency.target_months": "months",
+    "emergency.target_amount": "SGD",
+    "emergency.strict_gap": "SGD",
+    "emergency.strict_emergency_reserve_months": "months"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "EMG-002",
+     "EMG-001"
+    ]
+   }
+  },
+  "EST-001": {
+   "name": "Estate readiness checklist and completeness (score only under a PI scoring method)",
+   "family": "EST",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "estate.readiness_checklist",
+    "estate.assessment_completeness",
+    "estate.readiness_score"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_lists": [
+     {
+      "list": "ESTATE_DOCUMENTS",
+      "states": [
+       "COMPLETE",
+       "PARTIAL"
+      ]
+     }
+    ],
+    "requires_policy": [
+     "pi.estate_readiness.presentation"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION",
+     "REFERENCE_INTEGRITY"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "LIST_STATE_CONTRADICTION"
+    ],
+    "output_requirements": [
+     {
+      "output": "estate.readiness_score",
+      "requires_policy": [
+       "pi.estate_readiness.scoring"
+      ]
+     }
+    ]
+   }
+  },
+  "EST-002": {
+   "name": "Nomination coverage",
+   "family": "EST",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "estate.nomination_coverage"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_lists": [
+     {
+      "list": "POLICIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "NOMINATIONS",
+      "states": [
+       "COMPLETE",
+       "NONE",
+       "PARTIAL"
+      ]
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION",
+     "REFERENCE_INTEGRITY"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "FND-001": {
+   "name": "Exact age and CPF age-band month",
+   "family": "FND",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "person.age_on(date)",
+    "person.cpf_age_band_on(month)"
+   ],
+   "output_units": {
+    "person.age_on(date)": "years+months",
+    "person.cpf_age_band_on(month)": "band"
+   },
+   "readiness": {
+    "requires_inputs": [
+     "person.date_of_birth"
+    ],
+    "invalid_when": [
+     {
+      "rule": "date_of_birth > client_file.as_of_date",
+      "code": "DOB_IN_FUTURE"
+     },
+     {
+      "rule": "age_on(as_of) > 120",
+      "code": "AGE_IMPLAUSIBLE"
+     }
+    ],
+    "invalid_codes": [
+     "AGE_IMPLAUSIBLE",
+     "DOB_IN_FUTURE"
+    ]
+   }
+  },
+  "FND-002": {
+   "name": "Periodicity normalisation",
+   "family": "FND",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "amount.annualised",
+    "amount.monthly_equivalent"
+   ],
+   "output_units": {
+    "amount.annualised": "SGD/yr",
+    "amount.monthly_equivalent": "SGD/mo"
+   },
+   "readiness": {
+    "requires_inputs": [
+     "*.amount",
+     "*.frequency"
+    ]
+   }
+  },
+  "FND-003": {
+   "name": "Currency conversion to SGD",
+   "family": "FND",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "amount.sgd"
+   ],
+   "output_units": {
+    "amount.sgd": "SGD"
+   },
+   "readiness": {
+    "requires_inputs": [
+     "*.fx_rate_to_sgd"
+    ],
+    "invalid_when": [
+     {
+      "rule": "currency != SGD and fx_rate_to_sgd is absent",
+      "code": "CURRENCY_WITHOUT_RATE"
+     }
+    ],
+    "invalid_codes": [
+     "CURRENCY_WITHOUT_RATE"
+    ]
+   }
+  },
+  "FND-004": {
+   "name": "Projection timeline",
+   "family": "FND",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "timeline.periods"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "FND-001"
+    ],
+    "requires_assumptions": [
+     "assume.planning_horizon_age"
+    ]
+   }
+  },
+  "FND-005": {
+   "name": "Resource allocation ledger validation",
+   "family": "FND",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "SCENARIO",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ledger.validation"
+   ],
+   "output_units": {},
+   "readiness": {
+    "invalid_when": [
+     {
+      "rule": "Σ share > 1 + 1e-9",
+      "code": "OVER_ALLOCATED"
+     },
+     {
+      "rule": "share < 0",
+      "code": "NEGATIVE_SHARE"
+     }
+    ],
+    "invariants": [
+     "RETIREMENT_TREATMENT"
+    ],
+    "invalid_codes": [
+     "NEGATIVE_SHARE",
+     "OVER_ALLOCATED",
+     "UNKNOWN_TREATMENT"
+    ]
+   }
+  },
+  "FND-006": {
+   "name": "Role share validation",
+   "family": "FND",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "roles.validation"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_inputs": [
+     "role_assignment.share"
+    ],
+    "invalid_when": [
+     {
+      "rule": "|Σ share − 1| > 1e-9 for a (resource, role)",
+      "code": "SHARES_NOT_100"
+     }
+    ],
+    "invariants": [
+     "ROLE_INTEGRITY"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "SHARES_NOT_100"
+    ]
+   }
+  },
+  "FND-007": {
+   "name": "List completeness consistency",
+   "family": "FND",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "lists.validation"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_inputs": [
+     "list_completeness.state"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "GOAL-001": {
+   "name": "Future goal cost",
+   "family": "GOAL",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "goal.future_cost",
+    "goal.target_date",
+    "goal.future_cost_schedule"
+   ],
+   "output_units": {
+    "goal.future_cost": "SGD"
+   },
+   "readiness": {
+    "requires_assumptions": [
+     {
+      "key": "goal.inflation_key → value",
+      "na_ok": "amount_basis == NOMINAL_AT_TARGET"
+     }
+    ],
+    "requires_inputs": [
+     "goal.amount",
+     "goal.amount_basis",
+     "goal.target_date"
+    ],
+    "invariants": [
+     "GOAL_TIMELINE"
+    ],
+    "invalid_codes": [
+     "GOAL_IN_PAST"
+    ]
+   }
+  },
+  "GOAL-002": {
+   "name": "Projected funding at goal date",
+   "family": "GOAL",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "goal.projected_funding",
+    "goal.projected_funding_by_source"
+   ],
+   "output_units": {
+    "goal.projected_funding": "SGD",
+    "goal.projected_funding_by_source": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-005",
+     "FND-003",
+     "FND-002"
+    ],
+    "requires_lists": [
+     {
+      "list": "CASH_ACCOUNTS",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "INVESTMENTS",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "CONTRIBUTION_PLANS",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION",
+     "GOAL_TIMELINE"
+    ],
+    "invalid_codes": [
+     "GOAL_IN_PAST",
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "GOAL-003": {
+   "name": "Goal funding gap (signed)",
+   "family": "GOAL",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "goal.funding_gap"
+   ],
+   "output_units": {
+    "goal.funding_gap": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "GOAL-001",
+     "GOAL-002"
+    ]
+   }
+  },
+  "GOAL-004": {
+   "name": "Required level monthly contribution to close the gap",
+   "family": "GOAL",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "goal.required_monthly_contribution"
+   ],
+   "output_units": {
+    "goal.required_monthly_contribution": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "GOAL-003"
+    ],
+    "requires_assumptions": [
+     "assume.return.goal_funding"
+    ],
+    "invariants": [
+     "GOAL_TIMELINE"
+    ],
+    "invalid_codes": [
+     "GOAL_IN_PAST"
+    ]
+   }
+  },
+  "GOAL-005": {
+   "name": "Goal horizon band classification",
+   "family": "GOAL",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "goal.years_to_target",
+    "goal.horizon_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_inputs": [
+     "goal.target_date"
+    ],
+    "invariants": [
+     "GOAL_TIMELINE"
+    ],
+    "invalid_codes": [
+     "GOAL_IN_PAST"
+    ],
+    "output_requirements": [
+     {
+      "output": "goal.horizon_band",
+      "requires_policy": [
+       "pi.six_accounts.horizon_bands"
+      ]
+     }
+    ]
+   }
+  },
+  "INS-001": {
+   "name": "Coverage in force by trigger, life assured and date",
+   "family": "INS",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "insurance.coverage_by_trigger",
+    "insurance.coverage_partial_inventory"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_lists": [
+     {
+      "list": "POLICIES",
+      "scope": "$p",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ],
+      "else": "PARTIAL_INVENTORY"
+     }
+    ],
+    "requires_inputs": [
+     "benefit.trigger",
+     "benefit.amount",
+     "benefit.start_date",
+     "benefit.end_date",
+     "benefit.life_assured_person_id",
+     "policy.status",
+     "benefit.payout_form"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION",
+     "REFERENCE_INTEGRITY"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "INS-003": {
+   "name": "Policy value projection (illustration-based)",
+   "family": "INS",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "insurance.policy_value_projection"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_assumptions": [
+     "assume.policy_illustration_basis"
+    ],
+    "requires_inputs": [
+     "policy.projected_values",
+     "policy.issue_date"
+    ],
+    "invalid_when": [
+     {
+      "rule": "the selected basis is not GUARANTEED, ILLUSTRATED_LOW or ILLUSTRATED_HIGH",
+      "code": "ILLUSTRATION_BASIS_UNKNOWN"
+     },
+     {
+      "rule": "two rows of the selected basis at one policy year, or a row with no position",
+      "code": "ILLUSTRATION_TABLE_INVALID"
+     }
+    ],
+    "invalid_codes": [
+     "ILLUSTRATION_BASIS_UNKNOWN",
+     "ILLUSTRATION_TABLE_INVALID"
+    ]
+   }
+  },
+  "INS-004": {
+   "name": "Accelerated / additional / multipay interaction (residual cover after an event)",
+   "family": "INS",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "EVENT",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "insurance.residual_cover_after_event"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_inputs": [
+     "benefit.structure",
+     "benefit.accelerates_benefit_ids",
+     "benefit.acceleration_rule",
+     "benefit.trigger",
+     "benefit.amount",
+     "benefit.start_date",
+     "benefit.end_date",
+     "policy.status"
+    ],
+    "invariants": [
+     "REFERENCE_INTEGRITY"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE"
+    ]
+   }
+  },
+  "INV-001": {
+   "name": "Portfolio value in SGD by wrapper",
+   "family": "INV",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "investment.value_sgd_by_wrapper",
+    "investment.value_sgd_by_person"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "FND-003"
+    ],
+    "requires_lists": [
+     {
+      "list": "INVESTMENTS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "INV-002": {
+   "name": "Asset allocation",
+   "family": "INV",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "investment.allocation_by_class",
+    "investment.allocation_by_class_by_person"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "INV-001",
+     "FND-003"
+    ]
+   }
+  },
+  "INV-003": {
+   "name": "Currency exposure",
+   "family": "INV",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "investment.currency_exposure"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "INV-001",
+     "FND-003"
+    ]
+   }
+  },
+  "INV-004": {
+   "name": "Portfolio projection",
+   "family": "INV",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "investment.projection",
+    "investment.projection_yearly",
+    "investment.value_at_R_by_person",
+    "investment.projection_yearly_by_person"
+   ],
+   "output_units": {
+    "investment.value_at_R_by_person": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "INV-001",
+     "FND-001"
+    ],
+    "requires_assumptions": [
+     "assume.return.by_asset_class"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT"
+    ]
+   }
+  },
+  "INV-005": {
+   "name": "Value-weighted expected return",
+   "family": "INV",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "investment.weighted_return",
+    "investment.weighted_return_by_person"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "INV-001",
+     "FND-003"
+    ],
+    "requires_assumptions": [
+     "assume.return.by_asset_class"
+    ]
+   }
+  },
+  "INV-006": {
+   "name": "Portfolio retirement income — drawdown",
+   "family": "INV",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": "portfolio_income_method",
+   "method_id": "DRAWDOWN",
+   "outputs": [
+    "investment.retirement_income_stream.DRAWDOWN"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "INV-004",
+     "RET-013"
+    ],
+    "requires_assumptions": [
+     "assume.withdrawal_rate"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME",
+     "RETIREMENT_TREATMENT"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT",
+     "UNKNOWN_TREATMENT"
+    ]
+   }
+  },
+  "INV-007": {
+   "name": "Portfolio retirement income — income yield (capital preserved)",
+   "family": "INV",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": "portfolio_income_method",
+   "method_id": "INCOME_YIELD",
+   "outputs": [
+    "investment.retirement_income_stream.INCOME_YIELD",
+    "investment.residual_capital_at_horizon"
+   ],
+   "output_units": {
+    "investment.residual_capital_at_horizon": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "INV-004",
+     "RET-013"
+    ],
+    "requires_assumptions": [
+     "assume.income_yield.by_asset_class"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME",
+     "RETIREMENT_TREATMENT"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT",
+     "UNKNOWN_TREATMENT"
+    ]
+   }
+  },
+  "INV-008": {
+   "name": "Portfolio retirement income — amortising depletion over a stated term",
+   "family": "INV",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": "portfolio_income_method",
+   "method_id": "AMORTISING_DEPLETION",
+   "outputs": [
+    "investment.retirement_income_stream.AMORTISING_DEPLETION"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "INV-004",
+     "RET-013"
+    ],
+    "requires_assumptions": [
+     "assume.amortising_term_years",
+     "assume.return.post_retirement_portfolio"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME",
+     "RETIREMENT_TREATMENT"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT",
+     "UNKNOWN_TREATMENT"
+    ]
+   }
+  },
+  "INV-011": {
+   "name": "Return on what was paid in (insurance savings and investment plans; holdings against their cost)",
+   "family": "INV",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "investment.return_on_premiums",
+    "investment.gain_on_cost"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "FND-003"
+    ],
+    "requires_inputs": [
+     "policy.cash_value",
+     "holding.cost_basis_local"
+    ]
+   }
+  },
+  "INV-013": {
+   "name": "Investment income now (dividends and distributions a year)",
+   "family": "INV",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "investment.income_annual",
+    "investment.income_annual_by_person",
+    "investment.income_vs_cash_flow",
+    "investment.income_vs_cash_flow_by_person"
+   ],
+   "output_units": {
+    "investment.income_annual_by_person": "SGD/yr"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "INV-001",
+     "FND-003",
+     "FND-002"
+    ],
+    "requires_lists": [
+     {
+      "list": "INVESTMENTS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "holding.distribution_policy"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "NW-001": {
+   "name": "Net worth (per person with ownership shares; household)",
+   "family": "NW",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON|HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "networth.total_assets",
+    "networth.total_liabilities",
+    "networth.net_worth",
+    "networth.by_class",
+    "networth.net_worth_excl_medisave",
+    "networth.net_worth_excl_cpf",
+    "networth.net_worth_excl_own_home",
+    "networth.total_assets_excl_medisave",
+    "networth.liabilities_by_security",
+    "networth.near_cash_flagged",
+    "networth.property_equity",
+    "networth.own_home_equity",
+    "networth.liquid_assets"
+   ],
+   "output_units": {
+    "networth.total_assets": "SGD",
+    "networth.total_liabilities": "SGD",
+    "networth.net_worth": "SGD",
+    "networth.by_class": "SGD",
+    "networth.net_worth_excl_medisave": "SGD",
+    "networth.net_worth_excl_cpf": "SGD",
+    "networth.net_worth_excl_own_home": "SGD",
+    "networth.total_assets_excl_medisave": "SGD",
+    "networth.liabilities_by_security": "SGD",
+    "networth.near_cash_flagged": "SGD",
+    "networth.property_equity": "SGD",
+    "networth.own_home_equity": "SGD",
+    "networth.liquid_assets": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-003"
+    ],
+    "requires_lists": [
+     {
+      "list": "CASH_ACCOUNTS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "INVESTMENTS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "PROPERTIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "LIABILITIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "POLICIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "BUSINESS_INTERESTS",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "cpf.oa_balance",
+     "cpf.ma_balance",
+     "srs.cash_balance",
+     "property.valuation",
+     "property.usage",
+     "business_interest.valuation",
+     "policy.cash_value"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "NW-007": {
+   "name": "Liquidity breakdown by class",
+   "family": "NW",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON|HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "liquidity.by_class"
+   ],
+   "output_units": {
+    "liquidity.by_class": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "NW-001"
+    ]
+   }
+  },
+  "PPP-001": {
+   "name": "Paid-up residence premise check",
+   "family": "PPP",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ppp.residence_paid_up_by_retirement",
+    "ppp.residual_mortgage_monthly_after_R"
+   ],
+   "output_units": {
+    "ppp.residual_mortgage_monthly_after_R": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-011"
+    ],
+    "requires_lists": [
+     {
+      "list": "PROPERTIES",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "property.usage"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "PPP-002": {
+   "name": "PAY check (retirement essentials)",
+   "family": "PPP",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ppp.pay_monthly",
+    "ppp.pay_monthly_components"
+   ],
+   "output_units": {
+    "ppp.pay_monthly": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-002",
+     "PPP-001",
+     "FND-002"
+    ],
+    "requires_lists": [
+     {
+      "list": "EXPENSES",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "expense_item.ppp_class"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "PPP-003": {
+   "name": "PLAY check (retirement discretionary)",
+   "family": "PPP",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ppp.play_monthly"
+   ],
+   "output_units": {
+    "ppp.play_monthly": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-002",
+     "FND-002"
+    ],
+    "requires_lists": [
+     {
+      "list": "EXPENSES",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "expense_item.ppp_class"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "PROP-001": {
+   "name": "Home equity (per owner share)",
+   "family": "PROP",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "property.equity",
+    "property.currency_view"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_lists": [
+     {
+      "list": "LIABILITIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_inputs": [
+     "property.valuation"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "PROP-002": {
+   "name": "CPF refund on sale (principal + accrued interest), per owner",
+   "family": "PROP",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "property.cpf_refund_due"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_inputs": [
+     "cpf.housing_usage"
+    ]
+   }
+  },
+  "PROP-007": {
+   "name": "If we sold today: sale net proceeds",
+   "family": "PROP",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "EVENT",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "property.sale_proceeds"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "PROP-002",
+     "PROP-009",
+     "PROP-010"
+    ],
+    "requires_inputs": [
+     "property_sale_scenario.sale_price"
+    ]
+   }
+  },
+  "PROP-009": {
+   "name": "Seller's stamp duty (SSD): the schedule for the purchase date and the date it ends",
+   "family": "PROP",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "property.ssd"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_inputs": [
+     "property.acquisition_date",
+     "property.property_type"
+    ]
+   }
+  },
+  "PROP-010": {
+   "name": "Mortgage amortisation schedule",
+   "family": "PROP",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "property.amortisation"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_inputs": [
+     "liability.outstanding_balance",
+     "liability.interest_rate",
+     "liability.maturity_date"
+    ],
+    "invalid_when": [
+     {
+      "rule": "an outstanding balance at or after the maturity date",
+      "code": "LOAN_MATURITY_PASSED"
+     }
+    ],
+    "invalid_codes": [
+     "LOAN_MATURITY_PASSED"
+    ]
+   }
+  },
+  "PROP-012": {
+   "name": "CPF usage limits and remaining lease (an owned property)",
+   "family": "PROP",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "property.cpf_usable",
+    "property.cpf_headroom",
+    "property.lease"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_inputs": [
+     "property.purchase_price",
+     "property.acquisition_date"
+    ]
+   }
+  },
+  "PROP-013": {
+   "name": "Property affordability (monthly repayment test and down-payment test, per scenario)",
+   "family": "PROP",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "property.affordability.scenario",
+    "property.affordability.monthly_test",
+    "property.affordability.down_payment_test"
+   ],
+   "output_units": {},
+   "readiness": {
+    "invalid_when": [
+     {
+      "rule": "goal_id, a buyer or a redeemed loan is not in the file",
+      "code": "DANGLING_REFERENCE"
+     },
+     {
+      "rule": "a buyer is listed twice",
+      "code": "DUPLICATE_REFERENCE"
+     }
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "DUPLICATE_REFERENCE"
+    ]
+   }
+  },
+  "PROP-014": {
+   "name": "Rental yield (gross and net, from the rent actually received)",
+   "family": "PROP",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "RESOURCE",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "property.rental_yield",
+    "property.net_rental_yield",
+    "property.rent_after_loan"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "PROP-001",
+     "FND-002"
+    ],
+    "requires_inputs": [
+     "property.valuation"
+    ]
+   }
+  },
+  "PROT-002": {
+   "name": "Death need — income multiple",
+   "family": "PROT",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "PERSON",
+   "toggle": "death_need_method",
+   "method_id": "INCOME_MULTIPLE",
+   "outputs": [
+    "protection.death_need.INCOME_MULTIPLE"
+   ],
+   "output_units": {
+    "protection.death_need.INCOME_MULTIPLE": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-001"
+    ],
+    "requires_lists": [
+     {
+      "list": "LIABILITIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_assumptions": [
+     "method.death.income_multiple",
+     "method.death.final_expenses"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "PROT-003": {
+   "name": "Death protection gap (signed) incl. worst case after accelerated CI claim",
+   "family": "PROT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "protection.death_gap",
+    "protection.death_gap_after_ci_claim",
+    "protection.death_gap_components"
+   ],
+   "output_units": {
+    "protection.death_gap": "SGD",
+    "protection.death_gap_after_ci_claim": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "INS-001",
+     "INS-004",
+     "FND-005",
+     "FND-003"
+    ],
+    "requires_lists": [
+     {
+      "list": "POLICIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_assumptions": [
+     "assume.protection.offsets.death"
+    ],
+    "requires_method": "death_need_method",
+    "invariants": [
+     "LIST_ATTESTATION",
+     "PROTECTION_OFFSETS",
+     "REFERENCE_INTEGRITY"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "LIST_STATE_CONTRADICTION",
+     "NEGATIVE_SHARE",
+     "OFFSET_ALREADY_ALLOCATED"
+    ]
+   }
+  },
+  "PROT-005": {
+   "name": "CI need — N years of income + liabilities",
+   "family": "PROT",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "PERSON",
+   "toggle": "ci_need_method",
+   "method_id": "INCOME_YEARS",
+   "outputs": [
+    "protection.ci_need.INCOME_YEARS"
+   ],
+   "output_units": {
+    "protection.ci_need.INCOME_YEARS": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-001"
+    ],
+    "requires_lists": [
+     {
+      "list": "LIABILITIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_assumptions": [
+     "method.ci.income_years"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "PROT-006": {
+   "name": "CI protection gap (signed) — early / severe split",
+   "family": "PROT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "protection.ci_gap_severe",
+    "protection.ci_cover_early",
+    "protection.ci_gap_components"
+   ],
+   "output_units": {
+    "protection.ci_gap_severe": "SGD",
+    "protection.ci_cover_early": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "INS-001",
+     "FND-005",
+     "FND-003"
+    ],
+    "requires_lists": [
+     {
+      "list": "POLICIES",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_assumptions": [
+     "assume.protection.offsets.ci"
+    ],
+    "requires_method": "ci_need_method",
+    "invariants": [
+     "LIST_ATTESTATION",
+     "PROTECTION_OFFSETS"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "LIST_STATE_CONTRADICTION",
+     "NEGATIVE_SHARE",
+     "OFFSET_ALREADY_ALLOCATED"
+    ]
+   }
+  },
+  "PROT-007": {
+   "name": "Disability income need (replacement ratio of earned income)",
+   "family": "PROT",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "PERSON",
+   "toggle": "di_need_method",
+   "method_id": "INCOME_REPLACEMENT",
+   "outputs": [
+    "protection.di_need_monthly.INCOME_REPLACEMENT"
+   ],
+   "output_units": {
+    "protection.di_need_monthly.INCOME_REPLACEMENT": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-001"
+    ],
+    "requires_assumptions": [
+     "method.di.replacement_ratio"
+    ]
+   }
+  },
+  "PROT-013": {
+   "name": "Protection guideline benchmark (explicit multiples; JSAL presets death/TPD 9×, CI 4×)",
+   "family": "PROT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "protection.guideline_benchmarks"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CF-001"
+    ],
+    "requires_assumptions": [
+     "method.guideline.multiple_death_tpd",
+     "method.guideline.multiple_ci"
+    ]
+   }
+  },
+  "RAT-001": {
+   "name": "Basic liquidity ratio (months)",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.basic_liquidity_months",
+    "ratio.basic_liquidity_months_incl_near_cash",
+    "ratio.basic_liquidity_status",
+    "ratio.basic_liquidity_band"
+   ],
+   "output_units": {
+    "ratio.basic_liquidity_months": "months",
+    "ratio.basic_liquidity_months_incl_near_cash": "months"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "NW-001",
+     "CF-002",
+     "CF-012",
+     "CF-013",
+     "CF-009"
+    ],
+    "invalid_when": [
+     {
+      "rule": "denominator <= 0",
+      "code": "NON_POSITIVE_EXPENSES"
+     }
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_EXPENSES"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.basic_liquidity_status",
+      "requires_policy": [
+       "pi.ratio_bands.basic_liquidity"
+      ]
+     },
+     {
+      "output": "ratio.basic_liquidity_band",
+      "requires_policy": [
+       "pi.ratio_bands.basic_liquidity"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-002": {
+   "name": "Liquid assets to net worth",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.liquid_to_networth",
+    "ratio.liquid_to_networth_incl_near_cash",
+    "ratio.liquid_assets_to_networth",
+    "ratio.liquid_to_networth_status",
+    "ratio.liquid_to_networth_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "NW-001"
+    ],
+    "invariants": [
+     "NET_WORTH_DENOMINATOR"
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_NET_WORTH"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.liquid_to_networth_status",
+      "requires_policy": [
+       "pi.ratio_bands.liquid_to_networth"
+      ]
+     },
+     {
+      "output": "ratio.liquid_to_networth_band",
+      "requires_policy": [
+       "pi.ratio_bands.liquid_to_networth"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-003": {
+   "name": "Debt to assets",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.debt_to_assets",
+    "ratio.debt_to_assets_status",
+    "ratio.debt_to_assets_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "NW-001"
+    ],
+    "invariants": [
+     "TOTAL_ASSETS_DENOMINATOR"
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_TOTAL_ASSETS"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.debt_to_assets_status",
+      "requires_policy": [
+       "pi.ratio_bands.debt_to_assets"
+      ]
+     },
+     {
+      "output": "ratio.debt_to_assets_band",
+      "requires_policy": [
+       "pi.ratio_bands.debt_to_assets"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-004": {
+   "name": "Solvency ratio",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.solvency",
+    "ratio.solvency_status",
+    "ratio.solvency_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "NW-001"
+    ],
+    "invariants": [
+     "TOTAL_ASSETS_DENOMINATOR"
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_TOTAL_ASSETS"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.solvency_status",
+      "requires_policy": [
+       "pi.ratio_bands.solvency"
+      ]
+     },
+     {
+      "output": "ratio.solvency_band",
+      "requires_policy": [
+       "pi.ratio_bands.solvency"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-005": {
+   "name": "Fixed-expense ratio",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.fixed_expense",
+    "ratio.fixed_expense_components",
+    "ratio.fixed_expense_defaults_applied",
+    "ratio.fixed_expense_status",
+    "ratio.fixed_expense_band"
+   ],
+   "output_units": {
+    "ratio.fixed_expense_components": "SGD/yr"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-002",
+     "CF-012",
+     "CF-013",
+     "CF-010",
+     "CF-003",
+     "FND-002"
+    ],
+    "invalid_when": [
+     {
+      "rule": "take-home <= 0",
+      "code": "NON_POSITIVE_INCOME"
+     }
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_INCOME"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.fixed_expense_status",
+      "requires_policy": [
+       "pi.ratio_bands.fixed_expense"
+      ]
+     },
+     {
+      "output": "ratio.fixed_expense_band",
+      "requires_policy": [
+       "pi.ratio_bands.fixed_expense"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-006": {
+   "name": "Debt service ratio (cash basis) and gross variant",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.debt_service_cash",
+    "ratio.debt_service_gross",
+    "ratio.debt_service_all_to_take_home",
+    "ratio.debt_service_status",
+    "ratio.debt_service_band",
+    "ratio.debt_service_cash_status",
+    "ratio.debt_service_cash_band",
+    "ratio.debt_service_gross_status",
+    "ratio.debt_service_gross_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CF-012",
+     "CF-003",
+     "CF-001"
+    ],
+    "invalid_when": [
+     {
+      "rule": "take-home or gross <= 0",
+      "code": "NON_POSITIVE_INCOME"
+     }
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_INCOME"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.debt_service_status",
+      "requires_policy": [
+       "pi.ratio_bands.debt_service"
+      ]
+     },
+     {
+      "output": "ratio.debt_service_band",
+      "requires_policy": [
+       "pi.ratio_bands.debt_service"
+      ]
+     },
+     {
+      "output": "ratio.debt_service_cash_status",
+      "requires_policy": [
+       "pi.ratio_bands.debt_service_cash"
+      ]
+     },
+     {
+      "output": "ratio.debt_service_cash_band",
+      "requires_policy": [
+       "pi.ratio_bands.debt_service_cash"
+      ]
+     },
+     {
+      "output": "ratio.debt_service_gross_status",
+      "requires_policy": [
+       "pi.ratio_bands.debt_service_gross"
+      ]
+     },
+     {
+      "output": "ratio.debt_service_gross_band",
+      "requires_policy": [
+       "pi.ratio_bands.debt_service_gross"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-007": {
+   "name": "Non-mortgage debt service ratio",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.non_mortgage_debt_service",
+    "ratio.non_mortgage_debt_service_all_funding",
+    "ratio.non_mortgage_debt_service_status",
+    "ratio.non_mortgage_debt_service_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CF-012",
+     "CF-003"
+    ],
+    "invalid_when": [
+     {
+      "rule": "take-home <= 0",
+      "code": "NON_POSITIVE_INCOME"
+     }
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_INCOME"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.non_mortgage_debt_service_status",
+      "requires_policy": [
+       "pi.ratio_bands.non_mortgage_debt_service"
+      ]
+     },
+     {
+      "output": "ratio.non_mortgage_debt_service_band",
+      "requires_policy": [
+       "pi.ratio_bands.non_mortgage_debt_service"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-008": {
+   "name": "Invested assets to net worth",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.invested_to_networth",
+    "ratio.invested_to_networth_status",
+    "ratio.invested_to_networth_band",
+    "ratio.invested_to_networth_equity_basis"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "NW-001"
+    ],
+    "invariants": [
+     "NET_WORTH_DENOMINATOR"
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_NET_WORTH"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.invested_to_networth_status",
+      "requires_policy": [
+       "pi.ratio_bands.invested_to_networth"
+      ]
+     },
+     {
+      "output": "ratio.invested_to_networth_band",
+      "requires_policy": [
+       "pi.ratio_bands.invested_to_networth"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-009": {
+   "name": "CPF and own-home concentration",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.cpf_home_share_of_assets",
+    "ratio.cpf_home_to_networth",
+    "ratio.cpf_home_status",
+    "ratio.cpf_home_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "NW-001"
+    ],
+    "invariants": [
+     "NET_WORTH_DENOMINATOR",
+     "TOTAL_ASSETS_DENOMINATOR"
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_NET_WORTH",
+     "NON_POSITIVE_TOTAL_ASSETS"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.cpf_home_status",
+      "requires_policy": [
+       "pi.ratio_bands.cpf_home_concentration"
+      ]
+     },
+     {
+      "output": "ratio.cpf_home_band",
+      "requires_policy": [
+       "pi.ratio_bands.cpf_home_concentration"
+      ]
+     }
+    ]
+   }
+  },
+  "RAT-012": {
+   "name": "Banded cash-flow ratios on the regular month (house set)",
+   "family": "RAT",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "ratio.expenses_to_take_home_regular_month",
+    "ratio.protection_premiums_to_take_home_regular_month",
+    "ratio.debt_service_to_gross_regular_month",
+    "ratio.expenses_to_take_home_regular_month_status",
+    "ratio.expenses_to_take_home_regular_month_band",
+    "ratio.protection_premiums_to_take_home_regular_month_status",
+    "ratio.protection_premiums_to_take_home_regular_month_band",
+    "ratio.debt_service_to_gross_regular_month_status",
+    "ratio.debt_service_to_gross_regular_month_band"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CF-003",
+     "CF-001",
+     "CF-012"
+    ],
+    "invalid_when": [
+     {
+      "rule": "regular-month take-home or gross income ≤ 0",
+      "code": "NON_POSITIVE_INCOME"
+     }
+    ],
+    "invalid_codes": [
+     "NON_POSITIVE_INCOME"
+    ],
+    "output_requirements": [
+     {
+      "output": "ratio.expenses_to_take_home_regular_month_status",
+      "requires_policy": [
+       "pi.ratio_bands.expenses_to_take_home"
+      ]
+     },
+     {
+      "output": "ratio.expenses_to_take_home_regular_month_band",
+      "requires_policy": [
+       "pi.ratio_bands.expenses_to_take_home"
+      ]
+     },
+     {
+      "output": "ratio.protection_premiums_to_take_home_regular_month_status",
+      "requires_policy": [
+       "pi.ratio_bands.protection_premiums"
+      ]
+     },
+     {
+      "output": "ratio.protection_premiums_to_take_home_regular_month_band",
+      "requires_policy": [
+       "pi.ratio_bands.protection_premiums"
+      ]
+     },
+     {
+      "output": "ratio.debt_service_to_gross_regular_month_status",
+      "requires_policy": [
+       "pi.ratio_bands.debt_service_gross_regular_month"
+      ]
+     },
+     {
+      "output": "ratio.debt_service_to_gross_regular_month_band",
+      "requires_policy": [
+       "pi.ratio_bands.debt_service_gross_regular_month"
+      ]
+     }
+    ]
+   }
+  },
+  "RET-001": {
+   "name": "Retirement spending need series",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.need_series",
+    "retirement.need_first_year"
+   ],
+   "output_units": {
+    "retirement.need_series": "SGD/yr",
+    "retirement.need_first_year": "SGD/yr"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-004"
+    ],
+    "requires_assumptions": [
+     "assume.inflation.general",
+     "assume.retirement_age",
+     "assume.planning_horizon_age"
+    ],
+    "requires_inputs": [
+     "assume.retirement_spending_today_monthly"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT"
+    ]
+   }
+  },
+  "RET-002": {
+   "name": "Retirement duration",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.years"
+   ],
+   "output_units": {
+    "retirement.years": "years"
+   },
+   "readiness": {
+    "requires_assumptions": [
+     "assume.retirement_age",
+     "assume.planning_horizon_age"
+    ],
+    "invalid_when": [
+     {
+      "rule": "horizon <= retirement age",
+      "code": "HORIZON_BEFORE_RETIREMENT"
+     }
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT"
+    ]
+   }
+  },
+  "RET-003": {
+   "name": "Required capital — depletion (PV of shortfall to horizon)",
+   "family": "RET",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": "retirement_capital_method",
+   "method_id": "DEPLETION_PV",
+   "outputs": [
+    "retirement.required_capital.DEPLETION_PV"
+   ],
+   "output_units": {
+    "retirement.required_capital.DEPLETION_PV": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-017"
+    ],
+    "requires_assumptions": [
+     "assume.return.post_retirement_portfolio"
+    ]
+   }
+  },
+  "RET-004": {
+   "name": "Required capital — real capital preservation",
+   "family": "RET",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": "retirement_capital_method",
+   "method_id": "PRESERVATION_REAL",
+   "outputs": [
+    "retirement.required_capital.PRESERVATION_REAL"
+   ],
+   "output_units": {
+    "retirement.required_capital.PRESERVATION_REAL": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-017"
+    ],
+    "requires_assumptions": [
+     "assume.return.post_retirement_portfolio",
+     "assume.inflation.general"
+    ],
+    "invalid_when": [
+     {
+      "rule": "real return <= 0",
+      "code": "PRESERVATION_IMPOSSIBLE"
+     }
+    ],
+    "invalid_codes": [
+     "PRESERVATION_IMPOSSIBLE"
+    ]
+   }
+  },
+  "RET-005": {
+   "name": "Required capital — withdrawal rate",
+   "family": "RET",
+   "class": "MODEL",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": "retirement_capital_method",
+   "method_id": "WITHDRAWAL_RATE",
+   "outputs": [
+    "retirement.required_capital.WITHDRAWAL_RATE"
+   ],
+   "output_units": {
+    "retirement.required_capital.WITHDRAWAL_RATE": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-017"
+    ],
+    "requires_assumptions": [
+     "assume.withdrawal_rate",
+     "assume.inflation.general"
+    ]
+   }
+  },
+  "RET-006": {
+   "name": "Retirement capital pool at R and dated capital inflows after R",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.capital_pool_at_R",
+    "retirement.dated_capital_inflows"
+   ],
+   "output_units": {
+    "retirement.capital_pool_at_R": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-013",
+     "CPF-006",
+     "INV-004"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME",
+     "RETIREMENT_TREATMENT"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT",
+     "UNKNOWN_TREATMENT"
+    ]
+   }
+  },
+  "RET-007": {
+   "name": "Retirement income by source (dated streams)",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.income_series_by_source",
+    "retirement.income_series_total",
+    "retirement.income_today_dollars"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "RET-013",
+     "CPF-009",
+     "SRS-003"
+    ],
+    "requires_method": {
+     "toggle": "portfolio_income_method",
+     "when": "a ledger entry has treatment CAPITAL_TO_INCOME(PORTFOLIO)"
+    },
+    "invariants": [
+     "RETIREMENT_FRAME",
+     "RETIREMENT_TREATMENT"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT",
+     "UNKNOWN_TREATMENT"
+    ]
+   }
+  },
+  "RET-008": {
+   "name": "Retirement income gap (monthly, signed) by year",
+   "family": "RET",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.income_gap_series_monthly",
+    "retirement.income_gap_first_year_monthly"
+   ],
+   "output_units": {
+    "retirement.income_gap_first_year_monthly": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-001",
+     "RET-007"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT"
+    ]
+   }
+  },
+  "RET-009": {
+   "name": "Retirement capital gap (signed)",
+   "family": "RET",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.capital_gap"
+   ],
+   "output_units": {
+    "retirement.capital_gap": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-006"
+    ],
+    "requires_method": "retirement_capital_method"
+   }
+  },
+  "RET-010": {
+   "name": "Required monthly accumulation to close a negative capital gap",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.required_monthly_saving"
+   ],
+   "output_units": {
+    "retirement.required_monthly_saving": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-009"
+    ],
+    "requires_assumptions": [
+     "assume.return.pre_retirement_portfolio"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT"
+    ]
+   }
+  },
+  "RET-011": {
+   "name": "Mortgage burden at retirement (paid-up residence test)",
+   "family": "RET",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.mortgage_payoff_age",
+    "retirement.residual_mortgage_at_R",
+    "retirement.residual_instalments_after_R",
+    "retirement.mortgage_payoff_date",
+    "retirement.own_stay_loans"
+   ],
+   "output_units": {
+    "retirement.mortgage_payoff_age": "years",
+    "retirement.residual_mortgage_at_R": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "PROP-010",
+     "FND-001"
+    ],
+    "requires_lists": [
+     {
+      "list": "LIABILITIES",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "PROPERTIES",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_assumptions": [
+     "assume.retirement_age"
+    ],
+    "requires_inputs": [
+     "liability.secured_on_property_id",
+     "property.usage",
+     "liability.funding_split"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION",
+     "REFERENCE_INTEGRITY"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "RET-013": {
+   "name": "Retirement resource ledger (treatment per resource)",
+   "family": "RET",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "SCENARIO",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.ledger"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "FND-005"
+    ],
+    "requires_assumptions": [
+     "scenario.resource_treatments → every in-scope resource share not fully allocated and not statutory"
+    ],
+    "invalid_when": [
+     {
+      "rule": "scenario treatment contradicts a statutory treatment (CPF RA, CPF MA)",
+      "code": "STATUTORY_TREATMENT_CONFLICT"
+     }
+    ],
+    "invariants": [
+     "RETIREMENT_TREATMENT",
+     "ROLE_INTEGRITY"
+    ],
+    "invalid_codes": [
+     "DANGLING_REFERENCE",
+     "STATUTORY_TREATMENT_CONFLICT",
+     "UNKNOWN_TREATMENT"
+    ]
+   }
+  },
+  "RET-014": {
+   "name": "Essential-expense coverage by reliable income (\"retirement paycheque\" check)",
+   "family": "RET",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.income_by_characteristics_series",
+    "retirement.essential_need_series",
+    "retirement.essential_coverage_series",
+    "retirement.essential_coverage_first_shortfall_age",
+    "retirement.essential_share"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "RET-001",
+     "RET-007",
+     "FND-001"
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT"
+    ],
+    "output_requirements": [
+     {
+      "output": "retirement.essential_coverage_series",
+      "requires_policy": [
+       "pi.retirement.reliable_income_classes"
+      ]
+     },
+     {
+      "output": "retirement.essential_coverage_first_shortfall_age",
+      "requires_policy": [
+       "pi.retirement.reliable_income_classes"
+      ]
+     }
+    ]
+   }
+  },
+  "RET-016": {
+   "name": "Sustainability — pool path and depletion age",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.pool_path",
+    "retirement.depletion_age"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "RET-006",
+     "RET-017"
+    ],
+    "requires_assumptions": [
+     "assume.return.post_retirement_portfolio",
+     "assume.retirement_age"
+    ]
+   }
+  },
+  "RET-017": {
+   "name": "Retirement net shortfall series",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.shortfall_series"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "RET-001",
+     "RET-007",
+     "RET-006"
+    ]
+   }
+  },
+  "RET-020": {
+   "name": "Retirement income illustration — monthly income by source, in today's dollars (per person)",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.income_view.sources",
+    "retirement.income_view.total_monthly_nominal",
+    "retirement.income_view.total_monthly_today",
+    "retirement.income_view.share_by_source",
+    "retirement.income_view.series"
+   ],
+   "output_units": {
+    "retirement.income_view.total_monthly_nominal": "SGD/mo",
+    "retirement.income_view.total_monthly_today": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-001",
+     "CPF-009"
+    ],
+    "requires_assumptions": [
+     "assume.retirement_income.inflation",
+     "assume.retirement_income.plans",
+     "assume.retirement_age",
+     "assume.planning_horizon_age"
+    ],
+    "requires_inputs": [
+     "person.date_of_birth"
+    ],
+    "invalid_when": [
+     {
+      "rule": "a plan is malformed: no id or a duplicate id, a person_id not in scope, kind not LUMP_SUM / MONTHLY_INCOME, a negative amount, payout_years or payout_start_age not a whole number, return_rate not a number; or the inflation rate not a number",
+      "code": "RETIREMENT_INCOME_INPUT_INVALID"
+     }
+    ],
+    "invariants": [
+     "RETIREMENT_FRAME"
+    ],
+    "invalid_codes": [
+     "HORIZON_BEFORE_RETIREMENT",
+     "RETIREMENT_INCOME_INPUT_INVALID"
+    ]
+   }
+  },
+  "RET-021": {
+   "name": "Retirement income illustration — household (sum of persons, by calendar year)",
+   "family": "RET",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "retirement.income_view.household.sources",
+    "retirement.income_view.household.total_monthly_nominal",
+    "retirement.income_view.household.total_monthly_today",
+    "retirement.income_view.household.share_by_source",
+    "retirement.income_view.household.series"
+   ],
+   "output_units": {
+    "retirement.income_view.household.total_monthly_nominal": "SGD/mo",
+    "retirement.income_view.household.total_monthly_today": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-020"
+    ]
+   }
+  },
+  "SIM-004": {
+   "name": "Inflated expense projection",
+   "family": "SIM",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "simulation.inflated_expenses"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "CF-002",
+     "FND-004",
+     "FND-002"
+    ]
+   }
+  },
+  "SIX-001": {
+   "name": "Six Accounts balances by bucket",
+   "family": "SIX",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "six.balance_by_bucket",
+    "six.unassigned_share"
+   ],
+   "output_units": {
+    "six.balance_by_bucket": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-003",
+     "FND-005"
+    ],
+    "requires_lists": [
+     {
+      "list": "CASH_ACCOUNTS",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     },
+     {
+      "list": "INVESTMENTS",
+      "scope": "$h",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "SRS-001": {
+   "name": "Tax saving from an SRS contribution",
+   "family": "SRS",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "srs.tax_saving",
+    "srs.relief_allowed",
+    "srs.relief_lost_to_cap",
+    "srs.ptr_kept",
+    "srs.ya",
+    "srs.tax_saving_if_topped_up",
+    "srs.extra_tax_saving_if_topped_up"
+   ],
+   "output_units": {
+    "srs.tax_saving": "SGD",
+    "srs.relief_allowed": "SGD",
+    "srs.relief_lost_to_cap": "SGD",
+    "srs.ptr_kept": "SGD",
+    "srs.tax_saving_if_topped_up": "SGD",
+    "srs.extra_tax_saving_if_topped_up": "SGD"
+   },
+   "readiness": {
+    "requires_inputs": [
+     "srs.contributions_by_year",
+     "tax_year.residency",
+     "tax_year.ptr_balance_available"
+    ]
+   }
+  },
+  "SRS-002": {
+   "name": "SRS balance projection",
+   "family": "SRS",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "srs.balance_projection"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "FND-001"
+    ],
+    "requires_assumptions": [
+     "assume.srs.return"
+    ],
+    "requires_inputs": [
+     "srs.cash_balance"
+    ]
+   }
+  },
+  "SRS-003": {
+   "name": "SRS withdrawal schedule (finite stream)",
+   "family": "SRS",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "srs.withdrawal_schedule",
+    "srs.income_stream"
+   ],
+   "output_units": {},
+   "readiness": {
+    "requires_calcs": [
+     "SRS-005",
+     "SRS-002"
+    ],
+    "requires_assumptions": [
+     "assume.srs.withdrawal_plan"
+    ],
+    "invalid_when": [
+     {
+      "rule": "planned penalty-free withdrawal starts before SRS-005.penalty_free_from",
+      "code": "SRS_PLAN_BEFORE_STATUTORY_AGE"
+     },
+     {
+      "rule": "planned withdrawal duration exceeds the statutory 10-year window",
+      "code": "SRS_WINDOW_EXCEEDED"
+     }
+    ],
+    "invalid_codes": [
+     "SRS_PLAN_BEFORE_STATUTORY_AGE",
+     "SRS_WINDOW_EXCEEDED"
+    ]
+   }
+  },
+  "SRS-005": {
+   "name": "SRS statutory retirement age (penalty-free age) for the account",
+   "family": "SRS",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "srs.statutory_retirement_age",
+    "srs.penalty_free_from_date"
+   ],
+   "output_units": {
+    "srs.statutory_retirement_age": "years"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "FND-001"
+    ],
+    "requires_inputs": [
+     "srs.first_contribution_date",
+     "person.date_of_birth"
+    ],
+    "invalid_when": [
+     {
+      "rule": "first_contribution_date < 2001-04-01",
+      "code": "SRS_DATE_BEFORE_SCHEME"
+     }
+    ],
+    "invalid_codes": [
+     "SRS_DATE_BEFORE_SCHEME"
+    ]
+   }
+  },
+  "SRS-006": {
+   "name": "SRS contribution cap and headroom",
+   "family": "SRS",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "srs.cap",
+    "srs.headroom"
+   ],
+   "output_units": {
+    "srs.cap": "SGD",
+    "srs.headroom": "SGD"
+   },
+   "readiness": {
+    "requires_inputs": [
+     "person.cpf_residency_status",
+     "person.spr_grant_date",
+     "srs.contributions_by_year",
+     "srs.withdrawals_started",
+     "srs.first_penalty_free_withdrawal_date"
+    ]
+   }
+  },
+  "SRS-008": {
+   "name": "SRS balance at the penalty-free age (with planned yearly contributions)",
+   "family": "SRS",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "srs.balance_at_penalty_free_age",
+    "srs.valued_at",
+    "srs.penalty_free_age",
+    "srs.penalty_free_from_date",
+    "srs.years_projected",
+    "srs.new_contributions_total",
+    "srs.planned_contributions",
+    "srs.balance_parts"
+   ],
+   "output_units": {
+    "srs.balance_at_penalty_free_age": "SGD",
+    "srs.penalty_free_age": "years",
+    "srs.years_projected": "years",
+    "srs.new_contributions_total": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "SRS-005"
+    ],
+    "requires_assumptions": [
+     "assume.srs.return",
+     "assume.srs.contribution_plan"
+    ],
+    "requires_inputs": [
+     "srs.cash_balance",
+     "srs.withdrawals_started",
+     "srs.contributions_by_year"
+    ]
+   }
+  },
+  "STD-001": {
+   "name": "Monthly surplus against the adviser's standard for this client",
+   "family": "STD",
+   "class": "RULE",
+   "rule_kind": "DEFINITIONAL",
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "standard.surplus.value",
+    "standard.surplus.line",
+    "standard.surplus.gap",
+    "standard.surplus.status",
+    "standard.surplus.standard"
+   ],
+   "output_units": {
+    "standard.surplus.value": "SGD/mo",
+    "standard.surplus.line": "SGD/mo",
+    "standard.surplus.gap": "SGD/mo"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-003"
+    ],
+    "requires_inputs": [
+     "adviser_standard.against"
+    ],
+    "invalid_when": [
+     {
+      "rule": "two adviser_standards entries name the same figure",
+      "code": "DUPLICATE_STANDARD"
+     }
+    ],
+    "invalid_codes": [
+     "DUPLICATE_STANDARD"
+    ]
+   }
+  },
+  "STD-002": {
+   "name": "Retirement income at retirement against today's spending grown (the adviser's standard for this client)",
+   "family": "STD",
+   "class": "SCENARIO",
+   "rule_kind": null,
+   "scope": "HOUSEHOLD",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "standard.retirement.income_at_retirement",
+    "standard.retirement.spending_today",
+    "standard.retirement.spending_at_retirement",
+    "standard.retirement.line",
+    "standard.retirement.gap",
+    "standard.retirement.status",
+    "standard.retirement.income_at_retirement_today",
+    "standard.retirement.line_today",
+    "standard.retirement.at",
+    "standard.retirement.inflation_rate",
+    "standard.retirement.factor",
+    "standard.retirement.sources_counted",
+    "standard.retirement.sources_not_yet_paying",
+    "standard.retirement.standard"
+   ],
+   "output_units": {
+    "standard.retirement.income_at_retirement": "SGD/mo",
+    "standard.retirement.spending_today": "SGD/mo",
+    "standard.retirement.spending_at_retirement": "SGD/mo",
+    "standard.retirement.line": "SGD/mo",
+    "standard.retirement.gap": "SGD/mo",
+    "standard.retirement.income_at_retirement_today": "SGD/mo",
+    "standard.retirement.line_today": "SGD/mo",
+    "standard.retirement.inflation_rate": "rate/yr"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "RET-021",
+     "CF-003"
+    ],
+    "requires_assumptions": [
+     "assume.retirement_income.inflation",
+     "assume.retirement_age"
+    ],
+    "requires_inputs": [
+     "adviser_standard.against",
+     "person.date_of_birth"
+    ],
+    "invalid_when": [
+     {
+      "rule": "two adviser_standards entries name the same figure",
+      "code": "DUPLICATE_STANDARD"
+     }
+    ],
+    "invalid_codes": [
+     "DUPLICATE_STANDARD"
+    ]
+   }
+  },
+  "TAX-001": {
+   "name": "Statutory and assessable income for a YA",
+   "family": "TAX",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "tax.statutory_income",
+    "tax.assessable_income",
+    "tax.income_by_source",
+    "tax.donations_deduction",
+    "tax.year_of_assessment"
+   ],
+   "output_units": {
+    "tax.statutory_income": "SGD",
+    "tax.assessable_income": "SGD",
+    "tax.donations_deduction": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "CF-001"
+    ],
+    "requires_lists": [
+     {
+      "list": "INCOME_STREAMS",
+      "scope": "$p",
+      "states": [
+       "COMPLETE",
+       "NONE"
+      ]
+     }
+    ],
+    "requires_ruleset": [
+     "tax.*@year_of_assessment"
+    ],
+    "requires_inputs": [
+     "income_stream.gross_amount",
+     "income_stream.tax_treatment",
+     "tax_year.qualifying_donations",
+     "tax_year.employment_expenses"
+    ],
+    "invariants": [
+     "LIST_ATTESTATION"
+    ],
+    "invalid_codes": [
+     "LIST_STATE_CONTRADICTION"
+    ]
+   }
+  },
+  "TAX-002": {
+   "name": "Gross tax payable (resident progressive schedule)",
+   "family": "TAX",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "tax.gross_tax",
+    "tax.marginal_rate"
+   ],
+   "output_units": {
+    "tax.gross_tax": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "TAX-008"
+    ],
+    "requires_ruleset": [
+     "tax.resident_rates@year_of_assessment"
+    ]
+   }
+  },
+  "TAX-005": {
+   "name": "Personal reliefs (itemised, eligibility-tested, capped)",
+   "family": "TAX",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "tax.reliefs_itemised",
+    "tax.reliefs_total_claimed",
+    "tax.reliefs_total_capped"
+   ],
+   "output_units": {
+    "tax.reliefs_total_claimed": "SGD",
+    "tax.reliefs_total_capped": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "TAX-001",
+     "CF-008",
+     "SRS-006",
+     "FND-001"
+    ],
+    "requires_inputs": [
+     "tax_year.residency",
+     "tax_year.reliefs_other",
+     "tax_year.cpf_cash_topup_relief",
+     "person.date_of_birth"
+    ]
+   }
+  },
+  "TAX-006": {
+   "name": "Rebates (PIT rebate, Parenthood Tax Rebate) and net tax",
+   "family": "TAX",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "tax.pit_rebate",
+    "tax.ptr_used",
+    "tax.ptr_carried_forward",
+    "tax.net_tax",
+    "tax.year_of_assessment"
+   ],
+   "output_units": {
+    "tax.pit_rebate": "SGD",
+    "tax.ptr_used": "SGD",
+    "tax.ptr_carried_forward": "SGD",
+    "tax.net_tax": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "TAX-002"
+    ],
+    "requires_inputs": [
+     "tax_year.ptr_balance_available"
+    ]
+   }
+  },
+  "TAX-008": {
+   "name": "Chargeable income",
+   "family": "TAX",
+   "class": "RULE",
+   "rule_kind": "STATUTORY",
+   "scope": "PERSON",
+   "toggle": null,
+   "method_id": null,
+   "outputs": [
+    "tax.chargeable_income"
+   ],
+   "output_units": {
+    "tax.chargeable_income": "SGD"
+   },
+   "readiness": {
+    "requires_calcs": [
+     "TAX-001",
+     "TAX-005"
+    ]
+   }
+  }
+ },
+ "toggles": {
+  "retirement_capital_method": {
+   "label": "Retirement capital requirement methodology",
+   "house_default": "UNSELECTED",
+   "house_default_reason": null,
+   "canonical_output": "retirement.required_capital",
+   "compare_allowed": true,
+   "methods": [
+    {
+     "method_id": "DEPLETION_PV",
+     "calc": "RET-003",
+     "implemented": true,
+     "provenance": "ENGINE_GENERALISED"
+    },
+    {
+     "method_id": "PRESERVATION_REAL",
+     "calc": "RET-004",
+     "implemented": true,
+     "provenance": "ENGINE_GENERALISED"
+    },
+    {
+     "method_id": "WITHDRAWAL_RATE",
+     "calc": "RET-005",
+     "implemented": true,
+     "provenance": "ENGINE_GENERALISED"
+    }
+   ]
+  },
+  "portfolio_income_method": {
+   "label": "Portfolio retirement-income methodology (resources treated CAPITAL_TO_INCOME(PORTFOLIO))",
+   "house_default": "UNSELECTED",
+   "house_default_reason": null,
+   "canonical_output": "investment.retirement_income_stream",
+   "compare_allowed": true,
+   "methods": [
+    {
+     "method_id": "DRAWDOWN",
+     "calc": "INV-006",
+     "implemented": true,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    },
+    {
+     "method_id": "INCOME_YIELD",
+     "calc": "INV-007",
+     "implemented": true,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    },
+    {
+     "method_id": "AMORTISING_DEPLETION",
+     "calc": "INV-008",
+     "implemented": true,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    }
+   ]
+  },
+  "death_need_method": {
+   "label": "Death protection need methodology",
+   "house_default": "UNSELECTED",
+   "house_default_reason": null,
+   "canonical_output": "protection.death_need",
+   "compare_allowed": true,
+   "methods": [
+    {
+     "method_id": "NEEDS_BASED",
+     "calc": "PROT-001",
+     "implemented": false,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    },
+    {
+     "method_id": "INCOME_MULTIPLE",
+     "calc": "PROT-002",
+     "implemented": true,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    }
+   ]
+  },
+  "tpd_need_method": {
+   "label": "TPD protection need methodology",
+   "house_default": "UNSELECTED",
+   "house_default_reason": null,
+   "canonical_output": "protection.tpd_need",
+   "compare_allowed": true,
+   "methods": [
+    {
+     "method_id": "INCOME_MULTIPLE",
+     "calc": "PROT-009",
+     "implemented": false,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    }
+   ]
+  },
+  "ci_need_method": {
+   "label": "Critical-illness need methodology",
+   "house_default": "UNSELECTED",
+   "house_default_reason": null,
+   "canonical_output": "protection.ci_need",
+   "compare_allowed": true,
+   "methods": [
+    {
+     "method_id": "EXPENSE_YEARS",
+     "calc": "PROT-004",
+     "implemented": false,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    },
+    {
+     "method_id": "INCOME_YEARS",
+     "calc": "PROT-005",
+     "implemented": true,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    }
+   ]
+  },
+  "di_need_method": {
+   "label": "Disability-income need methodology",
+   "house_default": "INCOME_REPLACEMENT",
+   "house_default_reason": "SOLE_METHOD",
+   "canonical_output": "protection.di_need_monthly",
+   "compare_allowed": true,
+   "methods": [
+    {
+     "method_id": "INCOME_REPLACEMENT",
+     "calc": "PROT-007",
+     "implemented": true,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    }
+   ]
+  },
+  "emergency_reserve_method": {
+   "label": "Emergency-reserve expenditure basis",
+   "house_default": "UNSELECTED",
+   "house_default_reason": null,
+   "canonical_output": "emergency.monthly_expense_base",
+   "compare_allowed": true,
+   "methods": [
+    {
+     "method_id": "EXCLUDE_COMMITMENTS",
+     "calc": "EMG-006",
+     "implemented": false,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    },
+    {
+     "method_id": "INCLUDE_COMMITMENTS",
+     "calc": "EMG-007",
+     "implemented": false,
+     "provenance": "SOURCE_INTENT_FORMALISED"
+    }
+   ]
+  }
+ },
+ "benchmarks": {
+  "GUIDELINE_MULTIPLE": {
+   "label": "Industry guideline protection multiples (LIA/MAS guideline as cited by JSAL; 9× death/TPD, 4× CI)",
+   "calc": "PROT-013",
+   "provenance": "BENCHMARK",
+   "outputs": [
+    "protection.guideline_benchmarks"
+   ],
+   "parameters": [
+    "method.guideline.multiple_death_tpd",
+    "method.guideline.multiple_ci"
+   ],
+   "implemented": true
+  }
+ },
+ "pi_policies": {
+  "pi.house_default_methods": {
+   "status": "SET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-001/PD-002"
+  },
+  "pi.emergency_target_months": {
+   "status": "SET",
+   "basis": "PI_MATERIAL",
+   "decision": "PD-003"
+  },
+  "pi.emergency_expense_basis": {
+   "status": "NOT_ADOPTED",
+   "basis": "PROVISIONAL",
+   "decision": "PD-003"
+  },
+  "pi.emergency.strict_cash_definition": {
+   "status": "SET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-004"
+  },
+  "pi.accessible_liquidity_classes": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-004"
+  },
+  "pi.ring_fenced_buckets": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-004"
+  },
+  "pi.essential_expense_definition": {
+   "status": "SET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-005"
+  },
+  "pi.expense_fixity_defaults": {
+   "status": "NOT_ADOPTED",
+   "basis": "PI_CONFIRMED",
+   "decision": "PD-005",
+   "meta_fields": [
+    "category_defaults"
+   ]
+  },
+  "pi.six_accounts.sizing": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-006"
+  },
+  "pi.six_accounts.horizon_bands": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-006"
+  },
+  "pi.six_accounts.default_retirement_treatment": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-006"
+  },
+  "pi.savings_rate_basis": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-007"
+  },
+  "pi.ratio_bands": {
+   "status": "SET",
+   "basis": "PI_CONFIRMED",
+   "decision": "PD-008"
+  },
+  "pi.budget_benchmarks": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-008"
+  },
+  "pi.financial_waterfall": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-008"
+  },
+  "pi.protection.available_resources": {
+   "status": "NOT_ADOPTED",
+   "basis": "PROVISIONAL",
+   "decision": "PD-009"
+  },
+  "pi.protection.final_expenses_default": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-009"
+  },
+  "pi.protection.guideline_multiples": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-009"
+  },
+  "pi.retirement.reliable_income_classes": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-010"
+  },
+  "pi.ppp.bucket_mapping": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-011"
+  },
+  "pi.estate_readiness.presentation": {
+   "status": "SET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-012"
+  },
+  "pi.estate_readiness.scoring": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-012"
+  },
+  "pi.estate.distribution_rules_enabled": {
+   "status": "DISABLED",
+   "basis": "PROVISIONAL",
+   "decision": "PD-013"
+  },
+  "pi.house_assumptions": {
+   "status": "UNSET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-014"
+  },
+  "pi.balance_staleness_days": {
+   "status": "SET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-015"
+  },
+  "pi.presentation.estimated_statutory_figures": {
+   "status": "SET",
+   "basis": "PROVISIONAL",
+   "decision": "PD-016"
+  },
+  "pi.fx_max_age_days": {
+   "status": "SET",
+   "basis": "PROVISIONAL",
+   "decision": null
+  },
+  "pi.fx_quote_tolerance": {
+   "status": "SET",
+   "basis": "PROVISIONAL",
+   "decision": null
+  }
+ },
+ "scenario_assumptions": [
+  "assume.amortising_term_years",
+  "assume.cpf.oa_interest_rate_housing",
+  "assume.cpf_life.plan",
+  "assume.cpf_life.start_age",
+  "assume.cpf_topups",
+  "assume.cpf_withdrawal_at_55_plan",
+  "assume.deficit_funding_order",
+  "assume.event.bill_size",
+  "assume.ext.cpf_bhs",
+  "assume.ext.cpf_interest_rates",
+  "assume.ext.cpf_life_anchors",
+  "assume.ext.cpf_ow_ceiling",
+  "assume.ext.cpf_retirement_sums",
+  "assume.ext.tax_rules",
+  "assume.income_yield.by_asset_class",
+  "assume.inflation.education",
+  "assume.inflation.general",
+  "assume.inflation.medical",
+  "assume.planning_horizon_age",
+  "assume.policy_illustration_basis",
+  "assume.property.loan_rate_actual",
+  "assume.property.price_growth",
+  "assume.property.sale_costs_rate",
+  "assume.protection.offsets.ci",
+  "assume.protection.offsets.death",
+  "assume.protection.offsets.tpd",
+  "assume.retirement_age",
+  "assume.retirement_essential_share",
+  "assume.retirement_income.inflation",
+  "assume.retirement_income.plans",
+  "assume.retirement_replacement_ratio",
+  "assume.retirement_spending_today_monthly",
+  "assume.return.by_asset_class",
+  "assume.return.cash",
+  "assume.return.goal_funding",
+  "assume.return.post_retirement_portfolio",
+  "assume.return.pre_retirement_portfolio",
+  "assume.srs.contribution_plan",
+  "assume.srs.return",
+  "assume.srs.withdrawal_plan",
+  "assume.wage_growth",
+  "assume.withdrawal_rate"
+ ],
+ "canonical_entities": [
+  "AdviserStandard",
+  "Benefit",
+  "BusinessInterest",
+  "CPFMember",
+  "CashAccount",
+  "ClientFile",
+  "ContributionPlan",
+  "DiscoveryResponse",
+  "EstateDocument",
+  "ExpenseAggregateOverride",
+  "ExpenseItem",
+  "Goal",
+  "Holding",
+  "IncomeStream",
+  "InsurancePolicy",
+  "InvestmentAccount",
+  "Liability",
+  "ListCompleteness",
+  "MedicalQuestionnaire",
+  "Person",
+  "PersonalUseAsset",
+  "PlanAllocation",
+  "PlanGoal",
+  "PlanSettings",
+  "PlanSource",
+  "PlanningBasis",
+  "Property",
+  "PropertySaleScenario",
+  "PropertyScenario",
+  "Relationship",
+  "ReviewSnapshot",
+  "RiskProfileAssessment",
+  "RoadmapItem",
+  "RoleAssignment",
+  "SRSAccount",
+  "Scenario",
+  "ServicingRecord",
+  "SupportObligation",
+  "TaxYear"
+ ],
+ "enums": {
+  "acceleration_rule": [
+   "REDUCE_BY_PAID_AMOUNT",
+   "TERMINATE_LINKED",
+   "CONTRACT_SPECIFIC"
+  ],
+  "amount_basis": [
+   "TODAY_DOLLARS",
+   "NOMINAL_AT_TARGET"
+  ],
+  "asset_class": [
+   "EQUITY",
+   "BOND",
+   "CASH_EQUIVALENT",
+   "MIXED_FUND",
+   "REIT",
+   "COMMODITY",
+   "CRYPTO",
+   "ALTERNATIVE",
+   "STRUCTURED",
+   "OTHER"
+  ],
+  "benefit_structure": [
+   "STANDALONE",
+   "ADDITIONAL",
+   "ACCELERATED",
+   "MULTIPAY"
+  ],
+  "benefit_trigger": [
+   "DEATH",
+   "TERMINAL_ILLNESS",
+   "TPD",
+   "CI_EARLY",
+   "CI_INTERMEDIATE",
+   "CI_SEVERE",
+   "CI_MULTIPAY",
+   "ACCIDENTAL_DEATH",
+   "ACCIDENTAL_DISABLEMENT",
+   "ACCIDENT_MEDICAL_REIMBURSEMENT",
+   "HOSPITALISATION_REIMBURSEMENT",
+   "HOSPITAL_CASH",
+   "DISABILITY_INCOME",
+   "SEVERE_DISABILITY_LTC",
+   "MATURITY",
+   "SURVIVAL_CASHBACK",
+   "ANNUITY_INCOME",
+   "WAIVER_OF_PREMIUM",
+   "OTHER"
+  ],
+  "cash_account_type": [
+   "SAVINGS",
+   "CURRENT",
+   "FIXED_DEPOSIT",
+   "MULTI_CURRENCY",
+   "CASH_ON_HAND",
+   "E_WALLET"
+  ],
+  "certainty": [
+   "EXACT",
+   "ESTIMATE"
+  ],
+  "classification_confidence": [
+   "CONFIRMED_FROM_CONTRACT",
+   "ADVISER_CLASSIFIED",
+   "EXTRACTED_UNVERIFIED"
+  ],
+  "contribution_type": [
+   "REGULAR_SAVINGS",
+   "REGULAR_INVESTMENT",
+   "POLICY_SAVINGS_PREMIUM",
+   "CPF_VOLUNTARY_CONTRIBUTION",
+   "CPF_RSTU_CASH_TOPUP",
+   "MEDISAVE_VOLUNTARY_TOPUP",
+   "SRS_CONTRIBUTION",
+   "OTHER"
+  ],
+  "cpf_life_plan": [
+   "STANDARD",
+   "BASIC",
+   "ESCALATING"
+  ],
+  "cpf_residency_status": [
+   "SC",
+   "SPR",
+   "FOREIGNER"
+  ],
+  "employment_status": [
+   "EMPLOYED",
+   "SELF_EMPLOYED",
+   "EMPLOYED_AND_SELF_EMPLOYED",
+   "UNEMPLOYED",
+   "RETIRED",
+   "STUDENT",
+   "HOMEMAKER",
+   "FULL_TIME_NS"
+  ],
+  "estate_document_status": [
+   "NOT_STARTED",
+   "IN_PROGRESS",
+   "COMPLETED",
+   "NEEDS_REVIEW"
+  ],
+  "estate_document_type": [
+   "WILL",
+   "LPA",
+   "AMD",
+   "ADVANCE_CARE_PLAN",
+   "TRUST_DEED",
+   "LETTER_OF_WISHES",
+   "DIGITAL_ASSET_INVENTORY",
+   "BUSINESS_SUCCESSION"
+  ],
+  "expense_category": [
+   "HOUSEHOLD_RENT_CONSERVANCY",
+   "FAMILY_CONTRIBUTIONS",
+   "PARENTS_SUPPORT",
+   "BILLS_UTILITIES_SUBSCRIPTIONS",
+   "FOOD",
+   "TRANSPORT",
+   "CHILDCARE_EDUCATION",
+   "HEALTHCARE",
+   "INSURANCE_PREMIUMS",
+   "HOUSING_LOAN_CASH",
+   "OTHER_LOANS_INSTALMENTS",
+   "INCOME_TAX",
+   "CHARITY_DONATIONS",
+   "PERSONAL",
+   "DISCRETIONARY_LIFESTYLE",
+   "TRAVEL",
+   "OTHER"
+  ],
+  "expense_essentiality": [
+   "ESSENTIAL",
+   "DISCRETIONARY"
+  ],
+  "expense_fixity": [
+   "FIXED",
+   "VARIABLE"
+  ],
+  "field_origin": [
+   "ENTERED",
+   "SUGGESTED_DEFAULT"
+  ],
+  "frequency": [
+   "WEEKLY",
+   "MONTHLY",
+   "QUARTERLY",
+   "SEMI_ANNUAL",
+   "ANNUAL",
+   "ONE_OFF"
+  ],
+  "funding_source": [
+   "CASH",
+   "CPF_OA",
+   "CPF_MA",
+   "SRS"
+  ],
+  "goal_type": [
+   "EMERGENCY_FUND",
+   "RETIREMENT",
+   "EDUCATION",
+   "PROPERTY",
+   "WEDDING",
+   "VEHICLE",
+   "RENOVATION_FURNISHING",
+   "TRAVEL",
+   "LEGACY",
+   "BUSINESS",
+   "INVESTMENT",
+   "MATERNITY",
+   "OTHER"
+  ],
+  "holding_type": [
+   "SOLE",
+   "JOINT_TENANCY",
+   "TENANCY_IN_COMMON"
+  ],
+  "income_basis": [
+   "STATUTORY",
+   "CONTRACTUAL",
+   "MARKET_DEPENDENT",
+   "DISCRETIONARY"
+  ],
+  "income_duration": [
+   "LIFELONG",
+   "FINITE",
+   "UNTIL_EXHAUSTED"
+  ],
+  "income_guarantee": [
+   "GUARANTEED",
+   "PARTLY_GUARANTEED",
+   "NON_GUARANTEED",
+   "ADJUSTABLE"
+  ],
+  "income_type": [
+   "EMPLOYMENT",
+   "SELF_EMPLOYMENT",
+   "RENTAL",
+   "INTEREST",
+   "DIVIDEND",
+   "ANNUITY",
+   "PENSION",
+   "CPF_LIFE",
+   "CPF_RSS",
+   "SRS_WITHDRAWAL",
+   "POLICY_PAYOUT",
+   "GOVERNMENT_SCHEME",
+   "FAMILY_SUPPORT_RECEIVED",
+   "BUSINESS_DISTRIBUTION",
+   "OTHER"
+  ],
+  "investment_wrapper": [
+   "CASH",
+   "CPFIS_OA",
+   "CPFIS_SA",
+   "SRS"
+  ],
+  "liability_type": [
+   "HOUSING_LOAN_BANK",
+   "HOUSING_LOAN_HDB",
+   "CAR_LOAN",
+   "STUDY_LOAN",
+   "RENOVATION_LOAN",
+   "PERSONAL_LOAN",
+   "CREDIT_CARD",
+   "BUSINESS_LOAN",
+   "INSTALMENT_PLAN",
+   "POLICY_LOAN",
+   "GUARANTEE_CONTINGENT",
+   "OTHER"
+  ],
+  "liquidity_class": [
+   "IMMEDIATE",
+   "SHORT_NOTICE",
+   "MARKET",
+   "CONTRACTUAL",
+   "RESTRICTED",
+   "ILLIQUID"
+  ],
+  "list_key": [
+   "INCOME_STREAMS",
+   "EXPENSES",
+   "CONTRIBUTION_PLANS",
+   "CASH_ACCOUNTS",
+   "INVESTMENTS",
+   "PROPERTIES",
+   "BUSINESS_INTERESTS",
+   "PERSONAL_USE_ASSETS",
+   "LIABILITIES",
+   "POLICIES",
+   "SUPPORT_OBLIGATIONS",
+   "GOALS",
+   "ESTATE_DOCUMENTS",
+   "NOMINATIONS"
+  ],
+  "list_state": [
+   "UNKNOWN",
+   "PARTIAL",
+   "COMPLETE",
+   "NONE"
+  ],
+  "methodology_provenance": [
+   "SOURCE_DIRECT",
+   "SOURCE_INTENT_FORMALISED",
+   "ENGINE_GENERALISED",
+   "BENCHMARK"
+  ],
+  "nomination_type": [
+   "REVOCABLE_S49L",
+   "TRUST_S49M",
+   "CPF_NOMINATION",
+   "NONE"
+  ],
+  "official_figure_source": [
+   "CPF_LIFE_ESTIMATOR",
+   "CPF_STATEMENT",
+   "CPF_LETTER",
+   "CLIENT_SUPPLIED_OFFICIAL"
+  ],
+  "payout_form": [
+   "LUMP_SUM",
+   "INCOME",
+   "REIMBURSEMENT",
+   "PERCENTAGE_SCALE",
+   "WAIVER"
+  ],
+  "policy_category": [
+   "TERM",
+   "WHOLE_LIFE",
+   "ENDOWMENT",
+   "ILP",
+   "UNIVERSAL_LIFE",
+   "ANNUITY",
+   "INTEGRATED_SHIELD",
+   "MEDISHIELD_LIFE",
+   "CARESHIELD_LIFE",
+   "CARESHIELD_SUPPLEMENT",
+   "ELDERSHIELD",
+   "DPS",
+   "HPS",
+   "PERSONAL_ACCIDENT",
+   "DISABILITY_INCOME",
+   "CRITICAL_ILLNESS_STANDALONE",
+   "GROUP_TERM",
+   "GROUP_HOSPITAL",
+   "GROUP_PA",
+   "OTHER"
+  ],
+  "policy_status": [
+   "IN_FORCE",
+   "LAPSED",
+   "PAID_UP",
+   "SURRENDERED",
+   "MATURED",
+   "TERMINATED_BY_CLAIM",
+   "PROPOSED"
+  ],
+  "ppp_class": [
+   "PAY",
+   "PLAY",
+   "PAIN",
+   "POST_DATED",
+   "NONE"
+  ],
+  "premium_structure": [
+   "LEVEL",
+   "STEPPED",
+   "LIMITED_PAY",
+   "SINGLE"
+  ],
+  "property_tenure": [
+   "LEASEHOLD",
+   "FREEHOLD"
+  ],
+  "property_type": [
+   "HDB_FLAT",
+   "EC_UNDER_MOP",
+   "EC_PRIVATISED",
+   "PRIVATE_CONDO",
+   "LANDED",
+   "COMMERCIAL",
+   "INDUSTRIAL",
+   "OVERSEAS"
+  ],
+  "property_usage": [
+   "OWN_STAY",
+   "RENTED_OUT",
+   "PARTLY_RENTED",
+   "VACANT",
+   "UNDER_CONSTRUCTION"
+  ],
+  "recipient_rule": [
+   "NOMINATION_ELSE_OWNER_ESTATE",
+   "OWNER",
+   "LIFE_ASSURED",
+   "ASSIGNEE",
+   "PROVIDER_DIRECT"
+  ],
+  "relationship_type": [
+   "SPOUSE",
+   "PARENT_OF",
+   "SIBLING",
+   "GRANDPARENT_OF",
+   "PARENT_IN_LAW_OF",
+   "FORMER_SPOUSE",
+   "OTHER_RELATIVE",
+   "NON_RELATIVE"
+  ],
+  "represents_aggregate": [
+   "POLICY_PREMIUMS",
+   "DEBT_SERVICE",
+   "SAVINGS",
+   "INCOME_TAX"
+  ],
+  "retirement_sum_elected": [
+   "BRS_WITH_PLEDGE",
+   "FRS",
+   "ERS",
+   "NOT_YET_FORMED"
+  ],
+  "retirement_treatment": [
+   "CAPITAL",
+   "INCOME_STREAM",
+   "CAPITAL_TO_INCOME",
+   "EARMARKED",
+   "EXCLUDED"
+  ],
+  "role": [
+   "POLICY_OWNER",
+   "LIFE_ASSURED",
+   "PREMIUM_PAYER",
+   "BENEFICIARY",
+   "TRUSTEE",
+   "ASSIGNEE",
+   "CPF_NOMINEE",
+   "PROPERTY_OWNER",
+   "BORROWER",
+   "CO_BORROWER",
+   "GUARANTOR",
+   "ACCOUNT_HOLDER",
+   "ASSET_OWNER",
+   "BUSINESS_OWNER",
+   "INCOME_RECIPIENT",
+   "EXPENSE_PAYER",
+   "SUPPORTER",
+   "DEPENDANT",
+   "GOAL_OWNER",
+   "GOAL_BENEFICIARY",
+   "EXECUTOR",
+   "DONEE",
+   "GUARDIAN",
+   "CONTRIBUTOR"
+  ],
+  "scope_basis": [
+   "WHOLE_HOUSEHOLD",
+   "PART_OF_HOUSEHOLD"
+  ],
+  "sex": [
+   "MALE",
+   "FEMALE"
+  ],
+  "six_account_bucket": [
+   "E_CASH",
+   "HAPPINESS",
+   "SHORT_TERM",
+   "MID_TERM",
+   "LONG_TERM",
+   "OPPORTUNITY",
+   "UNASSIGNED"
+  ],
+  "spr_cpf_rate_option": [
+   "GRADUATED_GRADUATED",
+   "FULL_GRADUATED",
+   "FULL_FULL"
+  ],
+  "tax_residency": [
+   "RESIDENT",
+   "NON_RESIDENT"
+  ],
+  "tax_treatment": [
+   "TAXABLE_EMPLOYMENT",
+   "TAXABLE_TRADE",
+   "TAXABLE_RENTAL",
+   "TAXABLE_OTHER",
+   "SRS_WITHDRAWAL",
+   "EXEMPT",
+   "UNKNOWN_TREATMENT"
+  ],
+  "value_state": [
+   "UNKNOWN",
+   "KNOWN",
+   "NOT_APPLICABLE",
+   "DECLINED"
+  ]
+ },
+ "input_schema": "registry/client_file.schema.json"
+}

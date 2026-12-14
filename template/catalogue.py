@@ -21,8 +21,8 @@ Item fields:
 YES_NO = ["Yes", "No"]
 
 
-def I(key, label, kind="money", src="CLIENT", hint="", opts=None, new=False):
-    return dict(key=key, label=label, kind=kind, src=src, hint=hint, opts=opts or [], new=new)
+def I(key, label, kind="money", src="CLIENT", hint="", opts=None, new=False, default=None):
+    return dict(key=key, label=label, kind=kind, src=src, hint=hint, opts=opts or [], new=new, default=default)
 
 
 def T(key, title, columns, rows, hint=""):
@@ -61,6 +61,8 @@ TABS.append(dict(
             I("person.housing_type", "Home type", "choice", "SINGPASS",
               opts=["HDB", "Executive condominium", "Private condominium", "Landed", "Renting", "Living with family"],
               hint="Sets the long-term care cost: $2,500/month HDB, $4,500/month private", new=True),
+            I("person.ward_wanted", "Hospital ward you would want", "choice", "CLIENT", opts=["Private", "A", "B1", "B2/C"],
+              hint="Checked against your hospital plan", new=True),
             I("person.money_personality", "Money personality", "text", "ADVISOR"),
             I("person.risk_profile", "Risk profile", "choice", "CLIENT",
               opts=["Conservative", "Moderately Conservative", "Moderately Aggressive", "Aggressive"]),
@@ -219,7 +221,7 @@ TABS.append(dict(
     ]))
 
 # ---------------------------------------------------------------- 5. Assets & Liabilities
-AC = ["Amount", "Interest / return", "Remarks & details", "Source", "As of"]
+AC = ["Amount", "Interest / return", "Purpose (Six Accounts)", "Remarks & details", "Source", "As of"]
 TABS.append(dict(
     name="Assets & Liabilities",
     sections=[
@@ -235,7 +237,9 @@ TABS.append(dict(
             I("asset.cpf_ma", "CPF MediSave balance", src="SINGPASS"),
             I("asset.cpf_investments", "CPF investment portfolio", src="CLIENT_AI"),
             I("asset.home_value", "Dwelling property valuation", src="CLIENT", hint="Recent transactions in the same block / estate"),
+            I("asset.home_share", "Your share of the home", "percent", "CLIENT", "100% if the home is in your name only", new=True),
             I("asset.investment_property", "Investment property valuation", src="CLIENT"),
+            I("asset.investment_property_share", "Your share of the investment property", "percent", "CLIENT", new=True),
             I("asset.stocks", "Stock portfolio (CDP)", src="CLIENT_AI"),
             I("asset.brokerage", "Brokerage holdings (Tiger, moomoo, IBKR, others)", src="CLIENT_AI", new=True),
             I("asset.unit_trusts", "Unit trust portfolio", src="CLIENT_AI", hint="Which fund, bought at what price, current value"),
@@ -252,7 +256,9 @@ TABS.append(dict(
             I("asset.car", "Car valuation", src="CLIENT", hint="sgcarmart guide price"),
             I("asset.personal_items", "Other personal-use items of value", src="CLIENT", hint="Jewellery, gadgets, what could sell on Carousell"),
         ]),
-        dict(title="Your Liabilities", cols=["Amount outstanding", "Interest rate", "Remarks (tenure, lock-in end)", "Source", "As of"], items=[
+        dict(title="Your Liabilities", cols=["Amount outstanding", "Interest rate", "Monthly instalment (cash)",
+                                             "Monthly instalment (CPF)", "Loan ends", "Remarks (tenure, lock-in end)", "Source", "As of"], items=[
+            I("liab.mortgage_home_from", "Home loan from", "choice", "CLIENT_AI", opts=["HDB", "Bank"], new=True),
             I("liab.mortgage_home", "Outstanding mortgage (dwelling property)", src="CLIENT_AI", hint="Rate, tenure, lock-in end, HDB or bank"),
             I("liab.mortgage_investment", "Outstanding mortgage (investment property)", src="CLIENT_AI"),
             I("liab.car", "Car loan", src="CLIENT_AI"),
@@ -362,7 +368,45 @@ TABS.append(dict(
         ]),
     ]))
 
-# ---------------------------------------------------------------- 8. Reviews (written by the app)
+# ---------------------------------------------------------------- 8. Plan Settings (advisor)
+TABS.append(dict(
+    name="Plan Settings",
+    sections=[
+        dict(title="Planning Assumptions", hint="House values are filled in. Change a value only for this client and say why in Remarks.",
+             cols=["Value", "Remarks"], items=[
+            I("plan.retirement_age", "Retirement age used in the plan", "number", "ADVISOR",
+              "Blank uses the client's stated age on the You tab", new=True),
+            I("plan.planning_horizon_age", "Plan until age", "number", "ADVISOR", "House method: 95", new=True, default=95),
+            I("plan.inflation_general", "Inflation: general", "percent", "ADVISOR", new=True),
+            I("plan.inflation_medical", "Inflation: medical", "percent", "ADVISOR", new=True),
+            I("plan.inflation_education", "Inflation: education", "percent", "ADVISOR", new=True),
+            I("plan.wage_growth", "Pay growth a year", "percent", "ADVISOR", new=True),
+            I("plan.return_cash", "Return on spare cash", "percent", "ADVISOR", "House method: 2% unless actually invested", new=True, default=0.02),
+            I("plan.return_portfolio_pre", "Investment return before retirement", "percent", "ADVISOR", new=True),
+            I("plan.return_portfolio_post", "Investment return after retirement", "percent", "ADVISOR", new=True),
+            I("plan.discount_rate_real", "Real discount rate (protection needs)", "percent", "ADVISOR", "House method: 2%", new=True, default=0.02),
+            I("plan.emergency_target_months", "Emergency fund (months of spending)", "number", "ADVISOR", new=True),
+            I("plan.severe_ci_years", "Severe CI: years off work", "number", "ADVISOR", "House method: 5 (5 to 8 per client)", new=True, default=5),
+            I("plan.legacy_wish", "Legacy the client wants to leave", "money", "CLIENT", "Optional; used in the death need", new=True),
+        ]),
+        dict(title="Lists Confirmed Complete", hint="Answer Yes only when every item of that kind is on the sheet (or there are none). Blank means not yet checked.",
+             cols=["Complete?", "Remarks"], items=[
+            I("check.income", "Income", "yesno", "ADVISOR", new=True),
+            I("check.expenses", "Expenses", "yesno", "ADVISOR", new=True),
+            I("check.savings_plans", "Regular savings and investment plans", "yesno", "ADVISOR", new=True),
+            I("check.cash", "Cash and deposits", "yesno", "ADVISOR", new=True),
+            I("check.investments", "Investments", "yesno", "ADVISOR", new=True),
+            I("check.property", "Property", "yesno", "ADVISOR", new=True),
+            I("check.personal_assets", "Car and personal items", "yesno", "ADVISOR", new=True),
+            I("check.business", "Business interests", "yesno", "ADVISOR", new=True),
+            I("check.liabilities", "Loans and debts", "yesno", "ADVISOR", new=True),
+            I("check.policies", "Insurance policies", "yesno", "ADVISOR", new=True),
+            I("check.dependants", "People the client supports", "yesno", "ADVISOR", new=True),
+            I("check.estate", "Estate documents", "yesno", "ADVISOR", new=True),
+        ]),
+    ]))
+
+# ---------------------------------------------------------------- 9. Reviews (written by the app)
 TABS.append(dict(
     name="Reviews",
     app_owned=True,

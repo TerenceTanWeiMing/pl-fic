@@ -32,6 +32,8 @@ export const HOUSE = {
   /** PROTECTION spec: benchmark multiples shown beside results, never as the answer. */
   guidelineDeathTpd: '9',
   guidelineCi: '4',
+  /** H9: general inflation a year, unless set for the client. */
+  inflationGeneral: '0.02',
 } as const;
 
 /** PROVISIONAL choices the engine needs and no decision covers yet. Shown on the dashboard's "Settings used" panel. */
@@ -51,5 +53,6 @@ export const PROVISIONAL_WORDS: { what: string; used: string }[] = [
   { what: 'Expense lines: essential or not, fixed or not, and retirement Pay / Play / Pain', used: 'suggested per line by the app (see the Expenses note); the advisor can change them later' },
   { what: 'TPD and critical illness on a policy with death cover', used: 'treated as paying out of the death cover (accelerated), as most Singapore policies do' },
   { what: 'T-bills, SSBs and fixed deposits', used: 'counted as cash on short notice' },
+  { what: 'General inflation', used: '2% a year unless set for this client on the Plan Settings tab' },
   { what: 'Insurance premiums, loan repayments and committed savings typed on the Cash Flow tab', used: 'not used: the engine takes them from the policies, the loans and the savings plan, so they are never counted twice' },
 ];

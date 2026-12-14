@@ -18,7 +18,7 @@ const TONE: Record<string, Verdict> = {
   WITHIN_LIMIT: { tone: 'good', word: 'Within limit' },
   MEETS_TARGET: { tone: 'good', word: 'On target' },
   AMBER: { tone: 'warning', word: 'Watch' },
-  BELOW_TARGET: { tone: 'warning', word: 'Below target' },
+  BELOW_TARGET: { tone: 'critical', word: 'Below target' },
   RED: { tone: 'critical', word: 'Act now' },
   UNKNOWN: { tone: 'unknown', word: 'Not known yet' },
 };

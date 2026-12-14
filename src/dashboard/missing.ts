@@ -41,7 +41,7 @@ const WORDS: [RegExp, string][] = [
   [/premium_funding_split/, 'Premium paid from, for each policy (Current Insurance tab)'],
   [/insurance_policy\[.*\]\.status/, 'Status of each policy (Current Insurance tab)'],
   [/policy\[.*\]\.category/, 'Policy type of each policy (Current Insurance tab)'],
-  [/assume\.wage_growth/, 'Pay growth a year (Plan Settings tab)'],
+  [/assume\.wage_growth/, 'Pay growth a year: depends on the job, type it for this client (Plan Settings tab)'],
   [/assume\.inflation\.general/, 'Inflation: general (Plan Settings tab)'],
   [/assume\.inflation\.medical/, 'Inflation: medical (Plan Settings tab)'],
   [/cpf_account_target/, 'Which CPF account the voluntary top-up goes to (CPF tab remarks; not yet a field)'],

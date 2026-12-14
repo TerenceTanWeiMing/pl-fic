@@ -482,6 +482,7 @@ export function toClientFile(f: SheetFacts, asOf: string): Mapped {
     'assume.retirement_age': retireAge,
     'assume.planning_horizon_age': integer(val('plan.planning_horizon_age')) ?? HOUSE.planningHorizonAge,
     'assume.return.cash': rate(val('plan.return_cash')) ?? HOUSE.returnCash,
+    'assume.inflation.general': rate(val('plan.inflation_general')) ?? HOUSE.inflationGeneral,
     'assume.cpf_life.plan': LIFE_PLAN[text(val('cpf.life_plan')) ?? ''] ?? 'STANDARD',
     'assume.cpf_life.start_age': integer(val('cpf.payout_start_age')) ?? 65,
     'assume.cpf_withdrawal_at_55_plan': 'NONE',
@@ -498,7 +499,7 @@ export function toClientFile(f: SheetFacts, asOf: string): Mapped {
     'method.ci.income_years': String(integer(val('plan.severe_ci_years')) ?? HOUSE.severeCiYears),
   };
   const optional: [string, string][] = [
-    ['plan.inflation_general', 'assume.inflation.general'], ['plan.inflation_medical', 'assume.inflation.medical'],
+    ['plan.inflation_medical', 'assume.inflation.medical'],
     ['plan.inflation_education', 'assume.inflation.education'], ['plan.wage_growth', 'assume.wage_growth'],
     ['plan.return_portfolio_pre', 'assume.return.pre_retirement_portfolio'], ['plan.return_portfolio_post', 'assume.return.post_retirement_portfolio'],
   ];

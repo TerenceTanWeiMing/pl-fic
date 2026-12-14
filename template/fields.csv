@@ -232,10 +232,10 @@ estate.letter_of_wishes,Servicing,Estate Planning Matters,,,Letter of wishes,yes
 estate.digital_assets,Servicing,Estate Planning Matters,,,Digital assets plan,yesno,Yes; No,CLIENT,,yes
 plan.retirement_age,Plan Settings,Planning Assumptions,,,Retirement age used in the plan,number,,ADVISOR,Blank uses the client's stated age on the You tab,yes
 plan.planning_horizon_age,Plan Settings,Planning Assumptions,,,Plan until age,number,,ADVISOR,House method: 95,yes
-plan.inflation_general,Plan Settings,Planning Assumptions,,,Inflation: general,percent,,ADVISOR,,yes
+plan.inflation_general,Plan Settings,Planning Assumptions,,,Inflation: general,percent,,ADVISOR,House method: 2%,yes
 plan.inflation_medical,Plan Settings,Planning Assumptions,,,Inflation: medical,percent,,ADVISOR,,yes
 plan.inflation_education,Plan Settings,Planning Assumptions,,,Inflation: education,percent,,ADVISOR,,yes
-plan.wage_growth,Plan Settings,Planning Assumptions,,,Pay growth a year,percent,,ADVISOR,,yes
+plan.wage_growth,Plan Settings,Planning Assumptions,,,Pay growth a year,percent,,ADVISOR,No house value: it depends on the job. Type it for every client,yes
 plan.return_cash,Plan Settings,Planning Assumptions,,,Return on spare cash,percent,,ADVISOR,House method: 2% unless actually invested,yes
 plan.return_portfolio_pre,Plan Settings,Planning Assumptions,,,Investment return before retirement,percent,,ADVISOR,,yes
 plan.return_portfolio_post,Plan Settings,Planning Assumptions,,,Investment return after retirement,percent,,ADVISOR,,yes

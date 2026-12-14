@@ -18,6 +18,14 @@ describe('sheet → client file', () => {
     const cpf = list(m.doc, 'cpf_members')[0];
     expect(cpf.oa_balance).toEqual({ state: 'UNKNOWN' });
   });
+  it('general inflation is the house 2% unless set; pay growth has no house value', () => {
+    const scen = (m: ReturnType<typeof toClientFile>) => (list(m.doc, 'scenarios')[0].assumptions as O);
+    const blank = scen(toClientFile(readSheet({}), AS_OF));
+    expect(blank['assume.inflation.general']).toBe('0.02');
+    expect(blank['assume.wage_growth']).toBeUndefined();
+    const set = scen(toClientFile(readSheet({ 'Plan Settings': [['cols:value'], ['plan.inflation_general', 'Inflation', '3%']] }), AS_OF));
+    expect(set['assume.inflation.general']).toBe('0.03');
+  });
   it('a blank bonus is 0 only once the advisor confirms the income list', () => {
     const base = { 'Cash Flow': [['cols:monthly,annual'], ['income.gross_salary', 'Gross', 5000]] };
     const open = toClientFile(readSheet(base), AS_OF);
